@@ -7,12 +7,13 @@
 // by default inside the reference bundle, beside bismark_genome. Its
 // genome.sha256 records the FASTA it was built from, which main.nf checks.
 process BOWTIE2_BUILD {
-    tag "${fasta.simpleName}"
+    tag "${asm}"
     label 'process_high'
     container 'quay.io/biocontainers/mulled-v2-ac74a7f02cebcfcc07d8e8d1d750af9c83b4d45a:f70b31a2db15c023d641c32f433fb02cd04df5a6-0'
-    storeDir "${params.bowtie2_index_dir ?: "${params.reference_dir}/${params.genome_assembly}"}"
+    storeDir "${params.bowtie2_index_dir ? "${params.bowtie2_index_dir}/${asm}" : "${params.reference_dir}/${asm}"}"
 
     input:
+    val asm
     path fasta
 
     output:
@@ -36,12 +37,13 @@ process BOWTIE2_BUILD {
 // End-to-end alignment (bowtie2's default --sensitive) plus params.bowtie2_args;
 // name-collated, mate-fixed (for markdup) and coordinate-sorted in one stream.
 process BOWTIE2_ALIGN {
-    tag "${sample_id}"
+    tag "${asm}:${sample_id}"
     label 'process_high'
     container 'quay.io/biocontainers/mulled-v2-ac74a7f02cebcfcc07d8e8d1d750af9c83b4d45a:f70b31a2db15c023d641c32f433fb02cd04df5a6-0'
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/qc", mode: params.publish_mode, pattern: "*.bowtie2.log"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*.bowtie2.log"
 
     input:
+    val asm
     tuple val(sample_id), path(reads)
     path index
 

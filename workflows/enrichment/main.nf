@@ -64,18 +64,18 @@ def resolveFastq(String p) {
 }
 
 // A cached bowtie2 index must have been built from the bundle's current genomic.fna.
-def checkCachedIndex() {
-    def index = file("${params.bowtie2_index_dir ?: "${params.reference_dir}/${params.genome_assembly}"}/bowtie2_genome")
+def checkCachedIndex(String asm) {
+    def index = file("${params.bowtie2_index_dir ? "${params.bowtie2_index_dir}/${asm}" : "${params.reference_dir}/${asm}"}/bowtie2_genome")
     if (index.resolve('STUB').exists() && !workflow.stubRun) {
         error "${index} is an empty index left by a -stub run; delete it to build a real one."
     }
     def built = index.resolve('genome.sha256')
-    def prov  = file("${params.reference_dir}/${params.genome_assembly}/reference_provenance.json")
+    def prov  = file("${params.reference_dir}/${asm}/reference_provenance.json")
     if (!built.exists() || !prov.exists()) return
     def want = new groovy.json.JsonSlurper().parse(prov.toFile()).files.find { it.file == 'genomic.fna' }?.sha256
     if (want && built.text.trim() != want) {
         error "The bowtie2 index ${index} was built from a different genomic.fna than " +
-              "${params.genome_assembly}'s reference bundle now holds. Delete ${index} to rebuild it."
+              "${asm}'s reference bundle now holds. Delete ${index} to rebuild it."
     }
 }
 
@@ -111,18 +111,18 @@ workflow {
     main:
     if (!params.study_id)    error "params.study_id is not set (study config)"
     if (!params.samplesheet) error "params.samplesheet is not set (study config)"
-    // One assembly per run: pass --genome_assembly once for each assembly in
-    // config/species.yaml. Outputs go to <outdir>/<STUDY_ID>/<ASSEMBLY>/.
-    oneAssembly('The enrichment workflow')
+    // One assembly per run: resolved from params.genome_assembly or the single
+    // assembly of params.species in config/species.yaml. Outputs go to <outdir>/<STUDY_ID>/<ASSEMBLY>/.
+    def asm = oneAssembly('The enrichment workflow')
     def known = chemistries()
     if (!known.containsKey(params.chemistry)) {
         error "params.chemistry must be one of ${known.keySet()} (base-resolution assays use workflows/methylation); got ${params.chemistry}"
     }
 
-    def genome_fasta = file("${params.reference_dir}/${params.genome_assembly}/genomic.fna", checkIfExists: true)
-    checkCachedIndex()
+    def genome_fasta = file("${params.reference_dir}/${asm}/genomic.fna", checkIfExists: true)
+    checkCachedIndex(asm)
     def samplesheet  = file(params.samplesheet, checkIfExists: true)
-    def features     = file("${params.reference_dir}/${params.genome_assembly}/features", checkIfExists: true)
+    def features     = file("${params.reference_dir}/${asm}/features", checkIfExists: true)
 
     reads_ch = Channel
         .fromPath(samplesheet)
@@ -135,15 +135,15 @@ workflow {
 
     FASTQC(reads_ch)
     TRIM_GALORE(reads_ch, params.trim_args ?: '')
-    BOWTIE2_BUILD(genome_fasta)
-    BOWTIE2_ALIGN(TRIM_GALORE.out.reads, BOWTIE2_BUILD.out.index.first())
-    MARKDUP(BOWTIE2_ALIGN.out.bam)
-    ENRICHMENT_COUNT(MARKDUP.out.fragments, genome_fasta, features)
+    BOWTIE2_BUILD(asm, genome_fasta)
+    BOWTIE2_ALIGN(asm, TRIM_GALORE.out.reads, BOWTIE2_BUILD.out.index.first())
+    MARKDUP(asm, BOWTIE2_ALIGN.out.bam)
+    ENRICHMENT_COUNT(asm, MARKDUP.out.fragments, genome_fasta, features)
 
     qc_inputs = BOWTIE2_ALIGN.out.log
         .mix(MARKDUP.out.stats, ENRICHMENT_COUNT.out.qc)
         .collect()
-    ENRICHMENT_QC_GATE(qc_inputs, samplesheet)
+    ENRICHMENT_QC_GATE(asm, qc_inputs, samplesheet)
 
     versions_ch = FASTQC.out.versions
         .mix(TRIM_GALORE.out.versions, BOWTIE2_ALIGN.out.versions)
@@ -152,7 +152,7 @@ workflow {
     def run_params = groovy.json.JsonOutput.toJson([
         study_id: params.study_id, part: params.part, chemistry: params.chemistry, tier: 'enrichment',
         workflow: 'enrichment',
-        genome_assembly: params.genome_assembly, bowtie2_args: params.bowtie2_args, trim_args: params.trim_args,
+        genome_assembly: asm, bowtie2_args: params.bowtie2_args, trim_args: params.trim_args,
         min_mapq: params.min_mapq, window_size: params.window_size, fragment_length: params.fragment_length,
         enrichment_min_cpgs: params.enrichment_min_cpgs, saturation_seed: params.saturation_seed,
         enrichment_method: enrichmentMethod(),
@@ -162,7 +162,7 @@ workflow {
         nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
         commit: workflow.commitId ?: gitCommit(), session: workflow.sessionId.toString(),
     ])
-    MANIFEST(Channel.of(tuple(params.genome_assembly.toString(), genome_fasta, features, run_params)), versions_ch, samplesheet)
+    MANIFEST(Channel.of(tuple(asm, genome_fasta, features, run_params)), versions_ch, samplesheet)
 
     onComplete:
     if (workflow.success && params.record_status && !workflow.stubRun) {

@@ -56,7 +56,7 @@ def chemistries() {
         wgbs : [deduplicate: true,  trim: '',       align: ''],
         emseq: [deduplicate: true,  trim: '',       align: ''],
         pbat : [deduplicate: true,  trim: '',       align: '--pbat'],
-        rrbs : [deduplicate: false, trim: '--rrbs', align: ''],
+        rrbs : [deduplicate: false, trim: '--rrbs', align: '', ignore_r2: 0],
         // epiGBS: AseI/NsiI digest, not MspI, so no --rrbs end-trimming; duplicates kept.
         // Reduced representation reads only next to the cut sites, so far fewer
         // CpGs reach 5x than in whole-genome data. PROVISIONAL: set 2026-12-07
@@ -326,7 +326,8 @@ workflow {
         filter_reports = BISMARK_FILTER_NON_CONVERSION.out.report
     }
 
-    BISMARK_METHYLATION_EXTRACTOR(bam_ch.combine(genome_ch, by: 0))        // (asm, sample, bam, genome_dir)
+    def ignore_r2 = params.ignore_r2 != null ? (params.ignore_r2 as int) : (chem.containsKey('ignore_r2') ? chem.ignore_r2 as int : 2)
+    BISMARK_METHYLATION_EXTRACTOR(bam_ch.combine(genome_ch, by: 0), ignore_r2)        // (asm, sample, bam, genome_dir)
 
     CPG_SUMMARY(BISMARK_METHYLATION_EXTRACTOR.out.cpg)
     qc_inputs = align_reports
@@ -353,7 +354,7 @@ workflow {
             genome_assembly: asm, assemblies_in_run: assemblies,
             bismark_align_args: params.bismark_align_args, align_chunk_pairs: chunk_pairs ?: null,
             chemistry_align_args: chem.align,
-            extractor_args: params.extractor_args, ignore_r2: params.ignore_r2, trim_args: params.trim_args,
+            extractor_args: params.extractor_args, ignore_r2: ignore_r2, trim_args: params.trim_args,
             swap_mates: params.swap_mates,
             non_conversion_filter: params.filter_non_conversion ? params.non_conversion_args : null,
             qc_min_mapping: gate.min_mapping, qc_min_conversion: gate.min_conversion,

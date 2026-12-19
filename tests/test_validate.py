@@ -63,9 +63,11 @@ def test_taxon_exception_must_match_the_study_and_be_flagged(repo_root, filled_s
                                                         data_availability__taxon_exception=other, quality_flags=flags))
 
 
-def test_goal_2_needs_rnaseq(repo_root, filled_study):
-    errs = _errors(repo_root, filled_study, paired_rnaseq__relationship="none")
-    assert any("goals includes 2" in e for e in errs)
+def test_goal_4_needs_rnaseq(repo_root, filled_study):
+    assert _errors(repo_root, filled_study, goals=[1, 2, 3, 5], paired_rnaseq__relationship="none") == []
+    errs = _errors(repo_root, filled_study, goals=[1, 4], paired_rnaseq__relationship="none")
+    assert any("goals includes 4" in e for e in errs)
+    assert _errors(repo_root, filled_study, goals=[1, 2, 3, 4, 5]) == []
 
 
 def test_reference_level_must_be_a_level(repo_root, filled_study):

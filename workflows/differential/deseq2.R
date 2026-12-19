@@ -71,9 +71,9 @@ for (set in unique(contrasts$set)) {
 
   for (i in seq_len(nrow(cts))) {
     ct <- cts[i, ]
-    coef <- paste0("group_", ct$group, "_vs_", ct$reference_group)
-    res <- results(dds, name = coef, alpha = 0.05)
-    shr <- lfcShrink(dds, coef = coef, type = "normal", quiet = TRUE)
+    ctr <- c("group", ct$group, ct$reference_group)
+    res <- results(dds, contrast = ctr, alpha = 0.05)
+    shr <- lfcShrink(dds, contrast = ctr, type = "normal", quiet = TRUE)
     tab <- data.frame(gene_id = rownames(res),
                       base_mean = fmt(res$baseMean, 6),
                       log2fc = fmt(res$log2FoldChange, 5),

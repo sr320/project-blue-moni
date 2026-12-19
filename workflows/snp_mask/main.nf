@@ -84,5 +84,5 @@ workflow {
         nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
         commit: workflow.commitId ?: gitCommit(), profile: workflow.profile,
     ])
-    BUILD_MASK(PILEUP.out.sites.collect(), FAIDX.out.genome.first(), PILEUP.out.versions.first(), mask_params)
+    BUILD_MASK(asm, PILEUP.out.sites.collect(), FAIDX.out.genome.first(), PILEUP.out.versions.first(), mask_params)
 }

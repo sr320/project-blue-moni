@@ -301,6 +301,7 @@ process BISMARK_METHYLATION_EXTRACTOR {
 
     input:
     tuple val(asm), val(sample_id), path(bam), path(genome_dir)
+    val ignore_r2_bases
 
     output:
     tuple val(asm), val(sample_id), path("*.CpG_report.merged_CpG_evidence.cov.gz"), emit: cpg
@@ -315,7 +316,7 @@ process BISMARK_METHYLATION_EXTRACTOR {
     // unmethylated cytosines and read as unmethylated in every library type
     // (the M-bias plots of every paired study show it), so they are left out
     // of the calls. Paired-end only: read 1 has no such bias.
-    def ignore_r2 = (params.ignore_r2 as int) > 0 ? "--ignore_r2 ${params.ignore_r2 as int}" : ''
+    def ignore_r2 = (ignore_r2_bases as int) > 0 ? "--ignore_r2 ${ignore_r2_bases as int}" : ''
     """
     # Paired-end if the first read's SAM flag has bit 1 set. Plain shell
     # arithmetic: awk's and() is GNU-only and the container's awk may not be.

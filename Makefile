@@ -50,7 +50,7 @@ rnaseq-real-run:
 
 # The enrichment tier (MeDIP, MBD-seq; docs/enrichment.md).
 enrichment-stub:
-	nextflow run workflows/enrichment -profile test -stub
+	nextflow run workflows/enrichment -profile test -stub --genome_assembly TEST
 
 enrichment-real-run:
 	rm -rf results/test/bowtie2_index

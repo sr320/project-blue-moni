@@ -190,11 +190,13 @@ def backlog_cmd(no_fetch, remote):
               help="TSV of design attributes for projects whose BioSamples lack the design; committed with the study.")
 @click.option("--design-join", default=None, help="Deposited sample attribute matching the design table's column of that name.")
 @click.option("--design-source", default=None, help="Where the design table came from; recorded in provenance.")
+@click.option("--filter-species", is_flag=True,
+              help="Keep only runs of the study's species (for multi-species BioProjects split per species).")
 @click.option("--out", "out_dir", default=None, type=click.Path(),
               help="Output directory (default: data/studies/<study_id>/).")
 def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attributes, extra_attributes,
                           label_field, label_pattern, library_strategies, design_table, design_join,
-                          design_source, out_dir):
+                          design_source, filter_species, out_dir):
     """Build a study's sample sheet and FASTQ manifest from its deposited ENA metadata.
 
     Downloads no sequence data. Writes samplesheet.tsv, fastq_manifest.tsv (ENA's
@@ -230,7 +232,8 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
             label_field=label_field, label_pattern=label_pattern,
             library_strategies=list(library_strategies) or None,
             design_table=Path(design_table) if design_table else None,
-            design_join=design_join, design_source=design_source, repo=repo)
+            design_join=design_join, design_source=design_source,
+            filter_species=filter_species, repo=repo)
     except ENAError as exc:
         raise click.ClickException(str(exc)) from None
     except (OSError, HTTPException) as exc:

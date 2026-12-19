@@ -84,11 +84,13 @@ process PILEUP {
 }
 
 process BUILD_MASK {
+    tag "${asm}"
     label 'process_medium'
     container 'quay.io/biocontainers/python:3.12.12'
-    publishDir "${params.mask_outdir ?: "${params.reference_dir}/${params.genome_assembly}/snp_mask/${params.mask_id}"}", mode: 'copy'
+    publishDir path: { "${params.mask_outdir ?: "${params.reference_dir}/${asm}/snp_mask/${params.mask_id}"}" }, mode: 'copy'
 
     input:
+    val asm
     path sites, stageAs: 'sites/*'
     tuple path(genome), path(fai)
     path versions

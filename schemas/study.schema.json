@@ -137,9 +137,9 @@
     },
     "goals": {
       "type": "array",
-      "items": {"type": "integer", "enum": [1, 2]},
+      "items": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
       "uniqueItems": true,
-      "description": "Which project goals this study can inform. 2 requires paired RNA-seq."
+      "description": "Which project goals this study can inform (PLAN.md §1). 4 requires paired RNA-seq."
     },
     "data_availability": {
       "type": "object",

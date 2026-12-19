@@ -133,6 +133,12 @@ run_job <- function(job, units, analysis, outliers = character()) {
   for (region in REGIONS) {
     r <- load_region(region, units)
     n <- nrow(r$meth)
+    if (n == 0) {
+      test_rows[[length(test_rows) + 1]] <<- cbind(base, region = region, genes_tested = 0, coef = "", n_sig = NA,
+                                                   up = NA, down = NA, large = NA, lambda = NA,
+                                                   note = "no genes pass coverage filter")
+      next
+    }
     bs <- BSseq(chr = rep("genes", n), pos = seq_len(n), M = r$meth, Cov = r$calls, sampleNames = units)
     fit <- DMLfit.multiFactor(bs, design = d, formula = formula)
     pct <- 100 * r$meth / r$calls
@@ -178,14 +184,17 @@ for (i in seq_len(nrow(jobs))) {
   units <- strsplit(job$units, ",")[[1]]
   cat(sprintf("%s: %s, %d units\n", job$job_id, job$formula, length(units)))
   body <- load_region("gene_body", units)
-  prop <- body$meth / body$calls
-  pca <- prcomp(t(prop), center = TRUE, scale. = FALSE)
-  ve <- 100 * pca$sdev^2 / sum(pca$sdev^2)
-  z <- scale(pca$x[, 1:2])
-  outliers <- units[apply(abs(z) > OUTLIER_SD, 1, any)]
-  pca_rows[[length(pca_rows) + 1]] <- data.frame(job_id = job$job_id, unit_id = units,
-    pc1 = round(pca$x[, 1], 4), pc2 = round(pca$x[, 2], 4), pc1_pct = round(ve[1], 2), pc2_pct = round(ve[2], 2),
-    outlier = units %in% outliers, stringsAsFactors = FALSE)
+  outliers <- character()
+  if (nrow(body$meth) >= 2 && length(units) >= 3) {
+    prop <- body$meth / body$calls
+    pca <- prcomp(t(prop), center = TRUE, scale. = FALSE)
+    ve <- 100 * pca$sdev^2 / sum(pca$sdev^2)
+    z <- scale(pca$x[, 1:2])
+    outliers <- units[apply(abs(z) > OUTLIER_SD, 1, any)]
+    pca_rows[[length(pca_rows) + 1]] <- data.frame(job_id = job$job_id, unit_id = units,
+      pc1 = round(pca$x[, 1], 4), pc2 = round(pca$x[, 2], 4), pc1_pct = round(ve[1], 2), pc2_pct = round(ve[2], 2),
+      outlier = units %in% outliers, stringsAsFactors = FALSE)
+  }
   run_job(job, units, "all_units")
   if (length(outliers)) {
     rest <- setdiff(units, outliers)
@@ -199,7 +208,10 @@ w(if (length(sig_rows)) do.call(rbind, sig_rows) else
     data.frame(job_id = character(), analysis = character(), region = character(), coef = character(),
                gene_id = character(), symbol = character(), mean_pct = numeric(), diff = numeric(), fdr = numeric()),
   "significant.tsv")
-w(do.call(rbind, pca_rows), "pca.tsv")
+w(if (length(pca_rows)) do.call(rbind, pca_rows) else
+    data.frame(job_id = character(), unit_id = character(), pc1 = numeric(), pc2 = numeric(),
+               pc1_pct = numeric(), pc2_pct = numeric(), outlier = logical()),
+  "pca.tsv")
 w(data.frame(key = c("dss_version", "r_version", "min_cpgs", "min_calls", "fdr", "outlier_sd"),
              value = c(as.character(packageVersion("DSS")), as.character(getRversion()), MIN_CPGS, MIN_CALLS, FDR, OUTLIER_SD)),
   "run_info.tsv")

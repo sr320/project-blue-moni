@@ -9,13 +9,14 @@
 // TLEN of primary, mapped, non-duplicate records with MAPQ >= params.min_mapq
 // (and, for paired libraries, proper pairs only).
 process MARKDUP {
-    tag "${sample_id}"
+    tag "${asm}:${sample_id}"
     label 'process_medium'
     container 'quay.io/biocontainers/mulled-v2-ac74a7f02cebcfcc07d8e8d1d750af9c83b4d45a:f70b31a2db15c023d641c32f433fb02cd04df5a6-0'
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/qc", mode: params.publish_mode, pattern: "*.markdup.txt"
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/bam", mode: params.publish_mode, pattern: "*.dedup.bam*", enabled: params.publish_bams
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*.markdup.txt"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/bam" }, mode: params.publish_mode, pattern: "*.dedup.bam*", enabled: params.publish_bams
 
     input:
+    val asm
     tuple val(sample_id), path(bam)
 
     output:

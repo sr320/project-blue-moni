@@ -284,3 +284,32 @@ def test_cli_network_failure_is_a_clean_error(repo_root, monkeypatch):
     assert res.exit_code == 1
     assert "could not read from ENA" in res.output and "Connection refused" in res.output
     assert not isinstance(res.exception, urllib.error.URLError)
+
+
+def test_filter_species_keeps_only_study_species(tmp_path, repo_root, monkeypatch):
+    runs_tsv = (FIXTURES / "PRJNA173440_read_run.tsv").read_text()
+    lines = runs_tsv.splitlines()
+    header = lines[0].split("\t")
+    tax_i = header.index("tax_id")
+    sci_i = header.index("scientific_name")
+    # Flip the last run to another species' taxid.
+    row = lines[-1].split("\t")
+    row[tax_i] = "99999"
+    row[sci_i] = "Other fish"
+    mixed = "\n".join([*lines[:-1], "\t".join(row)]) + "\n"
+    xml = (FIXTURES / "PRJNA173440_samples.xml").read_text()
+
+    def fake_get(url):
+        return mixed if "filereport" in url else xml
+
+    monkeypatch.setattr(ena, "_get", fake_get)
+    # Without filter_species, the mixed BioProject is refused.
+    with pytest.raises(ENAError, match="--filter-species"):
+        build_samplesheet("PRJNA173440", study_id="WANG2014_FIRST_METHYLOMES_WGBS",
+                          out_dir=tmp_path / "fail", condition_attributes=["sample_title"], repo=repo_root)
+    # With filter_species=True, only the study's species is kept and dropped taxa are logged.
+    report = build_samplesheet("PRJNA173440", study_id="WANG2014_FIRST_METHYLOMES_WGBS",
+                               out_dir=tmp_path / "ok", condition_attributes=["sample_title"],
+                               filter_species=True, repo=repo_root)
+    assert report["n_runs"] == len(lines) - 2
+    assert report["other_species_runs_dropped"] == {"Other fish (taxid 99999)": 1}

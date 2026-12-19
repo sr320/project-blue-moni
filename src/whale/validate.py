@@ -118,8 +118,8 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
 
     rel = study["paired_rnaseq"]["relationship"]
     goals = study.get("goals") or []
-    if 2 in goals and rel in ("none", "unknown"):
-        errors.append(f"goals includes 2 (methylation and expression) but paired_rnaseq/relationship is {rel}")
+    if 4 in goals and rel in ("none", "unknown"):
+        errors.append(f"goals includes 4 (methylation and expression) but paired_rnaseq/relationship is {rel}")
     if rel in ("same_animals", "same_design", "related") and not study["paired_rnaseq"].get("bioproject"):
         warnings.append("paired_rnaseq has a relationship but no bioproject")
 

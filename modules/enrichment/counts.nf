@@ -4,14 +4,15 @@
 // and commits gene x sample matrices built from them.
 
 process ENRICHMENT_COUNT {
-    tag "${sample_id}"
+    tag "${asm}:${sample_id}"
     label 'process_medium'
     container 'quay.io/biocontainers/python:3.12.12'
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/tiles", mode: params.publish_mode, pattern: "*.tiles_1kb.tsv.gz"
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/features", mode: params.publish_mode, pattern: "*.enrichment_features.tsv.gz"
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}/qc", mode: params.publish_mode, pattern: "*.enrichment_qc.tsv"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/tiles" }, mode: params.publish_mode, pattern: "*.tiles_1kb.tsv.gz"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/features" }, mode: params.publish_mode, pattern: "*.enrichment_features.tsv.gz"
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}/qc" }, mode: params.publish_mode, pattern: "*.enrichment_qc.tsv"
 
     input:
+    val asm
     tuple val(sample_id), path(fragments)
     path genome_fasta
     path features
@@ -37,11 +38,13 @@ process ENRICHMENT_COUNT {
 }
 
 process ENRICHMENT_QC_GATE {
+    tag "${asm}"
     label 'process_low'
     container 'quay.io/biocontainers/python:3.12.12'
-    publishDir "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${params.genome_assembly}", mode: 'copy'
+    publishDir path: { "${params.outdir}/${params.study_id}${params.part ? '/parts/' + params.part : ''}/${asm}" }, mode: 'copy'
 
     input:
+    val asm
     path reports, stageAs: "reports/*"
     path samplesheet
 

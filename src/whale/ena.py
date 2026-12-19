@@ -257,6 +257,7 @@ def build_samplesheet(
     design_table: Path | None = None,
     design_join: str | None = None,
     design_source: str | None = None,
+    filter_species: bool = False,
     repo: Path | None = None,
 ) -> dict:
     """Write samplesheet + FASTQ manifest + provenance for one BioProject.
@@ -303,10 +304,23 @@ def build_samplesheet(
     allowed = species.taxids(repo, sp) | ({exception["taxid"]} if exception else set())
     wrong_taxon = sorted(f"{r['run_accession']} ({r.get('scientific_name')}, taxid {r.get('tax_id')})"
                          for r in runs if r.get("tax_id") not in allowed)
+    dropped_other_species: dict[str, int] = {}
     if wrong_taxon:
-        raise ENAError(f"{len(wrong_taxon)} run(s) are not {sp['species']} "
-                       f"(taxid {', '.join(sorted(allowed, key=str))}): {wrong_taxon[:5]}. If the animals are, record "
-                       "data_availability.taxon_exception in the study YAML (docs/adding_a_study.md).")
+        if filter_species:
+            for r in runs:
+                if r.get("tax_id") not in allowed:
+                    label = f"{r.get('scientific_name') or 'unknown'} (taxid {r.get('tax_id')})"
+                    dropped_other_species[label] = dropped_other_species.get(label, 0) + 1
+            runs = [r for r in runs if r.get("tax_id") in allowed]
+            if not runs:
+                raise ENAError(f"{bioproject} has no runs for {sp['species']} "
+                               f"(taxid {', '.join(sorted(allowed, key=str))}); other taxa present: "
+                               f"{dict(sorted(dropped_other_species.items()))}")
+        else:
+            raise ENAError(f"{len(wrong_taxon)} run(s) are not {sp['species']} "
+                           f"(taxid {', '.join(sorted(allowed, key=str))}): {wrong_taxon[:5]}. If the animals are, "
+                           "record data_availability.taxon_exception in the study YAML (docs/adding_a_study.md); "
+                           "for a multi-species BioProject split per species, pass --filter-species.")
 
     attrs = fetch_sample_attributes(sorted({r["sample_accession"] for r in runs}))
     run_labels = parse_run_labels(runs, label_field, label_pattern) if label_field else {}
@@ -423,6 +437,8 @@ def build_samplesheet(
         provenance["taxon_exception"] = {
             "taxid": exception["taxid"], "reason": exception["reason"],
             "runs": sorted(r["run_accession"] for r in runs if r.get("tax_id") == exception["taxid"])}
+    if dropped_other_species:
+        provenance["other_species_runs_dropped"] = dict(sorted(dropped_other_species.items()))
     if multi_run:
         provenance["libraries_with_several_runs"] = multi_run
     if shared_biosamples:

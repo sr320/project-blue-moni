@@ -50,7 +50,7 @@ LOW, HIGH = 10, 50          # % methylation: a gene under LOW is "unmethylated",
 DENSITY_BINS = 25           # study-vs-study density grid, 4% cells
 VAR_RANGE = 25              # points between the highest and lowest study mean for a "variable" gene
 TOP_GENES = 200             # genes of each class listed on the gene-classes page
-WHOLE_GENOME = ("wgbs", "emseq")   # chemistries that sample every gene
+WHOLE_GENOME = ("wgbs", "emseq", "pbat")   # chemistries that sample every gene
 GENE_CLASSES = ("methylated", "unmethylated", "variable", "intermediate")
 
 # sample_metadata.tsv columns, in order
