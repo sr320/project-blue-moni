@@ -1,0 +1,106 @@
+# The one place this resource names its species, their assemblies and itself.
+# Read by src/whale/species.py and modules/common/species.nf; nothing else in
+# the code, workflows or schemas may hold these values (tests/test_species.py).
+#
+# One entry per species (PLAN.md §4.1). `assemblies` lists the assemblies a
+# dataset of that species is processed on, lead first; each needs an entry in
+# data/reference/genome_assemblies.yaml: `default: true` on the lead,
+# `check: true` on every other one. No assembly belongs to two species, and no
+# table, matrix, mask or page holds rows from two assemblies.
+#
+# The leads are proposals, checked against NCBI on 2026-12-19 and to be fixed
+# in Phase 2 (PLAN.md §9, decision 3). No species has a check assembly yet.
+#
+# `deposited_names` are the names a deposit may carry (the study schema's
+# `species`). `other_taxids` are taxids of subspecies or forms whose runs are
+# accepted as this species; none is filled in until Phase 1 confirms it.
+version: "0.2.0"
+resource: "Blue Moni"
+repository: "sr320/project-blue-moni"
+group: "Salmonidae"
+group_common_name: "salmonids"
+group_taxid: 8015
+
+species:
+  - key: "salmo_salar"
+    species: "Salmo salar"
+    common_name: "Atlantic salmon"
+    ncbi_taxid: 8030
+    other_taxids: []
+    deposited_names:
+      - "Salmo salar"
+    assemblies:
+      - "GCF_905237065.1"   # Ssal_v3.1: lead
+  - key: "oncorhynchus_mykiss"
+    species: "Oncorhynchus mykiss"
+    common_name: "rainbow trout"
+    ncbi_taxid: 8022
+    other_taxids: []
+    deposited_names:
+      - "Oncorhynchus mykiss"
+      - "Oncorhynchus mykiss gairdneri"
+    assemblies:
+      - "GCF_013265735.2"   # USDA_OmykA_1.1: lead
+  - key: "oncorhynchus_kisutch"
+    species: "Oncorhynchus kisutch"
+    common_name: "coho salmon"
+    ncbi_taxid: 8019
+    other_taxids: []
+    deposited_names:
+      - "Oncorhynchus kisutch"
+    assemblies:
+      - "GCF_002021735.2"   # Okis_V2: lead
+  - key: "oncorhynchus_tshawytscha"
+    species: "Oncorhynchus tshawytscha"
+    common_name: "Chinook salmon"
+    ncbi_taxid: 74940
+    other_taxids: []
+    deposited_names:
+      - "Oncorhynchus tshawytscha"
+    assemblies:
+      - "GCF_018296145.1"   # Otsh_v2.0: lead
+  - key: "salmo_trutta"
+    species: "Salmo trutta"
+    common_name: "brown trout"
+    ncbi_taxid: 8032
+    other_taxids: []
+    deposited_names:
+      - "Salmo trutta"
+    assemblies:
+      - "GCF_901001165.2"   # fSalTru1.2: lead
+  - key: "salvelinus_fontinalis"
+    species: "Salvelinus fontinalis"
+    common_name: "brook charr"
+    ncbi_taxid: 8038
+    other_taxids: []
+    deposited_names:
+      - "Salvelinus fontinalis"
+    assemblies:
+      - "GCF_029448725.1"   # ASM2944872v1: lead
+  - key: "salvelinus_alpinus"
+    species: "Salvelinus alpinus"
+    common_name: "Arctic charr"
+    ncbi_taxid: 8036
+    other_taxids: []
+    deposited_names:
+      - "Salvelinus alpinus"
+    assemblies:
+      - "GCF_045679555.1"   # SLU_Salpinus.1: lead
+  - key: "coregonus_clupeaformis"
+    species: "Coregonus clupeaformis"
+    common_name: "lake whitefish"
+    ncbi_taxid: 59861
+    other_taxids: []
+    deposited_names:
+      - "Coregonus clupeaformis"
+    assemblies:
+      - "GCF_020615455.1"   # ASM2061545v1: lead
+  - key: "thymallus_thymallus"
+    species: "Thymallus thymallus"
+    common_name: "grayling"
+    ncbi_taxid: 36185
+    other_taxids: []
+    deposited_names:
+      - "Thymallus thymallus"
+    assemblies:
+      - "GCA_023634145.1"   # fThyThy.pri.20220222: lead

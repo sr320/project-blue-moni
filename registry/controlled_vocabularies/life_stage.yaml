@@ -1,0 +1,12 @@
+# Life stages, for salmonids.
+version: "0.2.0"
+terms:
+  gamete: {label: Gamete}
+  embryo: {label: Embryo (fertilization to hatch, including eyed egg)}
+  alevin: {label: Alevin / sac fry}
+  fry: {label: Fry}
+  parr: {label: Parr / fingerling}
+  smolt: {label: Smolt, or parr-smolt transformation}
+  juvenile: {label: Juvenile (stage not given, or post-smolt before maturation)}
+  adult: {label: Adult (maturing or mature)}
+  mixed: {label: Several stages}

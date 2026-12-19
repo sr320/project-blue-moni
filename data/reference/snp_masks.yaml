@@ -1,0 +1,4 @@
+# C/T SNP masks (PLAN.md §4.3, docs/snp_mask.md), written by `whale record-mask`.
+# Each lists the reference CpGs on a SNP called from pooled WGBS libraries.
+# One mask per assembly; none has been called yet.
+masks: []

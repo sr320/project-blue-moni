@@ -1,0 +1,24 @@
+# The assembly registry that goes with tests/fixtures/config/species.yaml. Made up.
+version: "0.2.0"
+assemblies:
+  - assembly_id: "Ppri_1.0"
+    ncbi_assembly_accession: "GCF_100000001.1"
+    genbank_accession: "GCA_100000001.1"
+    species: "Piscis primus"
+    ncbi_taxid: 1001
+    annotation_release: "NCBI Piscis primus Annotation Release 100"
+    default: true
+  - assembly_id: "Ppri_2.0"
+    ncbi_assembly_accession: "GCF_100000002.1"
+    genbank_accession: "GCA_100000002.1"
+    species: "Piscis primus"
+    ncbi_taxid: 1001
+    annotation_release: "GCF_100000002.1-RS_2025_12"
+    check: true
+  - assembly_id: "Psec_1.0"
+    ncbi_assembly_accession: "GCF_200000001.1"
+    genbank_accession: "GCA_200000001.1"
+    species: "Piscis secundus"
+    ncbi_taxid: 1002
+    annotation_release: "NCBI Piscis secundus Annotation Release 100"
+    default: true

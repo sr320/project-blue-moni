@@ -1,0 +1,25 @@
+# Tissues, for salmonids. Phase 1 adds what the registered studies need.
+version: "0.2.0"
+terms:
+  liver: {label: Liver}
+  muscle: {label: Skeletal muscle (white, red or unspecified)}
+  brain: {label: Brain (whole or unspecified region)}
+  hypothalamus: {label: Hypothalamus}
+  pituitary: {label: Pituitary}
+  gill: {label: Gill}
+  head_kidney: {label: Head kidney}
+  kidney: {label: Trunk kidney}
+  spleen: {label: Spleen}
+  heart: {label: Heart}
+  intestine: {label: Intestine (any region)}
+  pyloric_caeca: {label: Pyloric caeca}
+  gonad: {label: Gonad (testis or ovary)}
+  male_gamete: {label: Sperm / milt}
+  female_gamete: {label: Oocyte / egg}
+  blood: {label: Blood or red blood cells}
+  fin: {label: Fin clip}
+  skin: {label: Skin}
+  whole_body: {label: Whole embryo, larva or fry}
+  cell_line: {label: Cultured cells}
+  mixed: {label: Several tissues pooled in one library}
+  other: {label: Other (describe in the study YAML)}
