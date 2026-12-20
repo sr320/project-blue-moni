@@ -3,22 +3,23 @@
 #
 #     source config/klone.env.sh
 #
-# The same layout as Red Whale's, under this project's own directories
-# (PLAN.md §6.2). None of them has been created on klone yet:
+# Under this project's own directories (PLAN.md §6.2):
 #   /gscratch/srlab     files used again and again: reference genomes and their
 #                       indexes, the Nextflow work directory
-#   /gscratch/scrubbed  files on their way somewhere else: FASTQ staged from
+#   /gscratch/coenv     files on their way somewhere else: FASTQ staged from
 #                       gannet, and outputs waiting to be uploaded to gannet.
-#                       Scrubbed deletes files untouched for 21 days and has
-#                       no backup, so nothing may live only there.
+#                       A lab fileset, not purged, but the copy of record is
+#                       on gannet: clear a study once its run is recorded.
+#                       (Red Whale used /gscratch/scrubbed; it sits near 97%
+#                       full, and a full scrubbed fails every write.)
 #
 # These paths are this project's own. White Whale and Red Whale use the same WHALE_*
 # variable names, so do not put them in a shell profile its jobs also read.
 
 export WHALE_REFERENCE="/gscratch/srlab/${USER}/blue-moni/reference"
 export WHALE_WORKDIR="/gscratch/srlab/${USER}/blue-moni/work"
-export WHALE_RAW="/gscratch/scrubbed/${USER}/blue-moni/raw"
-export WHALE_METHYLOMES="/gscratch/scrubbed/${USER}/blue-moni/methylomes"
+export WHALE_RAW="/gscratch/coenv/${USER}/blue-moni/raw"
+export WHALE_METHYLOMES="/gscratch/coenv/${USER}/blue-moni/methylomes"
 export WHALE_APPTAINER_CACHEDIR="/gscratch/scrubbed/${USER}/whale/apptainer-cache"   # shared with the whale projects: same images
 export NXF_TEMP="/gscratch/srlab/${USER}/blue-moni/tmp"
 

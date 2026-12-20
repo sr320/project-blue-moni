@@ -3,11 +3,10 @@
 # file's URL, SHA-256 and size under `url_base`.
 #
 # 2026-12-20: the directory below and its raw/, methylomes/ and reference/
-# folders exist on gannet and are served at `url_base` (a test file read back
-# over HTTPS). NOT CHECKED YET: gannet's free space (PLAN.md §9, decision 1),
-# and the upload path: a file sent from klone by rsync over key-only SSH
-# (BatchMode) to `upload_target` and read back from `url_base`
-# (docs/setup_gannet_klone.md, step 3).
+# folders exist on gannet and are served at `url_base`. The upload path works:
+# a file sent from klone by rsync over key-only SSH (BatchMode) to
+# `upload_target` was read back from `url_base` (docs/setup_gannet_klone.md,
+# step 3). NOT CHECKED YET: gannet's free space (PLAN.md §9, decision 1).
 version: "0.2.0"
 host: gannet
 hostname: gannet.fish.washington.edu

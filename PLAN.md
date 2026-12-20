@@ -371,7 +371,7 @@ run. The QC gate is set per chemistry before the first study.
 
 1. FASTQ is mirrored to gannet (`raw/<BioProject>/`, MD5-verified) before a
    study is claimed.
-2. A run copies FASTQ from gannet to `/gscratch/scrubbed` on klone. Studies
+2. A run copies FASTQ from gannet to `/gscratch/coenv` on klone. Studies
    over about 500 GB are staged and run in parts.
 3. `record-run` uploads CpG calls, feature tables and QC to gannet
    (`methylomes/<STUDY_ID>/<ACCESSION>/`) and commits the small summaries

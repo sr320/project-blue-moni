@@ -99,7 +99,7 @@ append the contents of `~/.ssh/id_ed25519_gannet.pub` to
 
 ```bash
 hyakstorage /gscratch/srlab
-hyakstorage /gscratch/scrubbed
+hyakstorage /gscratch/coenv
 hyakalloc
 ```
 
