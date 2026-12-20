@@ -198,6 +198,13 @@ jobs:
         run: |
           nextflow run workflows/pilot -profile test,docker
           python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST
+      # With the non-conversion filter, paired-end strand counts must still tell S3's
+      # swapped (complementary-strand) pairs apart: a recount from the filtered BAM
+      # once put every pair on the original strands (2026-12-20).
+      - name: "Pilot step for real (Docker), with the non-conversion filter"
+        run: |
+          nextflow run workflows/pilot -profile test,docker -resume --filter_non_conversion true
+          python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST --filtered
       - name: Run every step for real (Docker)
         run: nextflow run workflows/methylation -profile test,docker
       - name: Check the calls against the simulated methylation

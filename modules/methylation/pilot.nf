@@ -65,9 +65,14 @@ process PILOT_ALIGN {
     def multicore = Math.max(1, (task.cpus as int) / per_instance as int)
     def stem = "${sample_id}.${mode}"
     // With params.filter_non_conversion, as in the full run: unconverted reads
-    // are removed, then the report's strand counts and methylation are
-    // recounted from the filtered BAM (first read of a pair decides its
-    // strand), so the library type is judged on converted reads only.
+    // are removed and the report's methylation is recounted from the filtered
+    // BAM. Single-end strand counts are recounted too (XR/XG tell the four
+    // strands apart), so the library type is judged on converted reads only.
+    // Paired-end strand counts stay Bismark's, from before the filter: Bismark
+    // writes the C->T-converted mate as read 1 with the same XR/XG on every
+    // strand, so the BAM cannot tell OT from CTOT; a recount put every pair on
+    // the original strands and called a non-directional library directional
+    // (ARAVENACANALES2024, klone, 2026-12-20).
     // The setting arrives as an input, not read from params here: Nextflow's
     // cache key misses a param read through flag() inside a script, so
     // -resume reused unfiltered alignments after the filter was turned on
@@ -76,9 +81,9 @@ process PILOT_ALIGN {
         perl \$(command -v filter_non_conversion) ${paired ? '--paired' : '--single'} ${filter_args} ${stem}.bam
         mv ${stem}.nonCG_filtered.bam ${stem}.bam
         rm -f ${stem}.nonCG_removed_seqs.bam
-        grep -Ev '^((CT|GA)/){1,2}(CT|GA):|^C methylated in' ${stem}.align_report.txt > report.tmp
+        grep -Ev '${paired ? '' : '^((CT|GA)/){1,2}(CT|GA):|'}^C methylated in' ${stem}.align_report.txt > report.tmp
         sed -n '/^Sequences removed/p' ${stem}.non-conversion_filtering.txt | sed 's/^/Non-conversion filter: /' >> report.tmp
-        samtools view ${stem}.bam | awk -F'\\t' '
+        samtools view ${stem}.bam | awk -F'\\t' -v paired=${paired ? 1 : 0} '
             { xr = xg = xm = ""
               for (i = 12; i <= NF; i++) {
                   if (\$i ~ /^XR:Z:/) xr = substr(\$i, 6)
@@ -89,10 +94,11 @@ process PILOT_ALIGN {
               x += gsub(/x/, "", s); H += gsub(/H/, "", s); h += gsub(/h/, "", s) }
             function pct(a, b) { return (a + b) ? sprintf("%.1f%%", 100 * a / (a + b)) : "N/A" }
             END {
-              printf "CT/CT:\\t%d\\t((converted) top strand)\\n", n["CT/CT"]
-              printf "GA/CT:\\t%d\\t(complementary to (converted) top strand)\\n", n["GA/CT"]
-              printf "GA/GA:\\t%d\\t(complementary to (converted) bottom strand)\\n", n["GA/GA"]
-              printf "CT/GA:\\t%d\\t((converted) bottom strand)\\n", n["CT/GA"]
+              if (!paired) {
+                  printf "CT/CT:\\t%d\\t((converted) top strand)\\n", n["CT/CT"]
+                  printf "GA/CT:\\t%d\\t(complementary to (converted) top strand)\\n", n["GA/CT"]
+                  printf "GA/GA:\\t%d\\t(complementary to (converted) bottom strand)\\n", n["GA/GA"]
+                  printf "CT/GA:\\t%d\\t((converted) bottom strand)\\n", n["CT/GA"] }
               printf "C methylated in CpG context:\\t%s\\n", pct(Z, z)
               printf "C methylated in CHG context:\\t%s\\n", pct(X, x)
               printf "C methylated in CHH context:\\t%s\\n", pct(H, h) }' >> report.tmp
