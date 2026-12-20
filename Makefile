@@ -20,6 +20,7 @@ validate:
 # enrichment run are for one assembly at a time.
 stub:
 	nextflow run workflows/pilot -profile test -stub
+	bash tests/check_pilot_filter_resume.sh
 	nextflow run workflows/methylation -profile test -stub
 	nextflow run workflows/snp_mask -profile test -stub --genome_assembly TEST
 	nextflow run workflows/rnaseq -profile test -stub
