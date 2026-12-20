@@ -1,6 +1,6 @@
 """A study's paired RNA-seq: its sample sheet, and recording a finished run.
 
-Goal 2 (PLAN.md §7.2) relates methylation to expression for the studies whose
+Goal 4 (PLAN.md §1, §5.4) relates methylation to expression for the studies whose
 registration names RNA-seq under ``paired_rnaseq.bioproject``. Their RNA-seq
 lives beside the methylation data, in data/studies/<STUDY_ID>/rnaseq/:
 

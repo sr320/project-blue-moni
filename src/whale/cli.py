@@ -273,7 +273,7 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
                    "Every machine needs a bundle for each assembly in config/species.yaml.")
 @click.option("--dest", default=None, type=click.Path(file_okay=False),
               help="Bundle directory (default: $WHALE_REFERENCE/<ACCESSION>, else data/reference/<ACCESSION>).")
-@click.option("--rnaseq", is_flag=True, help="Also fetch the transcript FASTA and build tx2gene.tsv (Goal 2).")
+@click.option("--rnaseq", is_flag=True, help="Also fetch the transcript FASTA and build tx2gene.tsv (goal 4).")
 @click.option("--plan", "plan_only", is_flag=True, help="Show what would be fetched, with NCBI MD5s; download nothing.")
 @click.option("--check", "check_only", is_flag=True, help="Verify an existing bundle against its provenance.")
 def fetch_reference_cmd(assembly, dest, rnaseq, plan_only, check_only):
@@ -861,7 +861,7 @@ def build_cross_study_cmd(out, remote):
 @click.option("--offline", is_flag=True, help="Fetch nothing; the isoform measure is then left out.")
 def build_regulation_cmd(out, assembly, remote, cache, offline):
     """Relate gene methylation to expression in the merged studies with paired RNA-seq, on one
-    assembly (PLAN.md §3, goal 1), and write the page's data (site/atlas/regulation.html)."""
+    assembly (PLAN.md §1, goal 4), and write the page's data (site/atlas/regulation.html)."""
     from whale.regulation import RegulationError, build, summary_text, write
 
     repo = _repo()
@@ -1373,7 +1373,7 @@ def mcp_cmd(repo_path, assembly):
     repo = Path(repo_path).resolve() if repo_path else _repo()
     run(repo, assembly=_assemblies(repo, assembly)[0] if assembly else None)
 
-# --- RNA-seq (Goal 2): workflows/rnaseq, docs/rnaseq.md ---------------------
+# --- RNA-seq (goal 4): workflows/rnaseq, docs/rnaseq.md ---------------------
 
 @main.command("fetch-rnaseq-samplesheet")
 @click.option("--study", "study_id", required=True, help="The methylation study whose paired RNA-seq this is.")

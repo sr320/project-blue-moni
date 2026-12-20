@@ -1,4 +1,4 @@
-"""Methylation and expression in the same animals (PLAN.md §3, goal 1): `whale build-regulation`.
+"""Methylation and expression in the same animals (PLAN.md §1, goal 4): `whale build-regulation`.
 
 This module covers **level**, **variability**, **co-change** and **plasticity** for every merged
 study that has RNA-seq quantified and a declared pairing. It is copied from White Whale and made
@@ -154,7 +154,7 @@ def candidates(repo: Path, assembly: str | None = None) -> tuple[list[dict], lis
             continue                                   # parts are analysed with their whole study
         rnaseq = results_dir(repo, sid, assembly) / "rnaseq" / "rnaseq_summary.yaml"
         if not rnaseq.exists():
-            continue                                   # no RNA-seq: not a Goal 2 study yet
+            continue                                   # no RNA-seq: not a goal 4 study yet
         reg = regs.get(sid, {})
         match = (reg.get("paired_rnaseq") or {}).get("match")
         if not summ.get("snp_mask"):

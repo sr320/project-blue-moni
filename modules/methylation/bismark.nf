@@ -312,7 +312,8 @@ process BISMARK_METHYLATION_EXTRACTOR {
     // Strand-merged CpG calls are the per-sample unit of the shared matrices
     // (PLAN.md §6.2). Non-CpG context files are kept for the CHH-based
     // conversion estimate when a study has no spike-in.
-    // params.ignore_r2: the first bases of read 2 come from end repair with
+    // ignore_r2_bases (params.ignore_r2, else the chemistry default from
+    // workflows/methylation/main.nf: 0 for rrbs, 2 otherwise): the first bases of read 2 come from end repair with
     // unmethylated cytosines and read as unmethylated in every library type
     // (the M-bias plots of every paired study show it), so they are left out
     // of the calls. Paired-end only: read 1 has no such bias.

@@ -30,7 +30,7 @@ those libraries (and at least two) qualify. Comparing only libraries that count 
 both sides keeps a library lost on one assembly from looking like a gene effect.
 
 Genes are paired only through the map, never by GeneID, and differential results
-and the Goal 2 relationships are not compared here.
+and the goal 4 relationships are not compared here.
 """
 from __future__ import annotations
 

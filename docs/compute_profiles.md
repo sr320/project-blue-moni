@@ -71,7 +71,7 @@ variables instead.
 | `WHALE_REFERENCE` | directory holding `<ASSEMBLY>/genomic.fna` etc. | `data/reference` |
 | `WHALE_BISMARK_INDEX` | directory holding the cached indexes, `<ASSEMBLY>/bismark_genome/` | each assembly's reference bundle |
 | `WHALE_SALMON_INDEX` | directory holding the cached `salmon_index/` (workflows/rnaseq) | the reference bundle |
-| `WHALE_BOWTIE2_INDEX` | directory holding the cached `bowtie2_genome/` index ([enrichment tier](https://github.com/RobertsLab/project-white-whale/blob/69f3080/docs/enrichment.md)) | the reference bundle |
+| `WHALE_BOWTIE2_INDEX` | directory holding one cached index per assembly, as `<ACCESSION>/bowtie2_genome/` ([enrichment tier](https://github.com/RobertsLab/project-white-whale/blob/69f3080/docs/enrichment.md)) | the reference bundle |
 | `WHALE_METHYLOMES` | where per-sample outputs are published, one folder per assembly: `<STUDY_ID>/<ASSEMBLY>/` (RNA-seq under `<STUDY_ID>/<ASSEMBLY>/rnaseq/`) | `data/methylomes` |
 | `WHALE_WORKDIR` | Nextflow work directory, on fast local disk | `work` (klone: `/gscratch/srlab/$USER/blue-moni/work`) |
 | `WHALE_MAX_CPUS`, `WHALE_MAX_MEMORY` | local executor limits (desktop, raven) | 10 / 28 GB; 36 / 180 GB |

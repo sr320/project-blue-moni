@@ -192,7 +192,9 @@
 
    Every paired library also reads low at the first two bases of read 2
    (end repair); the workflow leaves them out of the calls
-   (`params.ignore_r2 = 2`).
+   (`--ignore_r2 2`). RRBS is the exception: `trim_galore --rrbs` already
+   clips those bases, so nothing more is left out. Set `params.ignore_r2` in
+   the study config only to override the chemistry's default.
 8. **Nothing to record by hand.** A run aligns to every assembly
    `config/species.yaml` lists for the study's species (reads are trimmed once), or to the ones named with
    `--genome_assembly`, and writes each assembly's outputs to

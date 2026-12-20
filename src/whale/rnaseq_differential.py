@@ -1,4 +1,4 @@
-"""Differential expression for a study's paired RNA-seq (PLAN.md §3, goal 1, on one assembly):
+"""Differential expression for a study's paired RNA-seq (PLAN.md §1, goal 4, on one assembly):
 `whale rnaseq-differential`.
 
 The contrasts come from the study's declared pairing, so that each one has a methylation

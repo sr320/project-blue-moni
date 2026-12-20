@@ -5,7 +5,7 @@ A bundle lives in ``$WHALE_REFERENCE/<ACCESSION>/`` (default
 
 * ``genomic.fna``   genome FASTA (Bismark), from NCBI
 * ``genomic.gtf``   RefSeq annotation, from NCBI
-* ``rna.fna``       transcript FASTA, only with ``--rnaseq`` (Salmon, Goal 2)
+* ``rna.fna``       transcript FASTA, only with ``--rnaseq`` (Salmon, goal 4)
 * ``tx2gene.tsv``   transcript -> NCBI GeneID, only with ``--rnaseq``
 * ``chrom.sizes``   sequence name and length, from the genome
 * ``features/``     BED6 tracks the per-sample summaries and analyses use
