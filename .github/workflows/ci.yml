@@ -127,10 +127,11 @@ jobs:
           nextflow run workflows/orthologs -profile test -stub
           test -s results/test/orthologs/orthofinder/Results_stub/Species_Tree/SpeciesTree_rooted_node_labels.txt
       # Last: these runs replace the session that `nextflow log last` and -resume read.
-      - name: Run the pilot DAG, and check a full run needs a recorded pilot
+      - name: Run the pilot DAG, check the filter is part of its cache key, and that a full run needs a recorded pilot
         run: |
           nextflow run workflows/pilot -profile test -stub
           test -s results/test/TEST2026_FIXTURE_WGBS/pilot/TEST/pilot.json
+          bash tests/check_pilot_filter_resume.sh
           ! nextflow run workflows/methylation -profile test -stub --require_pilot true
 
   rnaseq:

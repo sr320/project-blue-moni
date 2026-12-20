@@ -89,7 +89,7 @@ workflow {
         .combine(modes_ch)
         .combine(BISMARK_GENOME_PREPARATION.out.genome_dir)
         .map { sample_id, reads, mode, mode_args, a, genome_dir -> tuple(a, sample_id, mode, mode_args, reads, genome_dir) }
-    PILOT_ALIGN(align_in, baseAlignArgs())
+    PILOT_ALIGN(align_in, baseAlignArgs(), flag('filter_non_conversion') ? params.non_conversion_args.toString() : '')
 
     report_in = PILOT_ALIGN.out.reports
         .map { a, report, mbias -> tuple(a, [report, mbias]) }
