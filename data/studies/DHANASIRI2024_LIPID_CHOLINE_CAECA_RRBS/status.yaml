@@ -3,12 +3,12 @@
 study_id: DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS
 accession: PRJNA992799
 part: null
-stage: fastq_staged
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-20'
-nextflow_run: null
+nextflow_run: grave_mestorf
 notes: null
 history:
 - stage: claimed
@@ -23,3 +23,27 @@ history:
   date: '2026-12-20'
   machine: klone
   note: 24 files from the gannet mirror, MD5 checked
+- stage: aligned
+  date: '2026-12-20'
+  machine: klone
+  note: 24 libraries aligned; median mapping 39.75%
+- stage: called
+  date: '2026-12-20'
+  machine: klone
+  note: CpG calls for 24 libraries (run grave_mestorf)
+- stage: qc_passed
+  date: '2026-12-20'
+  machine: klone
+  note: 24 of 24 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-20'
+  machine: klone
+  note: summaries committed; 120 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-20'
+    machine: klone
+    nextflow_run: grave_mestorf
+    note: summaries committed; 120 files on gannet
