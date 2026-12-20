@@ -1,0 +1,66 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: ELKAMOUH2023_CRYO_SPERM_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB60577
+  sra: null
+  ena: ERP145656
+  geo: null
+  doi: 10.1038/s41598-023-44803-2
+  pmid: '37923780'
+  other: PRJEB60579 (empty twin project named in the paper)
+citation: El Kamouh M, Brionne A, Sayyari A, Laurent A, Labbé C (2023) Sci Rep 13:18943
+species: Oncorhynchus mykiss
+population: null
+original_assembly: GCF_002163495.1
+chemistry: rrbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 48
+  n_libraries: 48
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or the deposit.
+themes:
+- cryopreservation
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 304.3
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+limitations: RRBS covers about 4% of genomic CpGs per sample in trout sperm (9% pooled over 12 males), with few CpGs
+  shared across replicates (authors' own assessment). Some samples were resequenced after a new size selection.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper read in PMC full text (PMC10624875). Its data statement names PRJEB60579, which is an empty
+    twin project with the same title (no runs); the runs are in PRJEB60577. Design: sperm of 12 mature males, each split
+    four ways: fresh, and cryopreserved with DMSO, methanol or glycerol (12 x 4 = 48 libraries; BioSample titles maleN_fresh
+    / _DMSO / _MeOH / _glycerol), so the contrast is within male. Library: MspI digestion, Diagenode Premium RRBS kit
+    (Integragen), 2 x 100 bp NovaSeq 6000; mapped to Omyk_1.0. The same fresh-sperm libraries are reused by El Kamouh
+    et al. 2024 (Fish Physiol Biochem, PMID 38427283) to assess RRBS coverage; that is not a separate deposit.'
+  source_links:
+  - https://doi.org/10.1038/s41598-023-44803-2
+  - https://doi.org/10.1007/s10695-024-01326-5
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB60577

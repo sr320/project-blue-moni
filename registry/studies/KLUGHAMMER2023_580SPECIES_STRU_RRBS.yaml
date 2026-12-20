@@ -1,0 +1,79 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: KLUGHAMMER2023_580SPECIES_STRU_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA802599
+  sra: SRP357738
+  ena: null
+  geo: GSE195869
+  doi: 10.1038/s41467-022-34828-y
+  pmid: '36646694'
+  other: null
+citation: Klughammer J, Romanovskaia D, Nemc A, et al. (2023) Nat Commun 14:232
+species: Salmo trutta
+population: null
+original_assembly: RefFreeDMA consensus reference (TRO consensus, GSE195869)
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 18
+  n_libraries: 18
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - heart
+  - liver
+  - spleen
+  - kidney
+  - other
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq.
+themes:
+- tissue
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 13.2
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- low_replication
+limitations: Four fish and five tissues, not all tissues in every fish (kidney 3, swim bladder 2); only tissue contrasts
+  within animals are possible. 51 bp single-end reads.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Klughammer et al. 2023 (Nat Commun), 580-species RRBS survey; GSE195869 / PRJNA802599 is shared
+    across all species (3023 runs), and this file covers only the brown trout part. Methods read in PMC full text
+    (PMC9842680) and GEO sample records. RRBS after Klughammer et al. 2015: for most samples MspI + TaqI double
+    digest (MspI alone for some older samples; which applies to this species is in the paper''s Supplementary Data
+    1, not checked), end repair, A-tailing, adapter ligation, AMPure size selection (~100-1000 bp), pooled bisulfite
+    conversion, methylated and unmethylated spike-ins at 0.1%, HiSeq 3000 single-end; ENA fastq reads are 51 bp.
+    Read starts checked on 2000 reads (2026-12-20): ~90% CGG/TGG (MspI), ~3% CGA/TGA (TaqI). Runs ending ''_uc''
+    are unconverted libraries (GEO ''sample type: unconverted'') that RefFreeDMA used to build a consensus reference:
+    they carry no methylation and must be left out of methylation calling. The authors worked reference-free (RefFreeDMA,
+    BSMAP) and cross-mapped consensus fragments to reference genomes. Brown trout part: 4 adults (individuals 1,
+    3, 4 male, 2 female), 17 converted libraries: heart (4), liver (4), spleen (4), kidney (individuals 2-4; GEO
+    says ''Kidney'', head vs trunk not stated, recorded as kidney), swim bladder (individuals 1 and 3; recorded
+    as other), plus one unconverted library (SRR17851389, TRO_2_L_uc). n_runs counts all 18 runs; 17 carry methylation.
+    low_replication: 2-4 fish per tissue. Sample source not checked (Supplementary Data 1).'
+  source_links:
+  - https://doi.org/10.1038/s41467-022-34828-y
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195869
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA802599

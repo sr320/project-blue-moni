@@ -1,0 +1,72 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: IMR2026_EPIBROOD_LIVER_MUSCLE_EMSEQ
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1228634
+  sra: SRP566511
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salmo salar
+population: Farmed broodstock offspring, IMR Matre research station (Norway)
+original_assembly: null
+chemistry: emseq
+library_layout: paired
+platform: Illumina NovaSeq X Plus
+samples:
+  n_runs: 24
+  n_libraries: 24
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  - muscle
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: No RNA-seq found in this BioProject or by searching; the companion gonad EM-seq deposit is PRJNA1229185.
+    Not checked for an RNA-seq deposit under another title.
+themes:
+- transgenerational
+- tissue
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 918.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA1228634, 2026-12-20.'
+quality_flags:
+- unpublished
+- sex_unknown
+limitations: 'No paper: the meaning of "normal" and "late season" (presumed broodstock spawning season, as in the
+  NutrEpi/Epibrood programme) and the sampling design are inferred from sample titles only. Six fish per group.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Unpublished (Europe PMC, PubMed and Crossref searches on the accession and title, 2026-12-20,
+    found no paper). Submitter is the Institute of Marine Research (IMR); no person is named in the BioProject,
+    so the study_id uses IMR and the deposit year. Deposit: library_strategy WGS, but every experiment design says
+    "Prepared by enzymatic methyl library method by Novogene" and the title says EM-seq: chemistry emseq. 24 runs,
+    PE150, NovaSeq X Plus, 300-470 M reads each. Design from BioSample titles: liver and muscle of fry (dev_stage
+    fry, Matre), "normal season" vs "late season", 6 fish x 2 tissues per season (normal N01, N02, N03, N06, N09,
+    N12 in both tissues; late liver L01, L03, L04, L07, L09, L12 and muscle L03, L04, L07, L09, L10, L12, so 5 of
+    6 late fish probably give both tissues, inferred from matching numbers). Collection dates 2022-03-25 to 2022-06-02.
+    Sex not provided. Epibrood::Stamfisk appears to continue the IMR NutrEpi Work Package 2 spawning-season study
+    (Saito et al. 2025, PRJNA642998), but with different animals (2022 collections, fry liver and muscle); not confirmed.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1228634
+  - https://www.ebi.ac.uk/ena/browser/view/PRJNA1228634

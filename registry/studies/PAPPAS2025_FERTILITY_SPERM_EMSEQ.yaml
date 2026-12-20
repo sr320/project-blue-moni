@@ -1,0 +1,67 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: PAPPAS2025_FERTILITY_SPERM_EMSEQ
+aree_study_id: null
+accessions:
+  bioproject: PRJNA803600
+  sra: SRP358440
+  ena: null
+  geo: null
+  doi: 10.1038/s41437-025-00756-y
+  pmid: '40097595'
+  other: null
+citation: Pappas F, Johnsson M, Andersson G, Debes PV, Palaiokostas C (2025) Heredity
+species: Salvelinus alpinus
+population: Swedish breeding program (Arctic Superior), generation 8
+original_assembly: ASM291031v2 (Salvelinus sp. IW2-2015, GCF_002910315.2)
+chemistry: emseq
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 48
+  n_libraries: 48
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or deposit.
+themes:
+- none
+factors: []
+goals:
+- 1
+- 2
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 2109.2
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags: []
+limitations: 'No treatment: the paper relates sperm methylation to continuous sperm-quality traits (CASA) and pedigree
+  in one tank of breeding-program males, so there is no group contrast. Very large download (~2.1 TB).'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Pappas et al. 2025 (Heredity) names PRJNA803600; methods read in PMC full text (PMC12056074).
+    Males of the 8th generation of the Swedish Arctic charr breeding program (Arctic Superior; deposit age 4), known
+    pedigree, one indoor tank, ambient temperature; milt stripped at 3+ years, sperm quality by CASA the same day,
+    sperm fixed in ethanol. Library: NEBNext Enzymatic Methyl-seq, NovaSeq 6000 S4 2x150 bp, PhiX 10%; pUC19 (methylated)
+    and lambda (unmethylated) controls. Authors mapped with Bismark to Salvelinus sp. ASM291031v2 and deduplicated.
+    The paper reports 47 sperm samples and ''48 EM-seq libraries ... including two controls''; the deposit has 48
+    runs (isolates 1-48, all >60 Gbases, all ''semen''), so the 47 vs 48 count is not resolved: check the sample
+    sheet. Same lab and breeding program as PRJNA1337416 (milt ms-ddRAD, 2023), which appears to be a later cohort.
+    Goal 3 left out: no groups.'
+  source_links:
+  - https://doi.org/10.1038/s41437-025-00756-y
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803600
+  - https://github.com/pappasfotios/AC_EMseq

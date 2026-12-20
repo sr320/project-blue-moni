@@ -101,6 +101,14 @@
   .track.done span.on, .track.done span.now { background: var(--done); }
   .stage-cell { display: flex; align-items: center; gap: 10px; cursor: default; }
   .stage-name { font-size: 13px; color: var(--text-secondary); }
+  .grid td.cell { text-align: center; min-width: 44px; padding: 6px 4px; }
+  .grid th.term { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; padding: 6px 2px; vertical-align: bottom; }
+  .grid .n { font-variant-numeric: tabular-nums; font-size: 13px; }
+  .grid .mini { display: flex; height: 4px; width: 28px; margin: 3px auto 0; border-radius: 2px; overflow: hidden; background: var(--track); }
+  .grid .mini i { display: block; height: 100%; }
+  .grid .mini i.d { background: var(--done); }
+  .grid .mini i.p { background: var(--fill-current); }
+  .grid .mini i.r { background: var(--fill); opacity: .45; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-secondary); margin: 8px 0 0; padding: 0; list-style: none; }
   .legend li { display: flex; align-items: center; gap: 6px; }
   .legend .n { font-variant-numeric: tabular-nums; color: var(--text-muted); }
@@ -206,6 +214,13 @@
     </div>
   </section>
 
+  <section aria-labelledby="h-grids">
+    <h2 id="h-grids">Species by tissue, species by theme</h2>
+    <p class="lede">Registered studies counted per species and tissue, and per species and theme. A study with several tissues or themes counts in each. The bar under each count shows how many are merged (green), in progress (dark blue) or only registered (light blue). Hover a cell for its studies.</p>
+    <div class="card scroll"><table class="grid" id="grid-tissue"><thead></thead><tbody></tbody></table></div>
+    <div class="card scroll" style="margin-top:12px"><table class="grid" id="grid-theme"><thead></thead><tbody></tbody></table></div>
+  </section>
+
   <section aria-labelledby="h-studies">
     <h2 id="h-studies">Where every study is</h2>
     <p class="lede">One row per BioProject in the backlog. The bar fills as a study moves through the pipeline; green means merged to main.</p>
@@ -305,6 +320,7 @@
   const tiles = [
     { label: "Studies in the backlog", value: fmt(t.backlog), sub: `${fmtSize(t.backlog_gb)} of FASTQ` },
     { label: "Species", value: fmt(data.species.filter((s) => s.backlog).length), sub: `of ${fmt(data.species.length)} with a reference assembly here` },
+    { label: "Excluded", value: fmt(t.excluded), sub: "with a reason each; hover the row" },
     { label: "In progress", value: fmt(t.in_progress), sub: `claimed by a machine · ${fmt(t.registered)} registered on main` },
     { label: "Merged", value: fmt(t.done), sub: `on the lead assembly of their species · ${fmt(t.second_assembly_check_pending)} still owe a second-assembly check` },
     { label: "FASTQ on gannet", value: `${fmt(t.mirrored_gb, 1)} GB`, sub: `${fmt(t.mirrored_studies)} of ${fmt(t.backlog)} studies, any part` },
@@ -329,6 +345,32 @@
     </tr>`;
   }).join("");
   const tip = $("tip");
+
+  // --- Species x tissue and species x theme ---
+  function grid(id, g, what) {
+    const table = $(id);
+    if (!g.columns.length) {
+      table.querySelector("tbody").innerHTML = `<tr><td class="muted">No registered study has a ${what} yet.</td></tr>`;
+      return;
+    }
+    table.querySelector("thead").innerHTML = `<tr><th>Species</th>${g.columns.map((c) =>
+      `<th class="term" title="${esc(c.label)}">${esc(c.id.replace(/_/g, " "))}</th>`).join("")}<th class="num">No ${what}</th></tr>`;
+    table.querySelector("tbody").innerHTML = g.rows.map((r) => {
+      const sp = speciesByKey[r.species];
+      const cells = g.columns.map((c) => {
+        const v = r.cells[c.id];
+        if (!v) return `<td class="cell"><span class="muted">·</span></td>`;
+        const reg = v.studies - v.done - v.in_progress;
+        return `<td class="cell" title="${esc(v.study_ids.join("\n"))}"><div class="n">${fmt(v.studies)}</div>` +
+          `<div class="mini" aria-hidden="true"><i class="d" style="width:${100 * v.done / v.studies}%"></i>` +
+          `<i class="p" style="width:${100 * v.in_progress / v.studies}%"></i><i class="r" style="width:${100 * reg / v.studies}%"></i></div></td>`;
+      }).join("");
+      return `<tr><td><i>${esc(sp ? sp.species : r.species)}</i></td>${cells}<td class="num">${r.unassigned ? fmt(r.unassigned) : ""}</td></tr>`;
+    }).join("");
+  }
+  grid("grid-tissue", data.grids.tissue, "tissue");
+  grid("grid-theme", data.grids.theme, "theme");
+
   const body = $("studies").querySelector("tbody");
   body.innerHTML = data.studies.map((s, i) => {
     const idx = s.stage_index;
@@ -363,6 +405,7 @@
     }).join("<br>");
     tip.innerHTML = `<b>${esc(s.study_id || s.accession)}</b>` +
       (s.updated ? `<span class="muted">updated ${esc(s.updated)}${s.machine ? " on " + esc(s.machine) : ""}</span><br>` : "") + lines +
+      (s.excluded_reason ? `<div style="margin-top:6px;white-space:normal"><b>Excluded:</b> ${esc(s.excluded_reason)}</div>` : "") +
       (s.notes ? `<div class="muted" style="margin-top:6px;white-space:normal">${esc(s.notes)}</div>` : "");
     tip.style.display = "block";
     const r = tip.getBoundingClientRect();

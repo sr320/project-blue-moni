@@ -1,0 +1,80 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment and BioSample XML), paper from the PMC full text. `factors` is empty on purpose: the design
+# is filled from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not
+# confirmed is said so in provenance/curation_notes.
+study_id: SAVILAMMI2021_TEMPERATURE_EMBRYO_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA588748
+  sra: SRP234613
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2020.1795597
+  pmid: '32660325'
+  other: null
+citation: Sävilammi T, Papakostas S, Leder EH, Vøllestad LA, Debes PV, Primmer CR (2021) Epigenetics
+  16(3):271-288
+species: Thymallus thymallus
+population: Five Norwegian populations (Otta, Steinbekken, Harrtjonn, Valae, Kvita), Gudbrandsdalslagen
+  system
+original_assembly: null
+chemistry: wgbs
+library_layout: paired
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 104
+  n_libraries: 26
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - whole_body
+  life_stages:
+  - embryo
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJNA419685
+  notes: The paper uses mRNA-seq of 34 embryos from the same common-garden experiment (4 of the 5
+    populations, no Steinbekken; same two temperatures) but sampled at 140 degree days, not 205, and
+    from different embryos (HiSeq 2000, PE100).
+themes:
+- temperature
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 323.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20. 26 embryos x 4 lane runs =
+    104 runs.'
+quality_flags:
+- low_replication
+- sex_unknown
+limitations: 'Low coverage (about 12x per embryo, 75 bp PE) and 2-3 embryos per population x
+  temperature cell; embryos within a population come from one pooled-parent fertilization, so they are
+  siblings or half-siblings. The grayling lead assembly (GCA_023634145.1) has no annotation, so gene and
+  promoter features need a lift-over or an annotation before gene-level results.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Common garden: eggs of 4-5 females fertilized with pooled sperm of 4-6 males per
+    population; three warmer-origin (Otta, Steinbekken, Harrtjonn) and two colder-origin (Valae, Kvita)
+    populations, reared at 7.0 or 10.2 C and sampled at the eyed-egg stage (about 205 degree days).
+    26 whole embryos, 4 or 6 per population with 2-3 per temperature; BioSample attributes give
+    population (breeding_history), thermal origin (ecotype) and temperature (treatment). Library:
+    Covaris shearing, end repair and A-tailing, TruSeq adapters, MethylCode bisulfite conversion after
+    ligation, 6 PCR cycles (KAPA HiFi Uracil+), HiSeq 3000 PE75: whole-genome bisulfite, low coverage.
+    The deposit library_selection "RT-PCR" is wrong; this is methylation data (wgbs). Mapped with Bismark
+    to the Savilammi et al. 2019 chromosome-level grayling assembly (accession not given in the text
+    read), not the lead GCA_023634145.1. Sex: the authors inferred it from sdY coverage; the deposit
+    says missing. Spike-in not checked.'
+  source_links:
+  - https://doi.org/10.1080/15592294.2020.1795597
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA588748

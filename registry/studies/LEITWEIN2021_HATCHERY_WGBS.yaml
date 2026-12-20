@@ -1,0 +1,81 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# BioSample XML), papers from the PMC full text (both open access). `factors` is empty on purpose: the
+# design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything
+# not confirmed is said so in provenance/curation_notes.
+study_id: LEITWEIN2021_HATCHERY_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA678281
+  sra: SRP292494
+  ena: null
+  geo: null
+  doi: 10.1111/eva.13235
+  pmid: '34745334'
+  other: 'Second paper on the same deposit (liver): Leitwein et al. 2022 Genome Biol Evol 14(4):evac036,
+    doi 10.1093/gbe/evac036, PMID 35276004 (correction: doi 10.1093/gbe/evac137).'
+citation: Leitwein M, Laporte M, Le Luyer J, Mohns K, Normandeau E, Withler R, Bernatchez L (2021) Evol
+  Appl 14(10):2402-2413; and Leitwein M, Wellband K, Cayuela H, et al. (2022) Genome Biol Evol 14(4):evac036
+species: Oncorhynchus kisutch
+population: Quinsam and Conuma rivers (hatcheries), British Columbia, Canada
+original_assembly: GCA_002021735.1
+chemistry: wgbs
+library_layout: paired
+platform: Illumina HiSeq X Ten
+samples:
+  n_runs: 71
+  n_libraries: 71
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  - liver
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: null
+  notes: The 2022 paper did tissue-matched RNA-seq on the same 47 livers (NEBNext Ultra II Directional
+    mRNA, NovaSeq 6000, 100 bp PE). Its data statement gives PRJNA678281 runs SRR19843920-SRR19843966,
+    but those 47 runs are the liver WGBS runs. No coho RNA-seq of these fish was found in this BioProject
+    or by an NCBI BioProject search (Quinsam/Conuma, 2026-12-20). The RNA-seq looks undeposited; ask the
+    authors before counting this as a goal 4 study.
+themes:
+- rearing_environment
+- tissue
+- sex
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 2336.8
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20. 24 milt runs (649.2 GB,
+    public 2021-09-02) and 47 liver runs (1687.6 GB, public 2022-07-20).'
+quality_flags: []
+limitations: 'Hatchery and wild fish are genetically indistinguishable within a river, but river and
+  hatchery program are crossed with only 5-7 fish per cell. The 24 males have both milt and liver, so
+  those two tissues are not independent samples. The paired liver RNA-seq is described in the paper but
+  was not found in SRA.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'One deposit, two papers. Adult coho returning to spawn after about 1.5 years at sea,
+    hatchery- vs wild-born, from Quinsam and Conuma hatcheries (BC). Milt (2021 paper): 24 males,
+    Quinsam 7 wild / 5 hatchery, Conuma 6 wild / 6 hatchery (sample aliases S_nn). Liver (2022 paper):
+    47 of 48 sampled fish, the same 24 males (aliases F_nn with the same numbers; groups match one to one
+    in the deposit) plus 23 females (Quinsam 6 wild / 6 hatchery, Conuma 7 wild / 5 hatchery, less one).
+    WGBS at Genome Quebec; the papers say 100 bp PE on HiSeq X, but ENA spot lengths are about 280-300 bp,
+    so the read length is unconfirmed. Mapped (WALT, MethPipe) to Okis_V1 GCA_002021735.1 masked for C-T
+    SNPs. DMRs with DSS. Spike-in not checked. No evidence that these adults are the same animals as any
+    other coho deposit: PRJNA389610 is smolts sampled in 2014 (Capilano and Quinsam), and PRJNA937312 is
+    a different lab (University of Calgary) and design.'
+  source_links:
+  - https://doi.org/10.1111/eva.13235
+  - https://doi.org/10.1093/gbe/evac036
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA678281

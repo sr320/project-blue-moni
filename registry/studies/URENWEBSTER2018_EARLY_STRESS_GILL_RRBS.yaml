@@ -1,0 +1,74 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: URENWEBSTER2018_EARLY_STRESS_GILL_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB25637
+  sra: null
+  ena: ERP107572
+  geo: null
+  doi: 10.1080/15592294.2018.1554520
+  pmid: '30526303'
+  other: null
+citation: Uren Webster TM, Rodriguez-Barreto D, Martin SAM, Van Oosterhout C, Orozco-terWengel P, Cable J, Hamilton
+  A, Garcia de Leaniz C, Consuegra S (2018) Contrasting effects of acute and chronic stress on the transcriptome,
+  epigenome, and immune response of Atlantic salmon. Epigenetics 13(12):1191-1207
+species: Salmo salar
+population: Hatchery stock, 10 families (Swansea University)
+original_assembly: null
+chemistry: rrbs
+library_layout: single
+platform: Illumina NextSeq 500
+samples:
+  n_runs: 24
+  n_libraries: 24
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gill
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJEB25636
+  notes: RNA-seq in PRJEB25636 (48 runs, PE). RNA and DNA were extracted together (Qiagen AllPrep) from the gills
+    of the same 24 fish (8 control, 8 acute, 8 chronic); the other 24 RNA-seq libraries are LPS-exposed fish with
+    no methylation data. Pair by fish number (RRBS "15_gill" = RNA-seq "15_G").
+themes:
+- handling_or_confinement
+- temperature
+- rearing_environment
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 49.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJEB25637, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+limitations: One tissue at one time point (four months post hatch), eight fish per group from two replicate tanks;
+  single-end 76 bp RRBS.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper data statement names PRJEB25637 for RRBS and PRJEB25636 for RNA-seq (PMC full text). Design:
+    eggs from 10 families split into control, acute stress (cold shock and air exposure in late embryogenesis) and
+    chronic stress (no tank enrichment/cover during the larval stage), 2 replicate tanks of 500 eggs each; gills
+    sampled at 1532 degree-days (about four months after hatch); 8 fish per group (4 per tank). RRBS: Diagenode
+    Premium RRBS kit (MspI), NextSeq 500 SE76; spike-in methylation controls gave 99.7% conversion. Bismark v0.17.0;
+    the RRBS reference version is not named (RNA-seq used GCF_000233375.1 ICSASG_v2), so original_assembly is left
+    null. The acute stressor was a cold shock: themes include temperature.'
+  source_links:
+  - https://doi.org/10.1080/15592294.2018.1554520
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB25637
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB25636

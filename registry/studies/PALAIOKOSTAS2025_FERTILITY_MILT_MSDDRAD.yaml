@@ -1,0 +1,69 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: PALAIOKOSTAS2025_FERTILITY_MILT_MSDDRAD
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1337416
+  sra: SRP630383
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salvelinus alpinus
+population: Swedish breeding program (Arctic Superior)
+original_assembly: null
+chemistry: ms_ddrad
+library_layout: paired
+platform: Illumina NovaSeq X
+samples:
+  n_runs: 172
+  n_libraries: 172
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit.
+themes:
+- none
+factors: []
+goals: []
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 22.1
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. ENA lists no reads for
+    18 of the 172 runs (NCBI SRA runinfo has reads for all 172, 9.7 GB as SRA); 22.1 GB is for the 154 runs ENA
+    serves.'
+quality_flags:
+- unpublished
+- enrichment_assay
+limitations: 'Not bisulfite and not a listed chemistry: a methylation-sensitive ddRAD (AciI x MseI) that reads methylation
+  only as presence or depth of AciI-cut tags, so no per-CpG proportion and no workflow. Several runs have almost
+  no reads.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Chemistry checked (2026-12-20): every experiment''s design is ''ddRAD:AciI - MseI''; no library
+    protocol given. Base composition of 2000 reads of SRR35709337 is unconverted (C 23%, T 27%), and reads start
+    with the AciI (CGC) or MseI (TAA) remnant: not epiGBS or bsRADseq (no bisulfite) and not MethylRAD (no methylation-dependent
+    enzyme). AciI (CCGC) is blocked by CpG methylation, so methylation shows as missing or reduced tags, the ''simultaneous
+    screen of genome and methylome'' of the BioProject. No term in assay_chemistry.yaml fits, so chemistry is null;
+    enrichment_assay is set as the nearest flag (counts, not base resolution). 172 males, milt, ''Arctic Superior''
+    breeding program, Kalarne, Sweden, collected 2023-10. ENA serves one fastq per run (130 bp per spot) although
+    layout is PAIRED. No paper found (Europe PMC, 2026-12-20). Study ID uses the likely PI: the BioProject is from
+    SLU and cites grant 2022-00348 (Formas EpibreedCharr), which funds Palaiokostas'' group (Pappas et al. 2025
+    acknowledgements); submitter names are hidden. Same program as PRJNA803600 (PAPPAS2025_FERTILITY_SPERM_EMSEQ,
+    8th generation, stripped at 3+), probably different fish.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1337416

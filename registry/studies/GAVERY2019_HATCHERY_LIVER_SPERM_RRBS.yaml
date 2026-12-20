@@ -1,0 +1,70 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: GAVERY2019_HATCHERY_LIVER_SPERM_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA525072
+  sra: SRP187291
+  ena: null
+  geo: null
+  doi: 10.3390/genes10050356
+  pmid: '31075961'
+  other: null
+citation: Gavery MR, Nichols KM, Berejikian BA, et al. (2019) Genes 10(5):356
+species: Oncorhynchus mykiss
+population: Methow River summer steelhead (Winthrop National Fish Hatchery broodstock crosses)
+original_assembly: GCF_002163495.1
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 2500; Illumina HiSeq 4000
+samples:
+  n_runs: 100
+  n_libraries: 100
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  - male_gamete
+  life_stages:
+  - juvenile
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or the deposit.
+themes:
+- rearing_environment
+- transgenerational
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 201.2
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- mixed_read_lengths
+limitations: Males only; the sperm set has strong family effects (22 families) that must enter the model. Immediate and
+  intergenerational libraries were sequenced on HiSeq 2500, persistent ones on HiSeq 4000 (batch = time point).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names this BioProject; read in PMC full text (PMC6563097). Methow River steelhead, embryos of
+    22 families split between hatchery tanks and a simulated stream channel for 8 months, then a common hatchery tank
+    for 12 months. RRBS: liver of age-1 males at the end of treatment (10 hatchery, 10 stream), liver of immature age-2
+    males after common rearing (10 + 10), and sperm of males maturing at age 2 (30 + 30); 100 libraries, matching the
+    BioSamples (age1/age2, Liver/Sperm, hatchery/stream). Gel-free MspI RRBS (Boyle et al. 2012), TruSeq adapters, 7-19
+    samples per pool, 100 bp single-end; mapped to Omyk_1.0. The age-1 liver fish are not the age-2 fish (lethal sampling).
+    Same Methow River stock as GAVERY2018 and Nilsson 2021, different animals. Read lengths 100 and 101 bp.'
+  source_links:
+  - https://doi.org/10.3390/genes10050356
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA525072

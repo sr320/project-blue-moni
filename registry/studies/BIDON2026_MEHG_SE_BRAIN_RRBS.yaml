@@ -1,0 +1,69 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: BIDON2026_MEHG_SE_BRAIN_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA803611
+  sra: SRP358445
+  ena: null
+  geo: null
+  doi: 10.1016/j.aquatox.2026.107706
+  pmid: '41506189'
+  other: null
+citation: Bidon M, Saito T, Skjaerven KH, et al. (2026) Aquat Toxicol 291:107706
+species: Oncorhynchus mykiss
+population: null
+original_assembly: null
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 4000
+samples:
+  n_runs: 18
+  n_libraries: 18
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - brain
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA781457
+  notes: 'PRJNA781457 ''Mersel brain RNAseq'': 18 brain RNA-seq runs labelled R1-R18, the same labels as the 18 RRBS
+    libraries (R1-R18), from the 3 diet groups; pair by label.'
+themes:
+- pesticide_or_pollutant
+- nutrition
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 21.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- design_from_paper
+limitations: The BioSamples do not record diet group; the R1-R18 to group key must come from the paper or authors. 50
+  bp single-end reads.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper matched by design and lab (INRAE NuMeA with IMR Bergen; abstract read, full text not open access);
+    the BioProject names no paper. Six-month feeding trial: low basal Se diet without Hg (control), + 2 mg Hg/kg as methylmercury,
+    or MeHg + 1.5 mg Se/kg as selenomethionine; brain RRBS and RNA-seq. Deposit: 18 female juvenile brains (10 months),
+    RRBS R1-R18, 51 bases per read, HiSeq 4000; group sizes presumably 6 per diet, not confirmed. Library protocol and
+    mapping assembly not confirmed (same IMR pipeline as WISCHHUSEN2020 likely).'
+  source_links:
+  - https://doi.org/10.1016/j.aquatox.2026.107706
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803611
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA781457

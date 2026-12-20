@@ -1,0 +1,67 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: IMR2020_ISOGENIC_GONAD_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA662262
+  sra: SRP281943
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salmo salar
+population: IMR isogenic line L3 and normal diploid farmed fish (Norway)
+original_assembly: null
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 8
+  n_libraries: 8
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gonad
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: No RNA-seq in the BioProject; none searched under other titles.
+themes:
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 267.3
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA662262, 2026-12-20.'
+quality_flags:
+- unpublished
+- no_spike_in
+limitations: 'No paper; four fish per group, one line contrast. SPLAT is a post-bisulfite adaptor-ligation method:
+  check directionality (Bismark --non_directional may be needed) in the pilot step.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Unpublished (no paper found by accession or title, 2026-12-20). Submitter: Institute of Marine
+    Research; no person named, so the study_id uses IMR and the deposit year. Deposit library_strategy WGS, but
+    the BioProject description states WGBS: gonads of 4 female normal diploid (C1, C3, C6, C8) and 4 female isogenic
+    line L3 fish (K1, K2, K5, K7), sampled October 2017, average whole-fish weight 35 g; DNA with Qiagen Blood and
+    Tissue kit; WGBS libraries from 500 ng by SPLAT (SPlinted Ligation Adapter Tagging, PMID 27899585); one NovaSeq
+    S4 lane, 2x150 bp, with PhiX (not a methylation spike-in). Deposit dev_stage says adult, but 35 g fish are juveniles:
+    recorded as juvenile. chemistry wgbs (SPLAT is a whole-genome bisulfite library method); the brief has no separate
+    term for it.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA662262
+  - https://pubmed.ncbi.nlm.nih.gov/27899585/

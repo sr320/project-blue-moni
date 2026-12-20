@@ -5,7 +5,7 @@ pipeline so that species, tissues and environments can be compared. Built from
 [Red Whale](https://github.com/sr320/project-red-whale), which was built from
 [White Whale](https://github.com/RobertsLab/project-white-whale).
 
-**Status: Phase 0, the scaffold, is in place. No study has been run.**
+**Status: Phase 1, the registry, is done: 57 studies registered across eight species, 8 excluded with reasons. No study has been run.**
 [PLAN.md](PLAN.md) has the goals, the survey of public data, the decisions and
 the phases.
 
@@ -14,8 +14,9 @@ the phases.
 | Path | What |
 |---|---|
 | `config/species.yaml` | The nine species and the reference assembly each is aligned to |
-| `registry/backlog.tsv` | 47 public studies (1,655 runs, 11.3 TB) found on ENA on 2026-12-19; chemistry not yet confirmed |
-| `registry/studies/` | One registration per study, added as studies are claimed |
+| `registry/backlog.tsv` | 65 rows, one per public deposit and species (17.6 TB to process), from the sweeps of 2026-12-19 and 2026-12-20 |
+| `registry/excluded.tsv` | Rows that will not be processed, each with its reason |
+| `registry/studies/` | One registration per study: paper, chemistry, tissues, life stages, themes, RNA-seq pairing |
 | `workflows/`, `modules/` | Nextflow: pilot, methylation (Bismark), SNP mask, RNA-seq, enrichment |
 | `src/whale/` | The `whale` command: claim, stage, record, validate, build the dashboard |
 | `site/` | The dashboard (`site/index.html` reads `site/data.json`) |

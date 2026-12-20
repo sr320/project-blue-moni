@@ -22,7 +22,7 @@ species: "Salmo salar"   # as deposited; one of `deposited_names` in config/spec
 population: null
 original_assembly: null
 
-chemistry: null          # assay_chemistry.yaml: wgbs | emseq | pbat | rrbs | epigbs | mbd_bs | medip | mbd | methylrad
+chemistry: null          # assay_chemistry.yaml: wgbs | emseq | pbat | rrbs | epigbs | mbd_bs | bs_capture | bs_amplicon | medip | mbd | methylrad
 library_layout: null     # paired | single | mixed
 platform: null
 
@@ -40,6 +40,10 @@ paired_rnaseq:
   relationship: unknown  # rnaseq_relationship.yaml
   bioproject: null
   notes: null
+
+# What the study is about, as stressor.yaml terms (PLAN.md §5.3): the species x
+# theme grid and the theme pages read this. Set at registration.
+themes: []
 
 # One entry per design factor; factor_standardized is a stressor.yaml term.
 factors: []

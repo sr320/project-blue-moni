@@ -36,7 +36,7 @@ import yaml
 from whale import species
 from whale.paths import SUMMARY_NAME
 from whale.reference import gene_info_path, read_gene_info
-from whale.registry import load_backlog, load_studies
+from whale.registry import load_backlog, load_excluded, load_studies
 from whale.vocab import load_vocab
 
 DONE_STAGES = {"summarized", "merged"}
@@ -440,6 +440,27 @@ def open_claims(repo: Path, claims: list[dict] | None, remote: str = "origin") -
                               cwd=repo, capture_output=True).returncode != 0]
 
 
+def build_grid(repo: Path, rows: list[dict], field: str, vocab: str) -> dict:
+    """Study counts per species and term (tissue or theme, PLAN.md §7): every registered study is
+    counted once under each of its terms, with how far it has got. Terms are in vocabulary order
+    and only those some study uses are listed."""
+    terms = load_vocab(repo, vocab)
+    used = {t for r in rows if r["registered"] for t in r[field]}
+    columns = [{"id": t, "label": (terms.get(t) or {}).get("label", t)} for t in terms if t in used]
+    out = []
+    for e in species.entries(repo):
+        mine = [r for r in rows if r["species"] == e["key"] and r["registered"]]
+        cells = {}
+        for c in columns:
+            hit = [r for r in mine if c["id"] in r[field]]
+            if hit:
+                cells[c["id"]] = {"studies": len(hit), "done": sum(r["state"] == "done" for r in hit),
+                                  "in_progress": sum(r["state"] == "in progress" for r in hit),
+                                  "study_ids": sorted(r["study_id"] for r in hit)}
+        out.append({"species": e["key"], "cells": cells, "unassigned": sum(not r[field] for r in mine)})
+    return {"field": field, "columns": columns, "rows": out}
+
+
 def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | None] | None,
           repo_url: str, now: str | None = None, branch_summaries: list[dict] | None = None,
           remote: str = "origin") -> dict:
@@ -451,22 +472,35 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
     stages = load_vocab(repo, "pipeline_stage")
     stage_order = [s for s, v in sorted(stages.items(), key=lambda kv: kv[1]["order"]) if s not in CLOSED_STAGES]
     registered = load_studies(repo)
-    by_accession = {(s.get("accessions") or {}).get("bioproject"): sid for sid, s in registered.items()}
+    # A backlog row is one accession and one species: a deposit that spans species has a row
+    # per species, each registered and claimed as its own study (PLAN.md §4.1).
+    def key_of(s: dict) -> str | None:
+        e = species.find(s.get("species") or "", repo)
+        return e["key"] if e else None
+
+    by_accession = {((s.get("accessions") or {}).get("bioproject"), key_of(s)): sid for sid, s in registered.items()}
+    backlog = load_backlog(repo)
+    excluded = load_excluded(repo)
+    rows_per_acc: dict[str, int] = {}
+    for b in backlog:
+        rows_per_acc[b["accession"]] = rows_per_acc.get(b["accession"], 0) + 1
     claims_by_acc: dict[str, list[dict]] = {}
     for c in claims or []:
         claims_by_acc.setdefault(c["accession"], []).append(c)
 
     rows = []
-    for b in load_backlog(repo):
+    for b in backlog:
         acc = b["accession"]
-        study_id = by_accession.get(acc)
+        study_id = by_accession.get((acc, b.get("species")))
         study = registered.get(study_id) if study_id else None
-        # The study's species: its registration's, else what the backlog says. A deposit that
-        # spans species has none until it is split into one part per species (PLAN.md §4.1).
         sp = species.find((study or {}).get("species") or b.get("species") or "", repo)
         assemblies = list(sp["assemblies"]) if sp else []
         check_assemblies = assemblies[1:]
-        held = claims_by_acc.get(acc, [])
+        # A claim belongs to this row when the accession has one row, or its study is this row's.
+        held = [c for c in claims_by_acc.get(acc, [])
+                if rows_per_acc[acc] == 1 or c["study_id"] == study_id
+                or (c["study_id"] in registered and key_of(registered[c["study_id"]]) == b.get("species"))]
+        exclusion = excluded.get((acc, b.get("species")))
         main_status = _main_status(repo, study_id) if study_id else None
         if held:
             current = held[0] if len(held) == 1 else max(held, key=lambda c: stages.get(c["stage"], {}).get("order", -1))
@@ -480,7 +514,7 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
             state = "done" if stage in DONE_STAGES else ("excluded" if stage == "excluded" else "registered")
         else:
             stage, machine, profile, updated = None, None, None, None
-            state = "registered" if study_id else "not started"
+            state = "excluded" if exclusion else "registered" if study_id else "not started"
         # How far each assembly has got. The stage above is the lead assembly's; a study is
         # done when that is merged, and still owes its second-assembly check until every
         # check assembly is summarized too (PLAN.md §4.1, rule 5).
@@ -501,7 +535,10 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
         rows.append({
             "accession": acc,
             "species": sp["key"] if sp else None,
-            "species_name": sp["species"] if sp else (b.get("species") or None),
+            "species_name": sp["species"] if sp else (b.get("taxon") or None),
+            "excluded_reason": exclusion["reason"] if exclusion and not held and not main_status else None,
+            "themes": (study or {}).get("themes") or [],
+            "life_stages": ((study or {}).get("samples") or {}).get("life_stages") or [],
             "study_id": study_id or (b["suggested_study_id"] if b["suggested_study_id"] != "(name on claim)" else None),
             "registered": bool(study_id),
             "chemistry": (study or {}).get("chemistry") or b["chemistry"],
@@ -542,6 +579,7 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
                      "registered": sum(r["species"] == e["key"] and r["registered"] for r in rows),
                      "in_progress": sum(r["species"] == e["key"] and r["state"] == "in progress" for r in rows),
                      "done": sum(r["species"] == e["key"] and r["state"] == "done" for r in rows),
+                     "excluded": sum(r["species"] == e["key"] and r["state"] == "excluded" for r in rows),
                      "backlog_gb": round(sum(r["fastq_gb"] or 0 for r in rows if r["species"] == e["key"]), 1)}
                     for e in species.entries(repo)],
         "assemblies": [{"assembly": a, "role": species.assembly_role(a, repo), "species": e["key"]}
@@ -553,6 +591,7 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
             "backlog": len(rows),
             "registered": sum(r["registered"] for r in rows),
             "in_progress": sum(r["state"] == "in progress" for r in rows),
+            "excluded": sum(r["state"] == "excluded" for r in rows),
             "done": sum(r["state"] == "done" for r in rows),
             "second_assembly_check_pending": sum(r["state"] == "done" and r["second_assembly_check"] == "pending"
                                                  for r in rows),
@@ -562,6 +601,8 @@ def build(repo: Path, *, claims: list[dict] | None, mirrors: dict[str, dict | No
             "by_stage": {s: sum(r["stage"] == s for r in rows) for s in stage_order},
         },
         "studies": rows,
+        "grids": {"tissue": build_grid(repo, rows, "tissues", "tissue"),
+                  "theme": build_grid(repo, rows, "themes", "stressor")},
         "pilots": build_pilots(repo, claims, repo_url, remote),
         "gene_map": gene_map_summary(repo),
         "findings": build_findings(repo, registered, branch_summaries, repo_url),

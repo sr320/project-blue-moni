@@ -1,0 +1,68 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA629594
+  sra: SRP259387
+  ena: null
+  geo: null
+  doi: 10.3390/life10080121
+  pmid: '32722369'
+  other: null
+citation: Wischhusen P, Saito T, Heraud C, et al. (2020) Life 10(8):121
+species: Oncorhynchus mykiss
+population: INRAE Lees-Athas broodstock
+original_assembly: GCF_002163495.1
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 12
+  n_libraries: 12
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: Gene expression by RT-qPCR only; no RNA-seq.
+themes:
+- transgenerational
+- nutrition
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 21.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: Four libraries per group, 50 bp single-end. The authors kept only reads starting with MspI or TaqI sites,
+  although their methods describe an MspI digest only.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names this BioProject; read in PMC full text (PMC7459646). Broodstock (INRAE Lees-Athas, one
+    genetic group) fed a basal-Se plant diet (NC), or with sodium selenite (SS) or hydroxy-selenomethionine (SO); offspring
+    liver at swim-up fry; 4 per group (BioSample titles NC/SS/SO PSLn). RRBS at the CeMM/BSF Vienna: MspI digest, adapter
+    ligation and pooling, EZ DNA Methylation-Direct bisulfite (modified), 50 bp single-end on HiSeq 3000/4000; Bismark/Bowtie
+    1 to Omyk_1.0. The BioProject text says MspI and TaqI; the methods say MspI, and reads were filtered for MspI or
+    TaqI ends: check the read starts in the pilot. Whether each liver is one fry or a pool is not stated (sample_unit
+    unknown).'
+  source_links:
+  - https://doi.org/10.3390/life10080121
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA629594

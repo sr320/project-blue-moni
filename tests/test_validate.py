@@ -37,6 +37,7 @@ def test_unknown_terms_are_errors(repo_root, filled_study):
     assert any("chemistry" in e for e in _errors(repo_root, filled_study, chemistry="nanopore"))
     assert any("tissues" in e for e in _errors(repo_root, filled_study, samples__tissues=["mantle"]))
     assert any("quality_flags" in e for e in _errors(repo_root, filled_study, quality_flags=["pooled_libraries", "made_up"]))
+    assert any("themes" in e for e in _errors(repo_root, filled_study, themes=["ocean_warming"]))
 
 
 def test_pooling_must_be_flagged(repo_root, filled_study):

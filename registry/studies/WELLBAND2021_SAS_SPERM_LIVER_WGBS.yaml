@@ -1,0 +1,75 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: WELLBAND2021_SAS_SPERM_LIVER_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA680707
+  sra: SRP294122
+  ena: null
+  geo: GSE162129
+  doi: 10.1093/g3journal/jkab353
+  pmid: '34849830'
+  other: PRJNA679718 (pool-seq WGS, same paper)
+citation: Wellband K, Roth D, Linnansaari T, Curry RA, Bernatchez L (2021) G3 11(12):jkab353
+species: Salmo salar
+population: Northwest Miramichi River, New Brunswick, Canada (wild and smolt-to-adult supplementation)
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: wgbs
+library_layout: paired
+platform: Illumina HiSeq X Five
+samples:
+  n_runs: 68
+  n_libraries: 32
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  - liver
+  life_stages:
+  - adult
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq. The paper's other raw deposit, PRJNA679718, is a single pool-seq WGS run used for C/T SNP filtering,
+    not expression.
+themes:
+- rearing_environment
+- transgenerational
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 1135.52
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 32 BioSamples (16 sperm,
+    16 liver), 68 runs, all 2 x 151 bp.'
+quality_flags: []
+limitations: 'Two separate experiments in one deposit (different animals and tissues, sampled a year apart): the
+  sperm and the F1 liver contrasts cannot be modelled together. All animals are male, and the F1 juveniles are two
+  per family from four families per group, so family must enter the liver model.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Wellband et al. 2021 (G3) names PRJNA680707 (bisulfite-seq), PRJNA679718 (pool-seq) and GSE162129
+    (processed methylation) in its data statement; methods read in PMC full text (PMC8664423). Northwest Miramichi
+    River fish. (1) Sperm, 2018: 8 wild grilse males vs 8 smolt-to-adult supplementation (SAS) males reared in captivity
+    from smolt to maturity (library names A18W.. and A18S..; BioSample attribute treatment). (2) F1 liver, 2017
+    crosses: pure-type wild x wild and SAS x SAS families reared in a common environment; two genetically male offspring
+    from each of four families per group (N = 16), sampled at about 10 months (library names LJ17W<family>I<n> and
+    LJ17S<family>I<n>). Liver juveniles read as life stage juvenile (age, not stage, given). NEBNext Ultra II WGBS
+    at Genome Quebec, 150 bp paired-end, ~15X expected; 1-3 runs per library (8 with one, 12 with two, 12 with three;
+    68 runs): merge runs per library. Mapped with bwa-meth to ICSASG_v2. The GEO/BioProject description says 6 wild
+    and 6 SAS males, but the deposit and the paper have 8 and 8. Spike-in not checked.'
+  source_links:
+  - https://doi.org/10.1093/g3journal/jkab353
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162129
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA680707

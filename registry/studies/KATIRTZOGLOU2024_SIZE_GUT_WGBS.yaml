@@ -1,0 +1,75 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: KATIRTZOGLOU2024_SIZE_GUT_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB64334
+  sra: ERP149482
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2024.2392049
+  pmid: '39151124'
+  other: null
+citation: Katirtzoglou A, Hansen SB, Sveier H, et al. (2024) Epigenetics 19(1):2392049
+species: Salmo salar
+population: Farmed (commercial cohort, western Norway)
+original_assembly: Ssal_v3.1 (GCF_905237065.1)
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 53
+  n_libraries: 20
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - intestine
+  life_stages:
+  - juvenile
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJEB64334
+  notes: 'Same BioProject (HoloFish multi-omics, 1508 runs): 413 Salmo salar RNA-seq runs (polyA, distal gut epithelium)
+    cover the whole 460-fish cohort, including the 20 WGBS fish; the paper took a second piece of the same distal
+    gut sample into RNAlater for RNA-seq and used 17 of the 20 for expression. Pair by BioSample attribute subject.id
+    (F006 ... F446). The rest of the BioProject is host WGS (MGISEQ, 315 runs), gut metagenome and 16S amplicons:
+    select Bisulfite-Seq runs only.'
+themes:
+- other
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 252.01
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. Bisulfite-Seq runs only:
+    20 BioSamples, 53 runs (lanes), all 2 x 150 bp.'
+quality_flags:
+- sex_unknown
+- confounded_design
+limitations: Low coverage (about 5X after deduplication per the paper; 1-4 runs per fish), so per-CpG calls are
+  sparse. Feed is confounded with sea pen (one pen per feed), and all fish carried some cestode load.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Katirtzoglou et al. 2024 (Epigenetics) names PRJEB64334 in its data statement; methods read in
+    PMC full text (PMC11332636). The BioProject''s own linked paper is the HoloFish multi-omics study (Brealey et
+    al. 2024 mSystems, PMID 38294254), which does not use the WGBS. Farmed fish from a commercial cohort near Bergen
+    (two sea pens, Feed1/Feed2), sampled just before harvest (April 2018); 5 large (> 4.2 kg) and 5 small (< 2.6
+    kg) fish per pen/feed, n = 20, chosen with 0-3 visible cestodes. Contrast: size class (theme ''other'': growth),
+    feed as covariate. BioSample attributes subject.diet, subject.phenotype (Size class), subject.total.mass. Life
+    stage read as juvenile (harvest-size, pre-maturation; the paper does not give maturity). Novogene WGBS, NovaSeq
+    2 x 150 bp; mapped with Bismark to Ssal_v3.1 (GCF_905237065.1). Spike-in not checked. Sex not in the deposit.'
+  source_links:
+  - https://doi.org/10.1080/15592294.2024.2392049
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB64334
+  - https://github.com/katkat-ri/EpiG-salmon-2024

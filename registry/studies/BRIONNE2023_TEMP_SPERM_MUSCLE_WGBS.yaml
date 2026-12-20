@@ -1,0 +1,73 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: BRIONNE2023_TEMP_SPERM_MUSCLE_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB56697
+  sra: null
+  ena: ERP141665
+  geo: null
+  doi: 10.1016/j.scitotenv.2023.164077
+  pmid: '37257597'
+  other: null
+citation: Brionne A, Goupil AS, Kica S, Lareyre JJ, Labbé C, Laurent A (2023) Sci Total Environ 892:164077
+species: Oncorhynchus mykiss
+population: null
+original_assembly: null
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 16
+  n_libraries: 16
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  - muscle
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: No RNA-seq in the deposit; the full text (not open access) was not read.
+themes:
+- temperature
+- tissue
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 175.2
+  published_dml_dmr_tables: null
+  access_notes: ENA portal API read_run (4 runs, fastq_bytes) and NCBI SRA runinfo (16 runs), 2026-12-20.
+quality_flags:
+- low_replication
+- no_spike_in
+limitations: Only 4 of the 16 runs are served by ENA (ERR10386778, -785, -786, -787); the other 12 are listed by NCBI
+  SRA under this project but ENA returns nothing for them, so download must come from NCBI. Muscle has 4 animals, all
+  at 12 C (no temperature contrast in muscle).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper matched by title, design and lab (INRAE LPGP Rennes); abstract read, full text not open access
+    (preprint 10.1101/2022.10.17.512480). ENA study description: WGBS of sperm of 6 control males (12 C) and 6 males
+    reared at 16 C during spermatogenesis, plus muscle of 4 of the control males. NCBI SRA runinfo (2026-12-20) lists
+    16 runs (library names Omyk_12_Sperm_5/20/23/24/28/30, Omyk_16_Sperm_33/37/39/40/45/46, Omyk_12_Muscle_5/23/28/30),
+    2 x 150 bp, about 300 M read pairs each, 1,543 Gbases in all; muscle and sperm of males 5, 23, 28 and 30 come from
+    the same animals. low_replication is for the muscle arm only (4 libraries). fastq_size_gb (175.2) counts only the
+    4 ENA runs; at the same size per run the 16 runs would be about 700 GB (estimate, not measured). Library kit, spike-in
+    and mapping assembly not confirmed. no_spike_in is provisional.'
+  source_links:
+  - https://doi.org/10.1016/j.scitotenv.2023.164077
+  - https://doi.org/10.1101/2022.10.17.512480
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB56697
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJEB56697

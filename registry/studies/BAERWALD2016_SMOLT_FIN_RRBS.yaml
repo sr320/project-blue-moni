@@ -1,0 +1,66 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: BAERWALD2016_SMOLT_FIN_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA263442
+  sra: SRP048816
+  ena: null
+  geo: GSE62195
+  doi: 10.1111/mec.13231
+  pmid: '25958780'
+  other: null
+citation: Baerwald MR, Meek MH, Stephens MR, et al. (2016) Mol Ecol 25(8):1785-1800
+species: Oncorhynchus mykiss
+population: F2 doubled haploids, Clearwater River steelhead x OSU resident clonal lines
+original_assembly: Berthelot et al. 2014 (Genoscope) and an unpublished US scaffold assembly
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 2000
+samples:
+  n_runs: 18
+  n_libraries: 18
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - fin
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or the deposit.
+themes:
+- life_history
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 36.6
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- mixed_read_lengths
+limitations: '10 libraries are 50 bp and 8 are 100 bp single-end (resequenced low-yield samples), so read length is confounded
+  with sample. Doubled-haploid F2 siblings from one cross: little genetic variation, but one family.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper read in PMC (PMC4641842); GEO GSE62195. F2 doubled-haploid progeny (androgenesis from one F1
+    male) of a Clearwater River steelhead x Oregon State University resident clonal-line cross, common rearing; at age
+    2 classified as smolt or resident (Nichols et al. 2008). Caudal fin RRBS (Boyle et al. 2012 gel-free MspI), 10 samples
+    per library, 50 bp single-end on HiSeq 2000; nine low-yield samples redone at 100 bp. The paper selected 10 of each
+    phenotype (5 M, 5 F); the deposit holds 18: resident 5 F + 5 M, smolt 5 F + 3 M (two smolt males not deposited, not
+    explained). One run per sample. Mapped to both the French (Berthelot 2014) and a US scaffold assembly.'
+  source_links:
+  - https://doi.org/10.1111/mec.13231
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62195

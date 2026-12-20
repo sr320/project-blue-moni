@@ -1,0 +1,72 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: IOA2024_PLOIDY_HEAT_EMBRYO_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB55249
+  sra: null
+  ena: ERP140135
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salmo salar
+population: Farmed stock, diploid and triploid (Institute of Aquaculture, University of Stirling)
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 36
+  n_libraries: 36
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - whole_body
+  life_stages:
+  - embryo
+  sexes_recorded: false
+  ploidy:
+  - diploid
+  - triploid
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJEB55249
+  notes: 'The same BioProject holds 36 RNA-seq runs (PE150, 125.1 GB), one per BioSample: each of the 36 BioSamples
+    has one RRBS and one RNA-seq run, so the two are from the same sample (embryo or pool; not stated).'
+themes:
+- temperature
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 3
+- 4
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 77.5
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJEB55249, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- unpublished
+- sex_unknown
+limitations: 'No paper and no library protocol in the deposit: the digestion enzyme, whether samples are single
+  embryos or pools, and the shock temperature are unknown. Deposited read lengths vary (about 94-115 bp mean per
+  run), so the reads may have been trimmed before upload.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Unpublished (Europe PMC and Crossref searches on the accession and title, 2026-12-20, found nothing).
+    Submitter: Institute of Aquaculture, University of Stirling (center IOA); no person named, so the study_id uses
+    IOA and the deposit year. The ENA project title names only the transcriptome; the RRBS runs are library_strategy
+    OTHER, selection Reduced Representation, experiment aliases "RRBS - Sample Cxx (treatment ploidy)": chemistry
+    rrbs (MspI assumed from the name; not confirmed). Design from BioSamples (dev_stage Egg; eyed embryos per the
+    title): ploidy diploid/triploid x treatment control / 1h / 6h (thermal shock durations, presumably) x 6 samples,
+    2 per tank, 3 tanks per cell (triploid tanks 1-11, diploid 14-24). Backlog value of 36 runs / 77.5 GB counts
+    the RRBS runs only (the BioProject has 72 runs).'
+  source_links:
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB55249

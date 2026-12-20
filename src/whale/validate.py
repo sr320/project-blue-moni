@@ -65,6 +65,8 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
         _check_term(errors, repo, "life_stage", s, "samples/life_stages")
     _check_term(errors, repo, "rnaseq_relationship", study["paired_rnaseq"]["relationship"],
                 "paired_rnaseq/relationship")
+    for t in study.get("themes") or []:
+        _check_term(errors, repo, "stressor", t, "themes")
     for f in study["factors"]:
         _check_term(errors, repo, "stressor", f["factor_standardized"],
                     f"factors/{f['factor_id']}/factor_standardized")
@@ -113,8 +115,8 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
             errors.append(f"chemistry {chem} needs quality flag rrbs_subset")
         if tier == "enriched_base_resolution" and "mbd_enriched" not in study["quality_flags"]:
             errors.append(f"chemistry {chem} is MBD-enriched bisulfite, so quality_flags must include mbd_enriched")
-        if chem == "bs_capture" and "capture_subset" not in study["quality_flags"]:
-            errors.append("chemistry bs_capture needs quality flag capture_subset")
+        if tier == "targeted" and "capture_subset" not in study["quality_flags"]:
+            errors.append(f"chemistry {chem} is targeted, so quality_flags must include capture_subset")
 
     rel = study["paired_rnaseq"]["relationship"]
     goals = study.get("goals") or []
@@ -146,6 +148,8 @@ def validate_study(study: dict, repo: Path, *, filename_stem: str | None = None)
         warnings.append("factors is empty: record the design, even if it is a single group")
     if not goals:
         warnings.append("goals is empty")
+    if not study.get("themes"):
+        warnings.append("themes is empty: the species x theme grid will not count this study")
     return errors, warnings
 
 

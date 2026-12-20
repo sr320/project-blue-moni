@@ -1,0 +1,76 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: SAITO2021_MICRONUTRIENT_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA628740
+  sra: SRP258784
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2020.1859867
+  pmid: '33315488'
+  other: Also used in Saito et al. 2022 BMC Genomics 23:115 (10.1186/s12864-022-08348-4)
+citation: Saito T, Whatmore P, Taylor JF, Fernandes JMO, Adam AC, Tocher DR, Espe M, Skjærven KH (2021) Micronutrient
+  supplementation affects transcriptional and epigenetic regulation of lipid metabolism in a dose-dependent manner.
+  Epigenetics 16(11):1217-1234
+species: Salmo salar
+population: SalmoBreed farmed strain (NutrEpi WP1 feeding trial)
+original_assembly: GCF_000233375.1
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 21
+  n_libraries: 21
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA632591
+  notes: RNA-seq of 18 male livers in PRJNA632591. DNA and RNA from the same fish; 9 of the 21 RRBS samples (the
+    males) come from RNA-seq fish (paper, Supplementary Table 22); the 12 female RRBS samples have no RNA-seq.
+themes:
+- nutrition
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 37.6
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA628740, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- same_animals_as_other_study
+limitations: 'The deposit holds quality-trimmed reads (paper data statement), cut to 50 bp: no raw reads. Diet groups
+  are unbalanced by sex (L1 4 male + 5 female; L2 and L3 6 each), and males and females were pooled in the analysis.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper data statement names PRJNA628740 (RRBS) and PRJNA632591 (RNA-seq) (PMC full text). Whole-life
+    feeding trial (parr to harvest) with three graded micronutrient levels: L1 100%, L2 200%, L3 400% of recommendations,
+    triplicate tanks; liver at final harvest. Deposit: 21 runs, L1 9 (4 male, 5 female), L2 6 (3 male, 3 female),
+    L3 6 (2 male, 4 female). Library: genomic DNA digested with MspI and TaqI before size selection and bisulfite
+    conversion (CeMM, Vienna); HiSeq 3000/4000 SE; deposited reads 51 bp. Both enzymes leave a 5-prime CG overhang,
+    so MspI-style RRBS end-trimming applies; classed rrbs with that note (the coordinator may prefer epigbs: it
+    is a double digest). Bismark/Bowtie 1 to ICSASG_v2 (GCF_000233375.1). Same fish as batch B PRJNA680423 (NutrEpi
+    WP1 gonad): Saito et al. 2022 took gonads and liver of the same harvest fish and analysed 9 male gonad and 9
+    male liver RRBS samples together, so the 9 male liver libraries here are probably the liver of those gonad fish
+    (inferred; flag set).'
+  source_links:
+  - https://doi.org/10.1080/15592294.2020.1859867
+  - https://doi.org/10.1186/s12864-022-08348-4
+  - https://doi.org/10.6084/m9.figshare.12481826
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA628740

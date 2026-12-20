@@ -70,6 +70,7 @@ def filled_study(template_study) -> dict:
         {"factor_id": "heat", "factor_original": "35 C for 6 h vs 0 h",
          "factor_standardized": "temperature", "levels": ["C", "H"], "reference_level": "C"},
     ]
+    s["themes"] = ["genotype_or_population", "temperature"]
     s["goals"] = [1, 2]
     s["data_availability"].update(raw_data_available=True, fastq_size_gb=140.7)
     s["quality_flags"] = ["pooled_libraries", "shared_biosample", "confounded_design"]

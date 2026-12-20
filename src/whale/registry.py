@@ -60,6 +60,16 @@ def build_index(repo: Path, out: Path | None = None) -> Path:
     return out
 
 
+def load_excluded(repo: Path) -> dict[tuple[str, str], dict]:
+    """(accession, species) -> row of registry/excluded.tsv: backlog rows that will not be processed."""
+    path = repo / "registry" / "excluded.tsv"
+    if not path.exists():
+        return {}
+    with path.open(newline="") as fh:
+        rows = csv.DictReader((line for line in fh if not line.startswith("#")), delimiter="\t")
+        return {(r["accession"], r["species"]): r for r in rows}
+
+
 def load_backlog(repo: Path) -> list[dict]:
     path = repo / "registry" / "backlog.tsv"
     if not path.exists():

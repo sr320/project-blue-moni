@@ -1,0 +1,72 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: SAITO2024_ONE_CARBON_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA642024
+  sra: SRP268907
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2024.2318517
+  pmid: '38404006'
+  other: null
+citation: Saito T, Espe M, Vikeså V, et al. (2024) Epigenetics 19(1):2318517
+species: Salmo salar
+population: null
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 27
+  n_libraries: 27
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA680426
+  notes: The paper's RNA-seq (PRJNA680426, 27 liver runs) and RRBS cover the same 27 post-smolt livers (9 per diet,
+    5 F / 4 M each); the paper dissected liver 'for RNA and DNA extraction'. The two deposits label fish differently
+    (RRBS 'Diet H/M/L ... L<n>', RNA-seq 'Diet L1/L2/L3 ... <n>'), so the per-fish key must come from the paper's
+    Supplementary Table S1.
+themes:
+- nutrition
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 42.49
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 27 BioSamples, 27 runs,
+    1 x 51 bp.'
+quality_flags:
+- rrbs_subset
+limitations: Single-end 51 bp RRBS; the deposit and the paper disagree on the digest (MspI and TaqI vs MspI only).
+  Mapping the RRBS diet codes (H/M/L) to the paper's groups (1C++, 1C+, Ctrl) must be checked.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Saito et al. 2024 (Epigenetics) names PRJNA642024 (RRBS) and PRJNA680426 (RNA-seq) in its data
+    statement; methods read in PMC full text (PMC10900267). NutrEpi Work Package 3: triplicate tanks fed three levels
+    of one-carbon nutrients (methionine, B6, B9, B12) for 220 days through smoltification (six weeks freshwater,
+    three months seawater); liver at the post-smolt end point, 9 fish per diet (BioSample titles Diet H/M/L, Female/Male).
+    Deposit: ''processed by MspI and TaqI''; paper: MspI. Libraries at CeMM (Vienna), HiSeq 3000/4000 1 x 51 bp.
+    Mapped with Bismark/Bowtie 1 to ICSASG_v2. Separate trial from NutrEpi WP1 (PRJNA628740, PRJNA680423) and WP2
+    (PRJNA642998).'
+  source_links:
+  - https://doi.org/10.1080/15592294.2024.2318517
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA642024
+  - https://figshare.com/s/9ab1ed68cfa1debe29d4

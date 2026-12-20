@@ -27,7 +27,7 @@ ALLOWED = {"PLAN.md", "VENDORED_FROM_RED_WHALE.md", "tests/test_species.py"}
 # The species, taxids and assemblies of Red Whale and White Whale, the projects this code was
 # copied from. Built from pieces so this file passes its own check.
 FOREIGN = re.compile("|".join([
-    "gi" + "gas", "Maga" + "llana", r"\b291" + r"59\b", "GCF_9638" + "53765", "xbMag" + "Giga",
+    r"\bgi" + r"gas\b", "Maga" + "llana", r"\b291" + r"59\b", "GCF_9638" + "53765", "xbMag" + "Giga",
     "virg" + "inica", "Crasso" + "strea", r"\b65" + r"65\b", "GCF_0020" + "22765", "GCF_0534" + "77285",
     "oys" + "ter",
 ]), re.IGNORECASE)

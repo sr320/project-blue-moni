@@ -1,0 +1,78 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: SAITO2022_MICRONUTRIENT_GONAD_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA680423
+  sra: SRP293871
+  ena: null
+  geo: null
+  doi: 10.1186/s12864-022-08348-4
+  pmid: '35144563'
+  other: null
+citation: Saito T, Whatmore P, Taylor JF, et al. (2022) BMC Genomics 23:115
+species: Salmo salar
+population: null
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 18
+  n_libraries: 18
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - gonad
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA680207
+  notes: 'Male gonads only: the 9 male RRBS fish (G11, G24, G41; G1, G18, G31; G26, G27, G40) are all in the gonad
+    RNA-seq BioProject PRJNA680207 (18 male gonads, same G numbers). The 9 female gonads have no RNA-seq. Pair by
+    fish number.'
+themes:
+- nutrition
+- sex
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 32.85
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 18 BioSamples, 18 runs,
+    1 x 51 bp.'
+quality_flags:
+- rrbs_subset
+- low_replication
+- same_animals_as_other_study
+limitations: Three fish per diet per sex; the paper analysed only the 9 male gonads. Single-end 51 bp reads, MspI
+  + TaqI digest. Some fish also gave the NutrEpi WP1 liver RRBS (PRJNA628740), so the two studies are not independent.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Saito et al. 2022 (BMC Genomics) names PRJNA680423 (gonad RRBS), PRJNA628740 (liver RRBS), PRJNA680207
+    (gonad RNA-seq) and PRJNA632591 (liver RNA-seq); methods read in PMC full text (PMC8832813). NutrEpi Work Package
+    1: whole life-cycle feeding trial from parr through smoltification to final harvest with three micronutrient
+    levels (L1 100%, L2 200%, L3 400% of recommended). Gonads sampled at final harvest; the paper kept males with
+    GSI < 0.2% (immature), so life stage is read as juvenile (pre-maturation). Deposit: 18 gonads, 3 F + 3 M per
+    diet (BioSample titles L1diet/L2diet/L3diet, Female/Male, G<n>). MspI and TaqI digest (paper and deposit agree);
+    CeMM, HiSeq 3000/4000 1 x 51 bp; Bismark/Bowtie 1 to ICSASG_v2. Shared animals: fish numbers 1, 11, 18, 24 and
+    26 appear in both this gonad set and the WP1 liver RRBS PRJNA628740 (batch A); the numbering looks shared across
+    tissues, so these are probably the same fish (to confirm from the figshare tables). Saito et al. 2025 (PLoS
+    One) cites this BioProject but analyses the offspring (WP2, PRJNA642998).'
+  source_links:
+  - https://doi.org/10.1186/s12864-022-08348-4
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA680423
+  - https://doi.org/10.6084/m9.figshare.14177015.v1
+  - https://nutrepi.github.io/wp1gonad

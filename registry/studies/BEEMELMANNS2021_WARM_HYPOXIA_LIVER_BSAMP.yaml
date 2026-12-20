@@ -1,0 +1,72 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: BEEMELMANNS2021_WARM_HYPOXIA_LIVER_BSAMP
+aree_study_id: null
+accessions:
+  bioproject: PRJNA642102
+  sra: SRP269008
+  ena: null
+  geo: GSE153343
+  doi: 10.3389/fmars.2020.604878
+  pmid: null
+  other: null
+citation: Beemelmanns A, Ribas L, Anastasiadi D, et al. (2021) Front Mar Sci 7:604878
+species: Salmo salar
+population: null
+original_assembly: ICSASG_v2 (GCF_000233375.1), five chromosomes only
+chemistry: bs_amplicon
+library_layout: paired
+platform: Illumina MiSeq (deposit says HiSeq 2500)
+samples:
+  n_runs: 48
+  n_libraries: 48
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq. Expression of the six target genes was measured by qPCR (Fluidigm Biomark) on the same fish;
+    the genes were chosen from a 44K microarray study of the same experimental fish (Beemelmanns et al. 2021 BMC
+    Genomics). Neither is RNA-seq.
+themes:
+- temperature
+- hypoxia
+- multi_stressor
+factors: []
+goals:
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 4.82
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 48 BioSamples, 48 runs,
+    2 x 301 bp.'
+quality_flags:
+- capture_subset
+limitations: 'Six amplicons (~500 bp around the TSS of cirbp, jund, pdk3, prdx6, serpinh1, ucp2; 94 CpGs in all):
+  targeted tier, its own contrasts only. Non-directional amplicon reads (the paper aligned un-directionally); primer
+  bases must be trimmed.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Beemelmanns et al. 2021 (Front Mar Sci) gives GSE153343 in its data statement; GEO title and
+    design match this BioProject (Memorial University). Methods read on the publisher page (frontiersin.org). Post-smolt
+    salmon: control (12 C, normoxia), warm normoxic (WN, +1 C per week to 20 C) and warm hypoxic (WH, 20 C, ~70%
+    air saturation); liver at 3 days and 4 weeks at 20 C, n = 8 per treatment per time point, N = 48 (sample titles
+    CT/WN/WH_<id>_3d/4wk_<sex>; BioSample sex 25 F / 23 M). Multiplex bisulfite sequencing: EZ DNA Methylation-Direct,
+    PCR of six amplicons, Nextera XT indexing (16S protocol), 2 x 301 bp (protocol field says MiSeq). Mapped with
+    Bismark to the five ICSASG_v2 chromosomes holding the targets. Chemistry confirmed as amplicon (PLAN.md §4.2
+    flagged this deposit as targeted).'
+  source_links:
+  - https://doi.org/10.3389/fmars.2020.604878
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153343
+  - https://doi.org/10.1594/PANGAEA.913696

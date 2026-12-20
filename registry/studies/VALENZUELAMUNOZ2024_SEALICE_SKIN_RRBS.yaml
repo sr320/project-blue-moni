@@ -1,0 +1,78 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: VALENZUELAMUNOZ2024_SEALICE_SKIN_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1003132
+  sra: SRP453850
+  ena: null
+  geo: null
+  doi: 10.1016/j.fsi.2024.109692
+  pmid: '38876411'
+  other: null
+citation: Valenzuela-Muñoz V, Wanamaker S, Núñez-Acuña G, et al. (2024) Fish Shellfish Immunol 151:109692
+species: Salmo salar
+population: null
+original_assembly: null
+chemistry: null
+library_layout: mixed
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 15
+  n_libraries: 15
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - skin
+  life_stages:
+  - juvenile
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJNA1003132
+  notes: '10 RNA-seq runs in the same BioProject (28.96 GB), titled ''Pool <group>_<n>'' (2 per group), against
+    3 methylation libraries per group: the groups match, but whether the RNA pools contain the methylation fish
+    is not stated (the paper is not open access).'
+themes:
+- pathogen
+- temperature
+- salinity
+- multi_stressor
+factors: []
+goals:
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 19.88
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. Bisulfite-Seq runs only:
+    15 BioSamples, 15 runs (14 with two FASTQ files, 1 with one).'
+quality_flags:
+- sex_unknown
+- low_replication
+limitations: The reads do not look like MspI RRBS (no CGG/TGG fragment starts; non-directional; about 1X genome
+  coverage per library), so the chemistry is unresolved and must be settled in the pilot. Whether libraries are
+  pooled fish is not stated.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Valenzuela-Muñoz et al. 2024 (Fish Shellfish Immunol) matches the deposit (Universidad de Concepcion,
+    submitter V. Valenzuela; title ''Temperature and Salinity Salmo salar infected with Caligus rogercresseyi'');
+    found by title search, the deposit does not link it; only the abstract was read (not open access). Abstract:
+    salmon infected with sea lice at 8 and 16 C and 26 and 32 PSU; RRBS and RNA-seq. Deposit: skin, age 8 months,
+    Chile 2019; groups 26_8, 26_16, 32_8, 32_16 (salinity_temperature, infected) and 32 Ctrl, 3 libraries each (BS
+    ..._P_1-3). Life stage read as juvenile (8-month seawater fish). CHEMISTRY: deposit says Bisulfite-Seq, Reduced
+    Representation, ''EZ DNA RRBS Library Prep Kit'', and the abstract says RRBS, but reads checked on SRR25556967
+    and SRR25556971 (2000-10000 R1/R2 reads) are bisulfite-converted and non-directional (about 40% of reads C-poor,
+    44% G-poor) with random start positions: under 2% start CGG/TGG at any of the first 8 positions, unlike MspI
+    RRBS (70-80% in the other RRBS sets of this batch). That looks like a random-primed bisulfite library (e.g.
+    Pico Methyl-Seq) at low depth (2.2-4.3 Gb per library), so chemistry is left null. SRR25556973 has a single
+    FASTQ though the layout says paired, hence layout mixed. Paper author list includes S. Roberts.'
+  source_links:
+  - https://doi.org/10.1016/j.fsi.2024.109692
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1003132

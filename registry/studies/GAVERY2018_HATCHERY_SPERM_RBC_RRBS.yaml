@@ -1,0 +1,72 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: GAVERY2018_HATCHERY_SPERM_RBC_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA325786
+  sra: SRP076725
+  ena: null
+  geo: null
+  doi: 10.1534/g3.118.200458
+  pmid: '30275172'
+  other: null
+citation: Gavery MR, Nichols KM, Goetz GW, Middleton MA, Swanson P (2018) G3 8(11):3723-3736
+species: Oncorhynchus mykiss
+population: Methow River summer steelhead (Wells and Winthrop hatcheries, natural-origin)
+original_assembly: Berthelot et al. 2014 Genoscope scaffolds (GCA_900005705.1)
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 109
+  n_libraries: 40
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  - blood
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq. The same BioProject holds 6 RAD-seq (WGS) runs of red blood cell DNA (44.9 GB), not registered.
+themes:
+- rearing_environment
+- tissue
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 117.2
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- shared_biosample
+- design_from_paper
+limitations: Libraries are post-bisulfite adaptor tagged (EpiNext Post-Bisulfite kit; the authors ran Bismark --pbat),
+  so read orientation differs from standard MspI RRBS. Hatchery fish are younger on average than natural-origin fish
+  (age partly confounded with origin).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names this BioProject; read in PMC full text (PMC6222570). Adult male Methow River steelhead:
+    sperm and red blood cells from 10 natural-origin (age 4-5) and 10 hatchery-origin (age 3-4) males; 40 libraries (10
+    per tissue x origin), sequenced over 109 runs (1-5 lanes each). Only 4 BioSamples (one per tissue x origin group),
+    so the animal is in the library name (e.g. 100_RBC_Nat_104_002: fish 100, RBC, natural; last fields lane and run):
+    build the sample sheet from library_name. Library: MspI digest, 100-300 bp gel selection, two bisulfite rounds (MethylAmp),
+    then EpiNext Post-Bisulfite library prep; 100 bp single-end. Chemistry recorded as rrbs (MspI reduced representation);
+    the pipeline must treat it as PBAT-oriented (check directionality in the pilot). Mapped to the 2014 Genoscope scaffolds
+    (Berthelot et al. 2014).'
+  source_links:
+  - https://doi.org/10.1534/g3.118.200458
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA325786

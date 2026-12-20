@@ -1,0 +1,77 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: WELLBAND2023_SELECTION_WARMING_SPERM_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA944546
+  sra: SRP427178
+  ena: null
+  geo: GSE227271
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salvelinus fontinalis
+population: ISMER selected and control lines
+original_assembly: GCF_016432855.1 (lake trout SaNama_1.0)
+chemistry: wgbs
+library_layout: paired
+platform: Illumina HiSeq X Five
+samples:
+  n_runs: 114
+  n_libraries: 40
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq found in the deposit or GEO series.
+themes:
+- genotype_or_population
+- temperature
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 758.7
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 114 runs on 40 BioSamples
+    / 40 libraries (2-5 lane runs each).'
+quality_flags:
+- unpublished
+- shared_biosample
+- confounded_design
+limitations: 'Year and group are partly confounded: in 2017 most males are control-ambient (5) or selected-warm
+  (7), in 2018 most are control-ambient, control-warm and selected-ambient (8 each), with 1-2 in the other cells.
+  No paper yet, so the design is from GEO only.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'GEO GSE227271 (submitted 2023-03-14, public 2024-03-11; contributors Wellband and Bernatchez,
+    Universite Laval); no publication linked in GEO, BioProject or Europe PMC (searched 2026-12-20). Design from
+    the GEO series: two lines kept at ISMER for 5-6 generations, a line selected against early maturation and for
+    growth and a control line (Bastien et al. 2011); during final gamete maturation (Sept-Dec) each line held at
+    ambient or ambient +2 C; milt collected at spawning; 40 males: 2017 control-ambient 5, control-warm 1, selected-ambient
+    1, selected-warm 7; 2018 8, 8, 8, 2. Library: salt extraction, NEB Ultra II WGBS, 20 lanes HiSeq X (~half a
+    lane per sample), paired. GEO processing: fastp, bwa-meth to SaNama_1.0 (GCF_016432855.1), MarkDuplicates, MethylDackel;
+    bedGraphs in GEO. Probably the same 40 males whose pooled DNA Venney et al. 2022 used for SNP masking (''eight
+    sires from this study and 32 other males ... Wellband et al., in prep.''), so 8 of these males are likely the
+    sires of the fry in PRJNA809196 (VENNEY2022_PARENTAL_TEMP_FRY_LIVER_WGBS); the fry study''s broodstock is the
+    Laval strain at ISMER with a ~2 C warm/cold maturation contrast. Whether the control line is the Laval strain
+    is not stated. Study ID uses the GEO submitter and submission year (the backlog said 2024: public date). Spike-in
+    not checked.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227271
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA944546
+  - https://doi.org/10.1080/15222055.2011.544609

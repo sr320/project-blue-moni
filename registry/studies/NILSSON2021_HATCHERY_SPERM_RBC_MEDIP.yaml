@@ -1,0 +1,70 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: NILSSON2021_HATCHERY_SPERM_RBC_MEDIP
+aree_study_id: null
+accessions:
+  bioproject: PRJNA608677
+  sra: SRP250669
+  ena: null
+  geo: GSE145887
+  doi: 10.1093/eep/dvab002
+  pmid: '34040807'
+  other: null
+citation: Nilsson E, Sadler-Riggleman I, Beck D, Skinner MK (2021) Environ Epigenet 7(1):dvab002
+species: Oncorhynchus mykiss
+population: Methow River steelhead (wild and Winthrop/Wells hatchery)
+original_assembly: GCF_002163495.1
+chemistry: medip
+library_layout: paired
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 30
+  n_libraries: 30
+  sample_unit: pool
+  pool_size: null
+  tissues:
+  - male_gamete
+  - blood
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or the deposit.
+themes:
+- rearing_environment
+- nutrition
+factors: []
+goals:
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 193.6
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- enrichment_assay
+- pooled_libraries
+- low_replication
+limitations: 'Enrichment assay on pooled DNA (3 pools of 3-5 males per group): no per-animal or base-resolution values,
+  and three pools per group. Wild fish of the two comparisons were collected in different years.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names GEO GSE145887 (this project); read in PMC full text (PMC8132314). Adult male Methow River
+    steelhead returning from the ocean: wild (natural-origin) against hatchery fish, and hatchery fast-growth (1 year
+    to smolt, S1) against slow-growth (2 years, S2). Sperm and red blood cells analysed separately. Equal DNA from 3-5
+    males pooled, 3 pools per group (n = 9-15 fish per group); pool_size left null because it varies. MeDIP with an anti-5mC
+    antibody, then sequencing; edgeR DMRs on Omyk_1.0. Deposit groups: RBC_N, RBC_H, Sperm_N, Sperm_H (3 pools each;
+    first collection, hatchery H vs wild N1) and RBC_SH, Sperm_SH (9 pools each; second collection, S1, S2 and N2, 3
+    pools each, to be split from the GEO sample table). Enrichment tier: own workflow, never pooled with base-resolution
+    data (PLAN.md §4.2).'
+  source_links:
+  - https://doi.org/10.1093/eep/dvab002
+  - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145887
+  - https://github.com/skinnerlab/MeDIP-seq

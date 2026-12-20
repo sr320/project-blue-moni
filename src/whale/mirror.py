@@ -67,7 +67,7 @@ from whale.ena import (
     run_fastq_files,
 )
 from whale.net import https_url
-from whale.registry import load_backlog, load_studies
+from whale.registry import load_backlog, load_excluded, load_studies
 
 LEDGER_NAME = "mirror_manifest.tsv"
 LEDGER_COLUMNS = ["run_accession", "mate", "file", "url", "md5", "bytes", "source", "ena_md5", "sra_md5",
@@ -692,4 +692,11 @@ def mirror(repo: Path, accessions: list[str], store, *, staging: Path, jobs: int
 
 
 def backlog_accessions(repo: Path) -> list[str]:
-    return [b["accession"] for b in load_backlog(repo)]
+    """Each backlog accession once (a deposit that spans species has a row per species), leaving
+    out an accession whose every row is excluded (registry/excluded.tsv)."""
+    excluded = load_excluded(repo)
+    out: list[str] = []
+    for b in load_backlog(repo):
+        if (b["accession"], b["species"]) not in excluded and b["accession"] not in out:
+            out.append(b["accession"])
+    return out

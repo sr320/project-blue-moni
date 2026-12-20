@@ -1,0 +1,76 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA522369
+  sra: SRP185888
+  ena: null
+  geo: null
+  doi: 10.1016/j.ygeno.2022.110503
+  pmid: '36244592'
+  other: bioRxiv 10.1101/2021.12.20.473279
+citation: Mukiibi R, Peñaloza C, Gutierrez A, Yáñez JM, Houston RD, Robledo D (2022) The impact of Piscirickettsia
+  salmonis infection on genome-wide DNA methylation profile in Atlantic salmon. Genomics 114(6):110503
+species: Salmo salar
+population: Chilean breeding population (AquaInnovo / Salmones Chaicas)
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq 4000
+samples:
+  n_runs: 66
+  n_libraries: 66
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - head_kidney
+  - liver
+  life_stages:
+  - juvenile
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA669807
+  notes: The abstract says methylation was correlated with matching RNA-seq from the same animals. The RNA-seq of
+    this challenge (head kidney and liver, pre-challenge, 3 and 9 dpi; 144 fish) is PRJNA669807 (Moraleda et al.
+    2021 BMC Genomics 22:156, PMC7936450). Pair by fish ID when sample sheets are built; not checked run by run.
+themes:
+- pathogen
+- genotype_or_population
+- tissue
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 132.1
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA522369, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: Paper is not open access and the bioRxiv full text could not be read, so the library kit details beyond
+  the deposit and the assembly used are unconfirmed. Control group is small (7 fish per tissue).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper found by title search (no accession hit in Europe PMC); abstract read (PubMed), full text
+    not available to this sweep. BioProject description: RRBS of 33 head kidney and 33 liver samples; experiment
+    design "Diagenode RRBS kit" (MspI-based). Deposit BioSamples: per tissue, 13 infected 3 dpi, 13 infected 9 dpi,
+    7 healthy controls; each sample carries a resistance EBV, and EBV values pair head kidney and liver samples,
+    so the 66 runs are most likely 33 fish x 2 tissues (inferred). Fish were pre-smolts (~135 g, from Moraleda et
+    al. 2021, same challenge; deposit dev_stage "Fry"): recorded as juvenile. PE100 HiSeq 4000. Assembly used not
+    confirmed (the companion RNA-seq paper used ICSASG_v2).'
+  source_links:
+  - https://doi.org/10.1016/j.ygeno.2022.110503
+  - https://doi.org/10.1101/2021.12.20.473279
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA522369
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA669807
