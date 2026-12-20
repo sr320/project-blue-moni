@@ -29,7 +29,7 @@ Space on Hyak is limited. Gannet stages the inputs and keeps every output.
 |---|---|
 | 1. `whale mirror-fastq` (raven) | FASTQ on gannet, `raw/<BioProject>/`, before the study is claimed |
 | 2. `whale fetch-fastq` (klone, as a job) | one study's FASTQ copied from gannet to `$WHALE_RAW/<STUDY_ID>/` |
-| 3. the run | work directory on `/gscratch/srlab`; outputs on `/gscratch/scrubbed`, waiting for upload |
+| 3. the run | work directory on `/gscratch/srlab`; outputs on `/gscratch/coenv`, waiting for upload |
 | 4. `whale record-run`, once per assembly | per-sample outputs on gannet, `methylomes/<STUDY_ID>/<ACCESSION>/`; summaries committed |
 | 5. by hand, after checking the upload | the study's FASTQ, work directory and outputs deleted from klone |
 
@@ -44,13 +44,15 @@ script. The `klone` profile uses the same places when it was not sourced.
 |---|---|---|
 | Reference bundles and their Bismark and Salmon indexes, one set per assembly | `/gscratch/srlab/$USER/blue-moni/reference` | Used by every study: on the lab fileset, which is not purged |
 | Nextflow work directory, `NXF_TEMP` | `/gscratch/srlab/$USER/blue-moni/work`, `.../tmp` | A run dies if its work directory fills or is purged; clear it once the run is recorded |
-| FASTQ staged from gannet | `/gscratch/scrubbed/$USER/blue-moni/raw` | Temporary and only read; the copy of record is on gannet |
-| Outputs waiting to go to gannet | `/gscratch/scrubbed/$USER/blue-moni/methylomes` | Temporary: `record-run` uploads them, then they are deleted |
+| FASTQ staged from gannet | `/gscratch/coenv/$USER/blue-moni/raw` | Temporary and only read; the copy of record is on gannet |
+| Outputs waiting to go to gannet | `/gscratch/coenv/$USER/blue-moni/methylomes` | Temporary: `record-run` uploads them, then they are deleted |
 
-Scrubbed deletes files untouched for 21 days, has no backup, and its quota is
-shared by every Hyak user: when it fills, writes fail for everyone. So
-nothing may exist only there for long. Record and upload a run as soon as it
-ends, and check `hyakstorage /gscratch/scrubbed` and `hyakstorage
+`/gscratch/coenv` is a lab fileset (30 TB; 8.7 TB free on 2026-12-20). Unlike
+Red Whale, this project does not stage on `/gscratch/scrubbed`: scrubbed is
+shared by every Hyak user, sat at 97% on 2026-12-20, and when it fills every
+write there fails. Coenv is not purged, but it is shared with the lab's other
+work, so clear a study's staged FASTQ and outputs as soon as its run is
+recorded, and check `hyakstorage /gscratch/coenv` and `hyakstorage
 /gscratch/srlab` before staging a study.
 
 Before step 5, confirm that `record-run` reported the upload (the study is at
@@ -196,10 +198,10 @@ fail there; Apptainer is enabled by the profile. Lessons carried from AREE
   there fails with "Disk quota exceeded" however little you use; on
   2026-11-25 that killed the FALLET2022 and GAWRA2023 runs at 98%. Keep the
   **work directory, `NXF_TEMP` and logs on the lab fileset,
-  `/gscratch/srlab`** (the profile's default work directory); staged FASTQ,
-  which is only read, can stay on scrubbed. Check `hyakstorage
-  /gscratch/scrubbed` and `hyakstorage /gscratch/srlab` first, and clear a
-  study's work directory once its run is recorded.
+  `/gscratch/srlab`** (the profile's default work directory), and staged
+  FASTQ and outputs on `/gscratch/coenv`. Check `hyakstorage /gscratch/coenv`
+  and `hyakstorage /gscratch/srlab` first, and clear a study's work directory
+  once its run is recorded.
 - To move a run that has already started, point `WHALE_WORKDIR` at the new
   directory and relaunch with `-resume`: Nextflow reuses finished tasks
   where they are and writes only new tasks to the new directory (tested on
