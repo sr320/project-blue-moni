@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Check a real pilot run on the fixtures (make real-run; CI).
 
-    python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST
+    python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST [--filtered]
 
 The test profile pilots S1, a directional library, and S3, the same reads
 listed read 2 first. The pilot must call S1 directional and S3 swapped, and
-must have read an M-bias table for each.
+must have read an M-bias table for each. With --filtered (a run with
+--filter_non_conversion true) the same must hold, the filter must be recorded,
+and every report must say what the filter removed.
 """
 import csv
 import json
@@ -14,6 +16,12 @@ from pathlib import Path
 
 d = Path(sys.argv[1])
 pilot = json.loads((d / "pilot.json").read_text())
+filtered = "--filtered" in sys.argv[2:]
+recorded = pilot["params"]["non_conversion_filter"]
+assert bool(recorded) == filtered, f"non_conversion_filter recorded as {recorded!r}"
+if filtered:
+    for report in (d / "reports").glob("*.align_report.txt"):
+        assert "Non-conversion filter:" in report.read_text(), f"{report.name}: no filter line"
 kinds = {sid: s["library_type"] for sid, s in pilot["samples"].items()}
 print(json.dumps(pilot["suggestion"], indent=2))
 for sid, s in pilot["samples"].items():
