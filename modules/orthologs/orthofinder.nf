@@ -21,7 +21,8 @@ process ORTHOFINDER {
     printf 'ORTHOFINDER:\\n  orthofinder: "%s"\\n' "\$(orthofinder -h 2>&1 | grep -Eo 'version [0-9.]+' | head -1 | cut -d' ' -f2)" > versions.yml
     """
 
-    // The layout the table builder reads, with every gene its own HOG at each node.
+    // The layout OrthoFinder 3 writes and the table builder reads, with every gene its own HOG
+    // at each node: no root HOG file (N0.tsv), and Orthogroups/Orthogroups.tsv.
     stub:
     """
     python3 - <<'EOF_PY'
@@ -44,7 +45,7 @@ process ORTHOFINDER {
     genes = {sp: [l[1:].split()[0] for l in open(f"proteomes/{sp}.faa") if l.startswith(">")] for sp in species}
     hog = res / "Phylogenetic_Hierarchical_Orthogroups"
     hog.mkdir()
-    for k in range(total):
+    for k in range(1, total):
         rows = ["\\t".join(["HOG", "OG", "Gene Tree Parent Clade"] + species)]
         i = 0
         for sp in species:
@@ -52,6 +53,14 @@ process ORTHOFINDER {
                 rows.append("\\t".join([f"N{k}.HOG{i:07d}", f"OG{i:07d}", "n0"] + [g if s == sp else "" for s in species]))
                 i += 1
         (hog / f"N{k}.tsv").write_text("\\n".join(rows) + "\\n")
+    (res / "Orthogroups").mkdir()
+    rows = ["\\t".join(["Orthogroup"] + species)]
+    i = 0
+    for sp in species:
+        for g in genes[sp]:
+            rows.append("\\t".join([f"OG{i:07d}"] + [g if s == sp else "" for s in species]))
+            i += 1
+    (res / "Orthogroups" / "Orthogroups.tsv").write_text("\\n".join(rows) + "\\n")
     EOF_PY
     printf 'ORTHOFINDER:\\n  orthofinder: "stub"\\n' > versions.yml
     """

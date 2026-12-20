@@ -10,7 +10,9 @@ annotated lead assembly and of pike, given the species tree in
   from one gene of that ancestor, which lived after the duplication: each is
   one copy;
 * HOGs at the **root** (pike + salmonids) gather the copies of one pre-duplication
-  gene. A root group holding two salmonid HOGs is a retained duplicate pair
+  gene. OrthoFinder 3 writes no root HOG file (``N0.tsv``); there the root group
+  of a salmonid HOG is the orthogroup it came from (its ``OG`` column), and the
+  pike genes are that orthogroup's, from ``Orthogroups/Orthogroups.tsv``. A root group holding two salmonid HOGs is a retained duplicate pair
   (copies ``a`` and ``b``, the same copy in every species); one HOG is a gene
   kept as a single copy, or duplicates the gene tree could not separate
   (regions that returned to disomy late, Robertson et al. 2017).
@@ -187,11 +189,23 @@ def read_hogs(path: Path) -> tuple[list[str], list[dict]]:
         species_cols = header[3:]
         rows = []
         for f in reader:
-            row = {"HOG": f[0]}
+            row = {"HOG": f[0], "OG": f[1] if len(f) > 1 else ""}
             for sp, cell in zip(species_cols, f[3:], strict=False):
                 row[sp] = [g.strip() for g in cell.split(",") if g.strip()]
             rows.append(row)
     return species_cols, rows
+
+
+def read_orthogroups(path: Path, species: str) -> dict[str, list[str]]:
+    """Orthogroup id -> that species' genes, from Orthogroups/Orthogroups.tsv."""
+    with open(path) as fh:
+        reader = csv.reader(fh, delimiter="\t")
+        header = next(reader)
+        if species not in header:
+            raise OrthologError(f"{path.name} has no column for {species}")
+        col = header.index(species)
+        return {f[0]: [g.strip() for g in f[col].split(",") if g.strip()] if col < len(f) else []
+                for f in reader}
 
 
 def build_table(results: Path, outgroup: str) -> tuple[list[dict], dict]:
@@ -206,22 +220,30 @@ def build_table(results: Path, outgroup: str) -> tuple[list[dict], dict]:
     if node == root:
         raise OrthologError(f"{outgroup} is not outside the salmonids in the OrthoFinder tree")
     hog_dir = res / "Phylogenetic_Hierarchical_Orthogroups"
-    _, root_rows = read_hogs(hog_dir / f"{root}.tsv")
     _, sal_rows = read_hogs(hog_dir / f"{node}.tsv")
 
     gene_root, root_pike = {}, {}
-    for r in root_rows:
-        root_pike[r["HOG"]] = r.get(outgroup, [])
-        for sp in salmonids:
-            for g in r.get(sp, []):
-                gene_root[g] = r["HOG"]
+    if (hog_dir / f"{root}.tsv").exists():                 # OrthoFinder 2.5: root HOGs
+        root_source = f"{root}.tsv"
+        _, root_rows = read_hogs(hog_dir / f"{root}.tsv")
+        for r in root_rows:
+            root_pike[r["HOG"]] = r.get(outgroup, [])
+            for sp in salmonids:
+                for g in r.get(sp, []):
+                    gene_root[g] = r["HOG"]
+    else:                                                  # OrthoFinder 3: each HOG's orthogroup
+        og_file = res / "Orthogroups" / "Orthogroups.tsv"
+        if not og_file.exists():
+            raise OrthologError(f"{res.name} has neither {root}.tsv nor Orthogroups/Orthogroups.tsv")
+        root_source = "Orthogroups/Orthogroups.tsv"
+        root_pike = read_orthogroups(og_file, outgroup)
 
     by_group: dict[str, list[dict]] = {}
     for r in sal_rows:
         genes = [g for sp in salmonids for g in r.get(sp, [])]
         if not genes:
             continue
-        group = gene_root.get(genes[0], "")
+        group = gene_root.get(genes[0], "") if gene_root else r["OG"]
         by_group.setdefault(group, []).append(r)
 
     rows, group_types = [], {}
@@ -238,7 +260,7 @@ def build_table(results: Path, outgroup: str) -> tuple[list[dict], dict]:
                                  "group_type": kind, "copy": copy, "genes_of_species_in_hog": len(h[sp]),
                                  "pike_genes": pike})
     return rows, summarize(rows, salmonids, sal_rows, group_types, orthofinder_results=res.name,
-                           root_node=root, salmonid_node=node)
+                           root_node=root, salmonid_node=node, root_groups_from=root_source)
 
 
 def summarize(rows, salmonids, sal_rows, group_types, **context) -> dict:

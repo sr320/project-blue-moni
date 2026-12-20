@@ -106,6 +106,27 @@ the tree (`-s`), so its hierarchical orthogroups are cut at the right nodes:
 - **at the root** (pike and salmonids): the copies of one gene from before the
   duplication.
 
+OrthoFinder 3 (3.1.5 here) writes no root HOG file (`N0.tsv`). Each salmonid
+HOG names the orthogroup it was cut from (its `OG` column), and that
+orthogroup is the root group; its pike genes come from
+`Orthogroups/Orthogroups.tsv`. An orthogroup can be broader than a root HOG,
+so two unrelated pre-duplication genes that ended up in one orthogroup count
+as `multi_copy` rather than as two groups. `orthologs_summary.json` records
+which source was used (`root_groups_from`).
+
+The first table (2026-12-20; OrthoFinder 3.1.5, 8 salmonid leads and pike,
+357,440 proteins):
+
+| | |
+|---|---|
+| salmonid genes placed | 320,107 in 35,580 salmonid HOGs |
+| root groups | 8,446 `duplicate_pair`, 16,656 `single_copy`, 490 `multi_copy` |
+| one-to-one in all eight species | 17,176 HOGs |
+| duplicate pairs with both copies in all eight | 4,971 |
+
+The 8,446 groups holding two salmonid HOGs are a third of all root groups; that
+share has not yet been compared with published Ss4R retention estimates.
+
 `data/reference/orthologs/orthologs.tsv.gz` has one row per salmonid gene:
 
 | Column | Meaning |

@@ -64,10 +64,11 @@ def test_longest_protein_per_gene(tmp_path):
 
 # --- OrthoFinder output -----------------------------------------------------------------
 
-def _hogs(path: Path, species_cols, rows):
+def _hogs(path: Path, species_cols, rows, ogs=None):
     lines = ["\t".join(["HOG", "OG", "Gene Tree Parent Clade"] + species_cols)]
     for hog, cells in rows:
-        lines.append("\t".join([hog, "OG", "n"] + [", ".join(cells.get(s, [])) for s in species_cols]))
+        og = (ogs or {}).get(hog, "OG")
+        lines.append("\t".join([hog, og, "n"] + [", ".join(cells.get(s, [])) for s in species_cols]))
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -109,6 +110,54 @@ def test_build_table(results):
     assert summary["duplicate_pairs_complete_in_every_species"] == 1
     assert summary["one_to_one_by_pair"] == {"omyk|ssal": 2}
     assert summary["salmonid_node"] == "N1" and summary["orthofinder_results"] == "Results_Dec20"
+
+
+@pytest.fixture
+def results_of3(tmp_path):
+    """The same genes as `results`, laid out as OrthoFinder 3 writes them: no N0.tsv; each
+    salmonid HOG names its orthogroup, and Orthogroups.tsv holds the pike genes."""
+    res = tmp_path / "of3" / "Results_Dec19"
+    (res / "Species_Tree").mkdir(parents=True)
+    (res / "Species_Tree" / "SpeciesTree_rooted_node_labels.txt").write_text("(pike,(omyk,ssal)N1)N0;\n")
+    hog = res / "Phylogenetic_Hierarchical_Orthogroups"
+    hog.mkdir()
+    cols = ["omyk", "pike", "ssal"]
+    _hogs(hog / "N1.tsv", cols, [
+        ("N1.H1", {"ssal": ["s1"], "omyk": ["o1"]}),
+        ("N1.H2", {"ssal": ["s2"], "omyk": ["o2"]}),
+        ("N1.H3", {"ssal": ["s3"], "omyk": ["o3", "o4"]}),
+        ("N1.H4", {"ssal": ["s5"]}),
+    ], ogs={"N1.H1": "OG1", "N1.H2": "OG1", "N1.H3": "OG2", "N1.H4": "OG3"})
+    (res / "Orthogroups").mkdir()
+    (res / "Orthogroups" / "Orthogroups.tsv").write_text(
+        "Orthogroup\tomyk\tpike\tssal\n"
+        "OG1\to1, o2\tp1\ts1, s2\n"
+        "OG2\to3, o4\tp2\ts3\n"
+        "OG3\t\t\ts5\n")
+    return tmp_path / "of3"
+
+
+def test_build_table_orthofinder3(results, results_of3):
+    rows, summary = orth.build_table(results_of3, "pike")
+    by_gene = {r["gene_id"]: r for r in rows}
+    assert by_gene["s1"]["root_group"] == "OG1" and by_gene["s1"]["pike_genes"] == "p1"
+    assert (by_gene["s1"]["copy"], by_gene["o1"]["copy"], by_gene["s2"]["copy"]) == ("a", "a", "b")
+    assert by_gene["s5"]["pike_genes"] == ""
+    assert summary["root_groups_from"] == "Orthogroups/Orthogroups.tsv"
+    # Apart from the group names, the same table as from root HOGs.
+    old_rows, old_summary = orth.build_table(results, "pike")
+    drop = ("root_group",)
+    assert sorted({k: v for k, v in r.items() if k not in drop}.items() for r in rows) == \
+        sorted({k: v for k, v in r.items() if k not in drop}.items() for r in old_rows)
+    keys = ("root_groups_by_type", "one_to_one_in_every_species", "duplicate_pairs_complete_in_every_species")
+    assert {k: summary[k] for k in keys} == {k: old_summary[k] for k in keys}
+    assert old_summary["root_groups_from"] == "N0.tsv"
+
+
+def test_orthofinder3_needs_orthogroups(results_of3):
+    (results_of3 / "Results_Dec19" / "Orthogroups" / "Orthogroups.tsv").unlink()
+    with pytest.raises(orth.OrthologError, match="neither N0.tsv nor"):
+        orth.build_table(results_of3, "pike")
 
 
 def test_outgroup_must_be_outside(results):
