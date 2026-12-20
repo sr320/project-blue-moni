@@ -52,7 +52,7 @@ from whale.net import get_text
 NCBI_GENOMES_BASE = "https://ftp.ncbi.nlm.nih.gov/genomes/all"
 TIMEOUT = 300
 PROVENANCE_NAME = "reference_provenance.json"
-BUNDLER_VERSION = "1.1.0"
+BUNDLER_VERSION = "1.2.0"
 
 CORE_FILES = {"_genomic.fna.gz": "genomic.fna", "_genomic.gtf.gz": "genomic.gtf"}
 RNASEQ_FILES = {"_rna.fna.gz": "rna.fna"}

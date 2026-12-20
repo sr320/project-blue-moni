@@ -44,9 +44,19 @@ def test_island_found_where_the_sequence_is_cg_rich():
 
 
 def test_no_island_in_short_cg_rich_runs_or_without_cpg():
-    assert gf.cpg_islands((_at_rich(2000, 4) + _cg_rich(200, 5) + _at_rich(2000, 6)).encode()) == []
+    assert gf.cpg_islands((_at_rich(2000, 4) + _cg_rich(120, 5) + _at_rich(2000, 6)).encode()) == []
     assert gf.cpg_islands(("GC" * 1000).encode().replace(b"CG", b"CC")) == []     # GC-rich, no CpG
-    assert gf.cpg_islands(b"CG" * 100) == []                                      # shorter than 500 bp
+    assert gf.cpg_islands(b"CG" * 90) == []                                       # shorter than 200 bp
+
+
+def test_short_promoter_like_cluster_is_an_island():
+    """A ~300 bp CpG cluster, the median size at salmon TSSs, is an island; under Takai & Jones'
+    500 bp minimum it was not (PLAN.md decision 14)."""
+    seq = (_at_rich(3000, 11) + _cg_rich(300, 12) + _at_rich(3000, 13)).encode()
+    islands = gf.cpg_islands(seq)
+    assert len(islands) == 1
+    s, e = islands[0]
+    assert 2800 <= s <= 3050 and 3250 <= e <= 3500 and e - s >= gf.CGI_MIN_LENGTH
 
 
 def test_windows_with_n_do_not_pass():
@@ -96,6 +106,34 @@ def test_tile_means_integrates_the_bedgraph():
     m = gf.tile_means(starts, ends, vals, 2500)
     # tile 0: 500*1 + 500*.5; tile 1: 500*.5 + 500*.25; tile 2: 200*.25 over 500 bp (rest uncovered)
     assert np.allclose(m, [0.75, 0.375, 0.1])
+
+
+def test_streamed_tile_means_match_tile_means(tmp_path):
+    """Intervals inside one tile, across two, across many, past the sequence end, out of
+    order, split over read blocks, and a sequence that is not asked for."""
+    rng = np.random.default_rng(1)
+    lines, expect = [], {}
+    for chrom, n in (("a", 25_000), ("b", 3_333)):
+        cuts = np.unique(np.concatenate(([0, n], rng.integers(1, n, 300), [12_000, 18_500])))
+        starts, ends = cuts[:-1], cuts[1:]
+        keep = rng.random(len(starts)) < 0.8                                    # leave gaps
+        starts, ends = starts[keep], ends[keep]
+        vals = np.round(rng.random(len(starts)), 4)
+        expect[chrom] = gf.tile_means(starts, ends, vals, n)
+        lines += [f"{chrom}\t{s}\t{e}\t{v}" for s, e, v in zip(starts, ends, vals, strict=True)]
+    lines.insert(5, "zzz\t0\t100\t1.0")
+    bg = tmp_path / "m.bedgraph.gz"
+    with gzip.open(bg, "wt") as fh:
+        fh.write("\n".join(lines) + "\n")
+    got = gf.bedgraph_tile_means(bg, {"a": 25_000, "b": 3_333}, block=37)
+    assert set(got) == {"a", "b"}
+    for chrom in expect:
+        assert np.allclose(got[chrom], expect[chrom])
+    # past the end is clipped; a missing sequence is all zeros
+    bg2 = tmp_path / "x.bedgraph"
+    bg2.write_text("a\t900\t1300\t1.0\n")
+    got = gf.bedgraph_tile_means(bg2, {"a": 1100, "c": 10})
+    assert np.allclose(got["a"], [0.1, 1.0]) and np.allclose(got["c"], [0.0])
 
 
 def test_convert_genome_and_tile_mappability(tmp_path):
@@ -205,4 +243,20 @@ def test_add_repeats_and_mappability_cli(repo_root, tmp_path, monkeypatch):
     CliRunner().invoke(main, ["add-repeats", "--assembly", GCA, "--rm-out", str(rm), "--library", "v1"])
     prov = json.loads((d / "reference_provenance.json").read_text())
     assert sum(f["file"] == "features/repeats.bed" for f in prov["files"]) == 1
+
+    # Islands recomputed under changed rules: replaced in place, other tracks kept, bundle still checks.
+    (d / "features" / "cpg_islands.bed").write_text("s1\t0\t10\tstale\t.\t.\n")
+    prov = json.loads((d / "reference_provenance.json").read_text())
+    prov["feature_rules"]["cpg_islands"] = "old rule"
+    (d / "reference_provenance.json").write_text(json.dumps(prov))
+    res = CliRunner().invoke(main, ["refresh-genome-features", "--assembly", GCA])
+    assert res.exit_code == 0, res.output
+    assert "CpG islands" in res.output
+    prov = json.loads((d / "reference_provenance.json").read_text())
+    assert prov["feature_rules"]["cpg_islands"] == gf.GENOME_FEATURE_RULES["cpg_islands"]
+    assert prov["genome_features_refreshed"]["bundler_version"] == ref.BUNDLER_VERSION
+    assert sum(f["file"] == "features/cpg_islands.bed" for f in prov["files"]) == 1
+    assert "stale" not in (d / "features" / "cpg_islands.bed").read_text()
+    assert prov["mappability"]["kmer"] == 100 and prov["repeats"]["library"] == "v1"
+    assert ref.check_bundle(d) == []
     shutil.rmtree(d)

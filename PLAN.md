@@ -387,9 +387,10 @@ fileset, so its free space is checked in Phase 2.
 `/volume1/v1_web/project-blue-moni`, served at
 `https://gannet.fish.washington.edu/v1_web/project-blue-moni`.
 
-**Not checked:** gannet's free space. It needs 11.3 TB for FASTQ plus the
-outputs. This Mac has no SSH key for gannet, so it could not be looked at
-while drafting (decision 1).
+**Gannet's free space:** enough, as the lab confirmed on 2026-12-20 (no figure
+recorded). The trial mirror (2026-12-20) showed FASTQ converted from NCBI's
+`.sra` come out about 44 % larger than ENA's sizes, so the backlog needs about
+25 TB rather than 17.6 TB, plus outputs (decision 1).
 
 ---
 
@@ -444,10 +445,9 @@ have a summarized study in the same tissue.
 
 ## 9. Open decisions
 
-1. **Gannet capacity.** Is there room for 11.3 TB of FASTQ plus outputs? If
-   not: keep FASTQ on gannet only until a study's outputs are verified, then
-   delete it, since it can be fetched again from ENA. Recommended only if
-   space forces it.
+1. **Gannet capacity.** *Settled 2026-12-20: gannet has room for the whole
+   backlog (about 25 TB of FASTQ as mirrored) plus outputs, so FASTQ is kept
+   on gannet, not deleted after each study.*
 2. **Scope of the first pass.** All 47 or more studies, or the WGBS and RRBS
    studies of the four best-covered species first (Atlantic salmon, rainbow
    trout, coho, brook charr)? Recommended: register everything, process in
@@ -482,3 +482,22 @@ have a summarized study in the same tissue.
     library of Lien et al. 2016), Dfam's families, or a library built with
     RepeatModeler from several of the genomes. NCBI's RepeatMasker output
     exists for rainbow trout and pike only, so it cannot serve all species.
+14. **CpG island definition** (Phase 2). *Decided 2026-12-20: Gardiner-Garden
+    & Frommer (1987), ≥ 200 bp, GC ≥ 50 %, CpG o/e ≥ 0.6,* replacing Takai &
+    Jones (2002; ≥ 500 bp, GC ≥ 55 %, o/e ≥ 0.65). Takai & Jones was built to
+    exclude human Alu repeats. In Atlantic salmon a 200 bp window passing its
+    thresholds lies within 1 kb of 25.5 % of protein-coding TSSs, but the merged
+    CpG-rich runs there have a median length of 272 bp, so its 500 bp minimum
+    left an island at only 3 % of TSSs (2–4 % of promoters in every bundle).
+    Bundles were refreshed with `whale refresh-genome-features` (bundler 1.2.0):
+    promoters (TSS −1 kb to +500 bp) holding an island rose from 2–3 % to
+    21–27 % in every annotated bundle. But salmonid genomes hold many CpG-rich
+    stretches away from genes: 311,000–477,000 islands per genome (140,565 in
+    pike), and only 4–5 % of them overlap a promoter. Six rules were compared
+    on four genomes (`docs/reference_tracks.md`); under every rule only 2–5 %
+    of islands lie within 1 kb of a protein-coding TSS, so stricter thresholds
+    lower promoter coverage and the island count together without making
+    islands more promoter-like. Kept, then, with two consequences: islands are
+    provisional until repeats are masked (decision 13), and analyses of
+    promoter islands use islands that overlap promoters, not all islands.
+    Whitefish has the most islands (476,791) and the lowest share near genes.

@@ -3,7 +3,7 @@
 Everything here works on an assembly's reference bundle (src/whale/reference.py)
 and writes BED files into its ``features/`` folder:
 
-* ``cpg_islands.bed``  islands called from the sequence (Takai & Jones 2002)
+* ``cpg_islands.bed``  islands called from the sequence (Gardiner-Garden & Frommer 1987)
 * ``cpg_shores.bed``   2 kb either side of each island, minus islands
 * ``tiles.bed``        1 kb tiles over every sequence
 * ``repeats.bed``      every RepeatMasker hit, with class/family and divergence
@@ -21,12 +21,16 @@ from pathlib import Path
 
 import numpy as np
 
-# Takai & Jones (2002, PNAS 99:3740): 200 bp windows with GC >= 55 % and CpG o/e >= 0.65,
-# merged, kept when the merged island is >= 500 bp and passes both thresholds itself.
+# Gardiner-Garden & Frommer (1987, J Mol Biol 196:261): >= 200 bp with GC >= 50 % and CpG
+# o/e >= 0.6, found as 200 bp windows that pass, merged, each merged island passing both
+# thresholds itself. Not Takai & Jones (2002; >= 500 bp, GC >= 55 %, o/e >= 0.65): that was made
+# to exclude human Alu repeats, and salmonid promoter CpG clusters are short. In Atlantic salmon
+# a passing window lies within 1 kb of 25.5 % of protein-coding TSSs, but the merged runs have a
+# median of 272 bp, so Takai & Jones kept an island at only 3 % of them (PLAN.md decision 14).
 CGI_WINDOW = 200
-CGI_MIN_GC = 0.55
-CGI_MIN_OE = 0.65
-CGI_MIN_LENGTH = 500
+CGI_MIN_GC = 0.50
+CGI_MIN_OE = 0.60
+CGI_MIN_LENGTH = 200
 SHORE = 2000
 TILE = 1000
 
@@ -35,7 +39,7 @@ TILE = 1000
 TE_CLASSES = ("DNA", "LINE", "SINE", "LTR", "RC", "Retroposon", "PLE")
 
 GENOME_FEATURE_RULES = {
-    "cpg_islands": (f"Takai & Jones 2002: {CGI_WINDOW} bp windows, step 1 bp, GC >= {CGI_MIN_GC} and CpG "
+    "cpg_islands": (f"Gardiner-Garden & Frommer 1987: {CGI_WINDOW} bp windows, step 1 bp, GC >= {CGI_MIN_GC} and CpG "
                     f"o/e >= {CGI_MIN_OE}, no N; passing windows merged; island kept when >= {CGI_MIN_LENGTH} bp "
                     "and passing both thresholds over its whole length; soft-masking ignored"),
     "cpg_shores": f"{SHORE} bp either side of each CpG island, clipped to the sequence, islands removed",
@@ -213,20 +217,63 @@ def convert_genome(fasta: Path, out: Path) -> list[str]:
     return names
 
 
-def read_bedgraph(path: Path) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
-    """chrom -> (starts, ends, values), in file order."""
-    data: dict[str, tuple[list, list, list]] = {}
+def _tile_sums(acc: np.ndarray, starts: np.ndarray, ends: np.ndarray, values: np.ndarray,
+               length: int, width: int) -> None:
+    """Add the integral of bedGraph intervals over each tile of one sequence into acc."""
+    ends = np.minimum(ends, length)
+    keep = ends > starts
+    starts, ends, values = starts[keep], ends[keep], values[keep]
+    if not len(starts):
+        return
+    n = len(acc)
+    ts, te = starts // width, (ends - 1) // width
+    same = ts == te
+    acc += np.bincount(ts[same], weights=values[same] * (ends[same] - starts[same]), minlength=n)
+    if same.all():
+        return
+    ts, te, s, e, v = ts[~same], te[~same], starts[~same], ends[~same], values[~same]
+    acc += np.bincount(ts, weights=v * ((ts + 1) * width - s), minlength=n)    # first, partial tile
+    acc += np.bincount(te, weights=v * (e - te * width), minlength=n)           # last, partial tile
+    full = te - ts > 1                                                          # whole tiles between
+    if full.any():
+        diff = np.bincount(ts[full] + 1, weights=v[full] * width, minlength=n + 1)
+        diff -= np.bincount(te[full], weights=v[full] * width, minlength=n + 1)
+        acc += np.cumsum(diff)[:n]
+
+
+def bedgraph_tile_means(path: Path, lengths: dict[str, int], width: int = TILE,
+                        block: int = 2_000_000) -> dict[str, np.ndarray]:
+    """Mean of a bedGraph over each tile of every sequence in lengths (positions it does not
+    cover count as 0), read as a stream: a GenMap bedGraph of a converted salmonid genome has
+    500-900 million lines, too many to hold. Sequences not in lengths are skipped."""
+    sums = {c: np.zeros(-(-n // width)) for c, n in lengths.items()}
+    buf: tuple[list, list, list] = ([], [], [])
+    current = None
+
+    def flush():
+        if current in sums and buf[0]:
+            _tile_sums(sums[current], np.array(buf[0], dtype=np.int64), np.array(buf[1], dtype=np.int64),
+                       np.array(buf[2], dtype=np.float64), lengths[current], width)
+        for b in buf:
+            b.clear()
+
     with _open(path) as fh:
         for line in fh:
             f = line.split()
             if len(f) < 4 or f[0] in ("track", "browser"):
                 continue
-            s, e, v = data.setdefault(f[0], ([], [], []))
-            s.append(int(f[1]))
-            e.append(int(f[2]))
-            v.append(float(f[3]))
-    return {k: (np.array(s, dtype=np.int64), np.array(e, dtype=np.int64), np.array(v, dtype=np.float64))
-            for k, (s, e, v) in data.items()}
+            if f[0] != current or len(buf[0]) >= block:
+                flush()
+                current = f[0]
+            buf[0].append(int(f[1]))
+            buf[1].append(int(f[2]))
+            buf[2].append(float(f[3]))
+        flush()
+    out = {}
+    for c, n in lengths.items():
+        bounds = np.minimum(np.arange(0, n + width, width), n)
+        out[c] = sums[c] / np.diff(np.unique(bounds))
+    return out
 
 
 def tile_means(starts: np.ndarray, ends: np.ndarray, values: np.ndarray, length: int,
@@ -253,12 +300,10 @@ def tile_mappability(bedgraph: Path, sizes: list[tuple[str, int]], width: int = 
     """Rows (chrom, start, end, mappability_ct, mappability_ga, mappability) per tile, from GenMap
     run on convert_genome()'s output: the mean of 1/occurrences over the tile on each converted
     copy, and the lower of the two."""
-    bg = read_bedgraph(bedgraph)
+    means = bedgraph_tile_means(bedgraph, {f"{c}{tag}": n for c, n in sizes for tag in ("_CT", "_GA")}, width)
     rows = []
-    empty = (np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros(0))
     for chrom, n in sizes:
-        ct = tile_means(*bg.get(f"{chrom}_CT", empty), n, width)
-        ga = tile_means(*bg.get(f"{chrom}_GA", empty), n, width)
+        ct, ga = means[f"{chrom}_CT"], means[f"{chrom}_GA"]
         for k, s in enumerate(range(0, n, width)):
             rows.append((chrom, s, min(s + width, n), round(float(ct[k]), 4), round(float(ga[k]), 4),
                          round(float(min(ct[k], ga[k])), 4)))
