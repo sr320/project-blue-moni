@@ -94,10 +94,17 @@ def test_build_features(tmp_path):
     # exon 1 is shared by both transcripts and appears once
     assert [(r[1], r[2]) for r in f["exons"]] == [(20, 40), (60, 100), (80, 120), (150, 190)]
     assert [(r[1], r[2]) for r in f["introns"]] == [(40, 60), (40, 80)]
-    # + strand: TSS 20 -> [-980, 220); - strand: TSS 190 -> [-10, 1190); both clipped to chr1 [0, 200)
+    # + strand: TSS 20 -> [-980, 520); - strand: TSS 190 -> [-310, 1190); both clipped to chr1 [0, 200)
     assert f["promoters"] == [("chr1", 0, 200, "1", ".", "+"), ("chr1", 0, 200, "2", ".", "-")]
-    long = build_features(gtf, [("chr1", 5000), ("chr2", 100)])["promoters"]
-    assert long == [("chr1", 0, 220, "1", ".", "+"), ("chr1", 0, 1190, "2", ".", "-")]
+    long = build_features(gtf, [("chr1", 5000), ("chr2", 100)])
+    assert long["promoters"] == [("chr1", 0, 520, "1", ".", "+"), ("chr1", 0, 1190, "2", ".", "-")]
+    # 3' flank: + strand TES 120 -> [120, 1120); - strand TES 150 -> [-850, 150)
+    assert long["three_prime_flanks"] == [("chr1", 0, 150, "2", ".", "-"), ("chr1", 120, 1120, "1", ".", "+")]
+    assert f["three_prime_flanks"] == [("chr1", 0, 150, "2", ".", "-"), ("chr1", 120, 200, "1", ".", "+")]
+    # first exon of both + strand transcripts is the shared [20, 40); the lncRNA has one exon
+    assert [(r[1], r[2], r[3]) for r in f["first_exons"]] == [(20, 40, "1"), (150, 190, "2")]
+    # first introns differ between the two transcripts; the single-exon lncRNA has none
+    assert [(r[1], r[2]) for r in f["first_introns"]] == [(40, 60), (40, 80)]
     assert [(r[0], r[1], r[2]) for r in f["intergenic"]] == [("chr1", 0, 20), ("chr1", 120, 150),
                                                               ("chr1", 190, 200), ("chr2", 0, 100)]
 
@@ -121,7 +128,10 @@ def test_fetch_bundle_end_to_end(repo_root, tmp_path):
     assert (d / "tx2gene.tsv").read_text() == "XM_1.1\t1\nXM_2.1\t1\nXR_3.1\t2\n"
     assert prov["annotation_release_matches_registry"] is True
     assert prov["genome_length"] == 300
-    assert prov["feature_counts"] == {"genes": 2, "exons": 4, "introns": 2, "promoters": 2, "intergenic": 4}
+    assert prov["feature_counts"] == {"genes": 2, "exons": 4, "introns": 2, "promoters": 2, "intergenic": 4,
+                                      "first_exons": 2, "first_introns": 2, "three_prime_flanks": 2,
+                                      "cpg_islands": 0, "cpg_shores": 0, "tiles": 2}
+    assert prov["annotated"] is True and set(prov["feature_rules"]) >= {"cpg_islands", "first_exons"}
     assert json.loads((d / "reference_provenance.json").read_text())["files"] == prov["files"]
     assert check_bundle(d) == []
 

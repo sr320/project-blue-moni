@@ -112,6 +112,14 @@ jobs:
           test -s results/filter/TEST2026_FIXTURE_WGBS/TEST/qc/S1.non-conversion_filtering.txt
           head -1 results/filter/TEST2026_FIXTURE_WGBS/TEST/qc_summary.tsv | grep -q non_conversion_removed_pct
           python3 -c "import json,sys; p=json.load(open('results/filter/TEST2026_FIXTURE_WGBS/TEST/run_manifest.json'))['params']; sys.exit(0 if p['non_conversion_filter']=='--threshold 3' else 1)"
+      - name: Run the reference-track and ortholog DAGs (Phase 2)
+        run: |
+          ! nextflow run workflows/reference -profile test -stub      # two assemblies: one must be named
+          nextflow run workflows/reference -profile test -stub --genome_assembly TEST
+          test -s results/test/reference_tracks/TEST/repeatmasker/TEST.rm.out.gz
+          test -s results/test/reference_tracks/TEST/mappability/TEST.bs_mappability.bedgraph.gz
+          nextflow run workflows/orthologs -profile test -stub
+          test -s results/test/orthologs/orthofinder/Results_stub/Species_Tree/SpeciesTree_rooted_node_labels.txt
       # Last: these runs replace the session that `nextflow log last` and -resume read.
       - name: Run the pilot DAG, and check a full run needs a recorded pilot
         run: |

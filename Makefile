@@ -25,6 +25,8 @@ stub:
 	nextflow run workflows/rnaseq -profile test -stub
 	nextflow run workflows/enrichment -profile test -stub --genome_assembly TEST
 	nextflow run workflows/enrichment -profile test -stub --genome_assembly TEST2
+	nextflow run workflows/reference -profile test -stub --genome_assembly TEST
+	nextflow run workflows/orthologs -profile test -stub
 
 # Every real command, in Docker, on the simulated fixtures; then check the calls,
 # and that the SNP mask finds C/T SNPs planted in a copy of the reference.

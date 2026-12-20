@@ -90,6 +90,10 @@ whale fetch-reference --assembly <ACCESSION> --rnaseq   # once for each; into $W
 whale fetch-reference --assembly <ACCESSION> --check    # any time: files against the recorded checksums
 ```
 
+On klone the bundles also get repeats, mappability and the ortholog table
+(Phase 2): see [reference_tracks.md](reference_tracks.md). Other machines need
+only the bundles.
+
 ## Where FASTQ comes from, and how fast
 
 Speed depends on the path between the machine and the source, not on the

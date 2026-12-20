@@ -1,6 +1,7 @@
 """The `whale` command line."""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from http.client import HTTPException
@@ -274,9 +275,10 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
 @click.option("--dest", default=None, type=click.Path(file_okay=False),
               help="Bundle directory (default: $WHALE_REFERENCE/<ACCESSION>, else data/reference/<ACCESSION>).")
 @click.option("--rnaseq", is_flag=True, help="Also fetch the transcript FASTA and build tx2gene.tsv (goal 4).")
+@click.option("--proteins", is_flag=True, help="Also fetch the protein FASTA (the ortholog table, `whale prepare-proteomes`).")
 @click.option("--plan", "plan_only", is_flag=True, help="Show what would be fetched, with NCBI MD5s; download nothing.")
 @click.option("--check", "check_only", is_flag=True, help="Verify an existing bundle against its provenance.")
-def fetch_reference_cmd(assembly, dest, rnaseq, plan_only, check_only):
+def fetch_reference_cmd(assembly, dest, rnaseq, proteins, plan_only, check_only):
     """Fetch, MD5-verify and derive the reference bundle (genome, GTF, chrom.sizes, feature BEDs)."""
     from whale.reference import (
         ReferenceError,
@@ -289,7 +291,7 @@ def fetch_reference_cmd(assembly, dest, rnaseq, plan_only, check_only):
 
     repo = _repo()
     try:
-        record = resolve_assembly(repo, assembly)
+        record = resolve_assembly(repo, assembly, require_annotation=False)
         target = Path(dest) if dest else default_bundle_dir(repo, record["ncbi_assembly_accession"])
         if check_only:
             problems = check_bundle(target)
@@ -300,12 +302,12 @@ def fetch_reference_cmd(assembly, dest, rnaseq, plan_only, check_only):
             click.echo(f"ok: {target} matches its provenance")
             return
         if plan_only:
-            plan = plan_bundle(repo, assembly, rnaseq=rnaseq)
+            plan = plan_bundle(repo, assembly, rnaseq=rnaseq, proteins=proteins)
             click.echo(f"{record['assembly_id']} ({record['ncbi_assembly_accession']}) -> {target}")
             for f in plan["files"]:
                 click.echo(f"  {f['local']:12} {f['ncbi_md5']}  {f['url']}")
             return
-        prov = fetch_bundle(repo, assembly, dest=target, rnaseq=rnaseq, log=click.echo)
+        prov = fetch_bundle(repo, assembly, dest=target, rnaseq=rnaseq, proteins=proteins, log=click.echo)
     except ReferenceError as exc:
         raise click.ClickException(str(exc)) from None
     except (OSError, HTTPException) as exc:
@@ -314,13 +316,171 @@ def fetch_reference_cmd(assembly, dest, rnaseq, plan_only, check_only):
     click.echo(f"\n{prov['assembly_id']}: {prov['sequences']} sequences, {prov['genome_length'] / 1e6:.1f} Mb")
     for name, n in prov["feature_counts"].items():
         click.echo(f"  {name:11} {n:>9,}")
-    if not prov["annotation_release_matches_registry"]:
+    if prov["annotated"] and not prov["annotation_release_matches_registry"]:
         click.echo(click.style(
             f"\nThe GTF says {prov['gtf_header'].get('annotation-source')!r}, not the registered "
             f"{prov['registered_annotation_release']!r}. Update genome_assemblies.yaml before using this bundle.",
             fg="red"))
         sys.exit(1)
     click.echo(f"\nWrote {target}/reference_provenance.json")
+
+
+def _bundle_for(assembly):
+    from whale.reference import default_bundle_dir, resolve_assembly
+    repo = _repo()
+    record = resolve_assembly(repo, assembly, require_annotation=False)
+    dest = default_bundle_dir(repo, record["ncbi_assembly_accession"])
+    sizes_path = dest / "chrom.sizes"
+    if not sizes_path.exists():
+        raise click.ClickException(f"{sizes_path} is missing; run `whale fetch-reference --assembly "
+                                   f"{record['ncbi_assembly_accession']}` first.")
+    sizes = [(c, int(n)) for c, n in (line.split("\t") for line in sizes_path.read_text().splitlines())]
+    return record, dest, sizes
+
+
+@main.command("add-repeats")
+@click.option("--assembly", default=None, help="Default: the lead assembly.")
+@click.option("--rm-out", required=True, type=click.Path(exists=True, dir_okay=False),
+              help="RepeatMasker .out (or .out.gz) for this assembly, from workflows/reference or NCBI.")
+@click.option("--library", required=True,
+              help="The repeat library it was masked with, as recorded in the provenance (e.g. a file name and version).")
+def add_repeats_cmd(assembly, rm_out, library):
+    """Add features/repeats.bed and features/transposons.bed to an assembly's bundle."""
+    from whale.checksums import sha256_file
+    from whale.genome_features import REPEAT_RULES, build_repeat_features, repeat_summary
+    from whale.reference import ReferenceError, add_tracks
+
+    record, dest, sizes = _bundle_for(assembly)
+    try:
+        tracks = build_repeat_features(Path(rm_out), sizes)
+    except ValueError as exc:
+        raise click.ClickException(str(exc)) from None
+    summary = repeat_summary(tracks["repeats"])
+    try:
+        add_tracks(dest, {"repeats.bed": tracks["repeats"], "transposons.bed": tracks["transposons"]},
+                   derived_from=Path(rm_out).name, source_sha256=sha256_file(Path(rm_out)), rules=REPEAT_RULES,
+                   key="repeats", extra={"library": library, "by_class": summary})
+    except ReferenceError as exc:
+        raise click.ClickException(str(exc)) from None
+    genome = sum(n for _, n in sizes)
+    click.echo(f"{record['assembly_id']}: {len(tracks['repeats']):,} repeat hits, "
+               f"{len(tracks['transposons']):,} transposon hits")
+    for k, d in summary.items():
+        click.echo(f"  {k:16} {d['hits']:>10,} hits  {100 * d['bp'] / genome:5.1f}% of the genome")
+
+
+@main.command("add-mappability")
+@click.option("--assembly", default=None, help="Default: the lead assembly.")
+@click.option("--bedgraph", required=True, type=click.Path(exists=True, dir_okay=False),
+              help="GenMap bedGraph over the C->T and G->A converted genome, from workflows/reference.")
+@click.option("--kmer", required=True, type=int, help="GenMap -K it was run with.")
+@click.option("--errors", required=True, type=int, help="GenMap -E it was run with.")
+def add_mappability_cmd(assembly, bedgraph, kmer, errors):
+    """Add features/tile_mappability.tsv (bisulfite mappability per 1 kb tile) to an assembly's bundle."""
+    from whale.checksums import sha256_file
+    from whale.genome_features import TILE, tile_mappability
+    from whale.reference import ReferenceError, add_tracks
+
+    record, dest, sizes = _bundle_for(assembly)
+    rows = tile_mappability(Path(bedgraph), sizes)
+    rule = (f"mean GenMap mappability (1/occurrences of the {kmer}-mer starting at each position, up to "
+            f"{errors} mismatches) over each {TILE} bp tile, on the C->T and on the G->A converted genome, "
+            "both indexed together as Bismark aligns to both; `mappability` is the lower of the two")
+    try:
+        add_tracks(dest, {"tile_mappability.tsv": rows}, derived_from=Path(bedgraph).name,
+                   source_sha256=sha256_file(Path(bedgraph)), rules={"tile_mappability": rule},
+                   key="mappability", extra={"kmer": kmer, "errors": errors},
+                   header={"tile_mappability.tsv": ["chrom", "start", "end", "mappability_ct",
+                                                    "mappability_ga", "mappability"]})
+    except ReferenceError as exc:
+        raise click.ClickException(str(exc)) from None
+    low = sum(1 for r in rows if r[5] < 0.5)
+    click.echo(f"{record['assembly_id']}: {len(rows):,} tiles, {low:,} ({100 * low / max(len(rows), 1):.1f}%) "
+               "with mappability below 0.5")
+
+
+@main.command("prepare-proteomes")
+@click.option("--out", default=None, type=click.Path(file_okay=False),
+              help="Default: $WHALE_REFERENCE/orthologs/proteomes (else data/reference/orthologs/proteomes).")
+def prepare_proteomes_cmd(out):
+    """One protein per gene (the longest) for every annotated lead assembly and the outgroup, named by
+    NCBI GeneID, plus the species tree pruned to them: the input of workflows/orthologs."""
+    from whale import species as sp
+    from whale.orthologs import (
+        OrthologError,
+        leaves,
+        load_tree,
+        longest_per_gene,
+        protein_to_gene,
+        prune,
+        to_newick,
+        write_proteome,
+    )
+    from whale.reference import ReferenceError, annotated, default_bundle_dir, load_assemblies
+
+    repo = _repo()
+    by_acc = {a["ncbi_assembly_accession"]: a for a in load_assemblies(repo)}
+    wanted = [(e["key"], by_acc[e["assemblies"][0]]) for e in sp.entries(repo)]
+    wanted += [(a["outgroup_key"], a) for a in by_acc.values() if a.get("outgroup")]
+    try:
+        tree = load_tree(repo)
+    except OrthologError as exc:
+        raise click.ClickException(str(exc)) from None
+    missing_from_tree = sorted({k for k, _ in wanted} - set(leaves(tree)))
+    if missing_from_tree:
+        raise click.ClickException(f"config/species_tree.nwk lacks {missing_from_tree}")
+    base = Path(os.environ["WHALE_REFERENCE"]) if os.environ.get("WHALE_REFERENCE") else repo / "data" / "reference"
+    out_dir = Path(out) if out else base / "orthologs" / "proteomes"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    kept = []
+    for key, record in wanted:
+        acc = record["ncbi_assembly_accession"]
+        if not annotated(record):
+            click.echo(f"skip     {key:26} {acc}: no NCBI annotation")
+            continue
+        bundle = default_bundle_dir(repo, acc)
+        faa, gtf = bundle / "protein.faa", bundle / "genomic.gtf"
+        if not faa.exists() or not gtf.exists():
+            raise click.ClickException(f"{bundle} lacks protein.faa or genomic.gtf: run "
+                                       f"`whale fetch-reference --assembly {acc} --proteins`")
+        try:
+            genes = longest_per_gene(faa, protein_to_gene(gtf))
+        except ReferenceError as exc:
+            raise click.ClickException(str(exc)) from None
+        if not genes:
+            raise click.ClickException(f"{acc}: no protein could be tied to a GeneID")
+        write_proteome(genes, out_dir / f"{key}.faa")
+        kept.append(key)
+        click.echo(f"proteome {key:26} {acc}: {len(genes):,} genes")
+    (out_dir.parent / "species_tree.nwk").write_text(to_newick(prune(tree, set(kept))) + "\n")
+    click.echo(f"\nWrote {len(kept)} proteomes to {out_dir} and {out_dir.parent / 'species_tree.nwk'}")
+
+
+@main.command("build-orthologs")
+@click.option("--results", required=True, type=click.Path(exists=True, file_okay=False),
+              help="The OrthoFinder output of workflows/orthologs (the folder holding Results_*, or one Results_* folder).")
+def build_orthologs_cmd(results):
+    """Write data/reference/orthologs/orthologs.tsv.gz and orthologs_summary.json from an OrthoFinder run;
+    commit both."""
+    from whale.orthologs import TABLE_DIR, OrthologError, build_table, write_table
+    from whale.reference import load_assemblies
+
+    repo = _repo()
+    outgroups = [a["outgroup_key"] for a in load_assemblies(repo) if a.get("outgroup")]
+    if len(outgroups) != 1:
+        raise click.ClickException(f"genome_assemblies.yaml must mark exactly one outgroup, found {outgroups}")
+    try:
+        rows, summary = build_table(Path(results), outgroups[0])
+    except (OrthologError, OSError) as exc:
+        raise click.ClickException(str(exc)) from None
+    table, summ = write_table(rows, summary, repo / TABLE_DIR)
+    click.echo(f"{len(rows):,} salmonid genes in {summary['salmonid_hogs']:,} salmonid HOGs")
+    for k, n in summary["root_groups_by_type"].items():
+        click.echo(f"  {k:16} {n:>7,} groups")
+    click.echo(f"  one-to-one in every species: {summary['one_to_one_in_every_species']:,}")
+    click.echo(f"  duplicate pairs with both copies in every species: "
+               f"{summary['duplicate_pairs_complete_in_every_species']:,}")
+    click.echo(f"\nWrote {table.relative_to(repo)} and {summ.relative_to(repo)}")
 
 
 @main.command("build-gene-info")

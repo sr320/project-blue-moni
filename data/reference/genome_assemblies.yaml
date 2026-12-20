@@ -10,6 +10,7 @@
 # header: `whale fetch-reference` checks it and refuses a bundle that does not
 # match. Accessions, taxids and release names are as NCBI Datasets reported
 # them on 2026-12-19. No bundle has been fetched or verified yet (Phase 2).
+# The last entry, pike, is the ortholog outgroup only.
 # Thymallus thymallus has no RefSeq assembly and no NCBI annotation, so there
 # is no GTF for it: levels and tiles only (PLAN.md §9, decision 7).
 version: "0.2.0"
@@ -77,3 +78,13 @@ assemblies:
     ncbi_taxid: 36185
     annotation_release: null
     default: true
+  # Northern pike: the unduplicated outgroup for the ortholog table (PLAN.md §5.2). No study is
+  # processed on it; `outgroup: true` marks it, and its key names it in config/species_tree.nwk.
+  - assembly_id: "fEsoLuc1.pri"
+    ncbi_assembly_accession: "GCF_011004845.1"
+    genbank_accession: "GCA_011004845.1"
+    species: "Esox lucius"
+    ncbi_taxid: 8010
+    annotation_release: "NCBI Esox lucius Annotation Release 104"
+    outgroup: true
+    outgroup_key: "esox_lucius"
