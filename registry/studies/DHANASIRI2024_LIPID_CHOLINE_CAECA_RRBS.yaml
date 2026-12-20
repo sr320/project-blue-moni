@@ -37,7 +37,17 @@ paired_rnaseq:
   notes: No RNA-seq named in the paper or in the BioProject.
 themes:
 - nutrition
-factors: []
+factors:
+- factor_id: diet
+  factor_original: diets with increasing lipid (16, 20, 25 and 28 %) and choline; the deposit labels them L16, L20,
+    L25 and L28 (library_name)
+  factor_standardized: nutrition
+  levels:
+  - L16
+  - L20
+  - L25
+  - L28
+  reference_level: L16
 goals:
 - 1
 - 3

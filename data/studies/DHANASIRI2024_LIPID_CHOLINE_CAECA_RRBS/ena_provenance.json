@@ -1,0 +1,80 @@
+{
+  "study_id": "DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS",
+  "bioproject": "PRJNA992799",
+  "date_generated": "2026-12-20",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA992799&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 24
+  },
+  "n_runs": 24,
+  "n_libraries": 24,
+  "n_biosamples": 24,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "NextSeq 550"
+  ],
+  "group_sizes_runs": {
+    "L16": 6,
+    "L20": 6,
+    "L25": 6,
+    "L28": 6
+  },
+  "group_sizes_libraries": {
+    "L16": 6,
+    "L20": 6,
+    "L25": 6,
+    "L28": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 17041440139,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS/samplesheet.tsv": "76901984623edccb7376e91a00e28313d3f982159c1485408101c0c372ef489a",
+    "data/studies/DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS/fastq_manifest.tsv": "665a5f894b3703183e7a034d7cc8f38188d9daabd946e204ae11f514c7f8d15c"
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<diet>L[0-9]+)-R(?P<replicate>[0-9]+)$",
+    "labels": {
+      "SRR25207772": "L20-R4",
+      "SRR25207773": "L20-R3",
+      "SRR25207774": "L20-R2",
+      "SRR25207775": "L20-R1",
+      "SRR25207776": "L16-R6",
+      "SRR25207777": "L16-R5",
+      "SRR25207778": "L16-R4",
+      "SRR25207779": "L28-R6",
+      "SRR25207780": "L28-R5",
+      "SRR25207781": "L28-R4",
+      "SRR25207782": "L28-R3",
+      "SRR25207783": "L16-R3",
+      "SRR25207784": "L28-R2",
+      "SRR25207785": "L28-R1",
+      "SRR25207786": "L25-R6",
+      "SRR25207787": "L25-R5",
+      "SRR25207788": "L25-R4",
+      "SRR25207789": "L25-R3",
+      "SRR25207790": "L25-R2",
+      "SRR25207791": "L25-R1",
+      "SRR25207792": "L20-R6",
+      "SRR25207793": "L20-R5",
+      "SRR25207794": "L16-R2",
+      "SRR25207795": "L16-R1"
+    }
+  }
+}
