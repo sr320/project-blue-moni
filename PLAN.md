@@ -129,6 +129,58 @@ NCBI SRA, BioProject, GEO, PubMed and Europe PMC.
 No data was found for sockeye, pink, chum or cutthroat, and Chinook has one
 MeDIP run.
 
+### Phase 1: second sweep and registry (2026-12-20)
+
+The sweep was repeated with an ENA keyword search across every library
+strategy (titles, descriptions and library names), NCBI SRA, BioProject and
+GEO, and a Europe PMC search of about 100 salmonid methylation papers and the
+accessions they cite. It found **12 more deposits** that the first survey
+missed, most of them filed as WGS, OTHER or RAD-Seq: Arctic charr
+whole-genome (2.1 TB), whitefish (1.2 TB), brook charr fry (1.2 TB), two
+Atlantic salmon EM-seq projects (1.1 TB), hatchery and wild coho RRBS (285
+runs), isogenic Atlantic salmon, and three reduced-representation sets. NCBI
+added no methylation deposit; its extra hits are ChIP-seq, ATAC-seq and RNA-seq.
+
+Each deposit was then read against its library protocol and its paper.
+`registry/backlog.tsv` now has one row per BioProject and species (deposits
+that span species are split): **65 rows, 57 registered in
+`registry/studies/`, 8 excluded** with a reason in `registry/excluded.tsv`.
+
+| Species | Studies | Runs | TB | Whole-genome | Reduced | Targeted | Enrichment | Not yet known | Same-animal RNA-seq |
+|---|---|---|---|---|---|---|---|---|---|
+| *Salmo salar* | 24 | 719 | 5.24 | 7 | 14 | 1 | 1 | 1 | 10 |
+| *Oncorhynchus kisutch* | 6 | 427 | 3.86 | 3 | 3 | 0 | 0 | 0 | 3 |
+| *Oncorhynchus mykiss* | 16 | 583 | 2.92 | 5 | 9 | 1 | 1 | 0 | 3 |
+| *Salvelinus alpinus* | 4 | 270 | 2.18 | 1 | 2 | 0 | 1 | 0 | 0 |
+| *Salvelinus fontinalis* | 2 | 168 | 1.93 | 2 | 0 | 0 | 0 | 0 | 0 |
+| *Coregonus clupeaformis* | 2 | 56 | 0.65 | 1 | 1 | 0 | 0 | 0 | 1 |
+| *Salmo trutta* | 2 | 26 | 0.46 | 1 | 1 | 0 | 0 | 0 | 0 |
+| *Thymallus thymallus* | 1 | 104 | 0.32 | 1 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | 57 | 2,353 | 17.56 | 21 | 30 | 2 | 3 | 1 | 17 |
+
+What the reading changed:
+
+- **Chinook drops out.** Its one "MeDIP" run is a mislabelled RAD library.
+- **Deposit labels are often wrong.** Grayling's "RT-PCR" deposit is
+  whole-genome bisulfite; brown trout's "MF" is WGBS; deposits filed as WGS or
+  WGA are EM-seq or SPLAT bisulfite libraries; two trout deposits guessed as
+  whole-genome are MspI+TaqI reduced representation.
+- **Many RRBS sets are double digests** (MspI with TaqI, Zymo Methyl-MiniSeq)
+  or kit-specific (NuGEN Ovation RRBS needs its own trimming; one trout set was
+  built after bisulfite and aligns as PBAT). They are registered as `rrbs`;
+  the pilot step settles trimming and mode per study.
+- **17 studies have RNA-seq from the same animals**, against 8 guessed.
+- **Data gaps:** brown trout has reads for only 4 of 8 runs; one trout
+  deposit has 4 of 16 runs in ENA (the rest in NCBI) and another FASTQ for 2
+  of 20; a crowding-stress paper reports WGBS that is deposited nowhere.
+- **Deposit errors to fix at claim time:** the lake whitefish runs and
+  samples are offset by one; two Atlantic salmon milt runs are filed under
+  other *Salmo* taxa.
+- The rainbow trout and Atlantic salmon ChIP-seq and ATAC-seq maps (AQUA-FAANG,
+  about 20 projects) are a ready source of promoter and enhancer annotation
+  for Phase 2, and two pool-seq deposits (Atlantic salmon, brook charr) were
+  made for C/T SNP calling (Phase 5).
+
 ### What this means for the design
 
 1. **Species is a dimension from the start.** Each whale project assumes one
@@ -210,11 +262,12 @@ White Whale's two tiers plus Red Whale's vocabulary:
 | Tier | Chemistries | Enters |
 |---|---|---|
 | Base-resolution | `wgbs`, `emseq`, `rrbs`, `epigbs` | everything, with the reduced-representation coverage caveat |
-| Targeted | `bs_capture`, `bs_amplicon` (new) | its own study's contrasts only |
-| Enrichment | `medip`, `mbd` | its own workflow; shown, never pooled |
+| Targeted | `bs_capture`, `bs_amplicon` | its own study's contrasts only |
+| Enrichment | `medip`, `mbd`, `ms_ddrad` | its own workflow; shown, never pooled |
 
-PRJNA1016365 (96 runs, 2.8 GB, hybrid selection) and PRJNA642102 (48 runs,
-4.8 GB) look like targeted panels. A few genes cannot enter an atlas.
+Phase 1 confirmed two targeted panels: a two-gene redband trout panel
+(PRJNA1016365) and a six-gene Atlantic salmon amplicon panel (PRJNA642102).
+A few genes cannot enter an atlas.
 
 ### 4.3 SNP masks, one per species
 
@@ -374,7 +427,7 @@ A read-only MCP server (`whale mcp`) is kept so the results can be queried.
 | Phase | Deliverable | Done when |
 |---|---|---|
 | **0. Scaffold** | Repo from Red Whale at a recorded commit; multi-species `config/species.yaml`; part claims; vendoring log; gannet and `klone.env.sh` settings for this project (**code done 2026-12-19**; still open: the gannet directory itself, and the first push) | Tests and CI pass with no oyster literal outside the vendoring log; a fixture with two species records two sets of results; an empty dashboard is live |
-| **1. Registry** | Full sweep; a study YAML for each study with paper, chemistry, tissue, life stage, contrasts, theme and RNA-seq relationship | Dashboard shows the backlog and both grids; every study is registered or excluded with a reason |
+| **1. Registry** | Full sweep; a study YAML for each study with paper, chemistry, tissue, life stage, contrasts, theme and RNA-seq relationship (**done 2026-12-20**: 57 registered, 8 excluded; designs described in words, `factors` filled at claim) | Dashboard shows the backlog and both grids; every study is registered or excluded with a reason |
 | **2. References** | Bundle, feature BEDs, CpG islands, TE annotation and mappability per lead assembly; ortholog table with pike | `fetch-reference` verifies each against NCBI checksums; the ortholog table reports its counts |
 | **3. Pilot and benchmark** | One small WGBS study and one RRBS study end to end on klone; aligner benchmark; chunking proven under preemption; QC gate set | Both merged as `summarized`; a cost estimate for the backlog is written down |
 | **4. Mirror** | All FASTQ on gannet, largest studies last | Mirror ledger complete and verified |
@@ -413,3 +466,13 @@ have a summarized study in the same tissue.
    that is not yet public goes in. Both whale projects take public data only.
 9. **Repository home.** `sr320/project-blue-moni` now; White Whale is under
    `RobertsLab`.
+10. **Runs filed under the wrong taxon** (Phase 1): two Atlantic salmon milt
+    runs of PRJEB61229 are filed as *Salmo trutta* and *Salmo* sp. The schema
+    allows one `taxon_exception` taxid, so the study is registered with 14 of
+    its 16 runs. Allow several taxids, or run with 14.
+11. **Methylation-sensitive ddRAD** (PRJNA1337416, Arctic charr, 172 runs):
+    registered as `ms_ddrad` with no workflow. Write one, or exclude it.
+12. **One lab's sperm and fry** (brook charr PRJNA944546 and PRJNA809196):
+    the fry's sires are probably among the sperm samples. Parent and offspring
+    are related, not the same animals; decide whether a parent-offspring
+    analysis is in scope.

@@ -1,0 +1,69 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: LEFORT2026_ISOGENIC_LIVER_HYPOTH_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB86744
+  sra: null
+  ena: ERP170044
+  geo: null
+  doi: 10.1016/j.ygeno.2026.111211
+  pmid: '41643788'
+  other: null
+citation: Lefort G, Brionne A, Piégu B, et al. (2026) Genomics 118(2):111211
+species: Oncorhynchus mykiss
+population: INRAE isogenic line Ab1h
+original_assembly: null
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 59
+  n_libraries: null
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  - hypothalamus
+  life_stages:
+  - fry
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: No RNA-seq runs in the deposit and none named in the abstract; the full text (not open access) was not read.
+themes:
+- tissue
+- none
+factors: []
+goals:
+- 1
+- 2
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 777.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- no_spike_in
+limitations: 'Twelve isogenic females of one line only, no treatment: the study describes interindividual variability,
+  so contrasts are limited to liver against hypothalamus within animals. 59 runs over 24 BioSamples (2-3 runs each) must
+  be merged per sample.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper matched by title and design (abstract: WGBS of liver and hypothalamus of 12 replicate fish of
+    an isogenic line); the deposit names no paper. Deposit: 24 BioSamples (12 liver, 12 hypothalamus), all female, strain
+    Ab1h (INRAE isogenic line), dev_stage ''fry (186 days-old)'', collected 2021-08, France; liver and hypothalamus from
+    the same 12 individuals (''Liver of individual N'', ''hypothalamus of individual N''). 59 runs: 13 samples with 2
+    runs and 11 with 3, each run its own experiment, so n_libraries is left null (whether reruns are one library is not
+    stated). Library kit, spike-in and mapping assembly not confirmed (full text not read; preprint 10.1101/2025.08.13.669306).
+    Life stage kept as deposited (fry, 186 days); ''juvenile'' may fit better. no_spike_in is provisional.'
+  source_links:
+  - https://doi.org/10.1016/j.ygeno.2026.111211
+  - https://doi.org/10.1101/2025.08.13.669306
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB86744

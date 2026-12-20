@@ -1,0 +1,71 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: LAPORTE2019_HYBRID_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA501856
+  sra: SRP167236
+  ena: null
+  geo: null
+  doi: 10.1126/sciadv.aaw1644
+  pmid: '31663013'
+  other: null
+citation: Laporte M, Le Luyer J, Rougeux C, et al. (2019) Sci Adv 5(10):eaaw1644
+species: Coregonus clupeaformis
+population: Temiscouata (dwarf) and Aylmer (normal) lineages, common garden
+original_assembly: none (de novo, reference-free)
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 2000
+samples:
+  n_runs: 24
+  n_libraries: 24
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - adult
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq of these fish; the paper used a liver transcriptome assembled from wild Cliff Lake fish for
+    annotation only.
+themes:
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 41.3
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. The BioProject also holds
+    24 RAD-seq runs (43.4 GB) of the same 24 fish (genotyping, not methylation), not counted here.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: Six fish per group from mixed-family crosses reared five years in a common garden; one ND hybrid library
+  was dropped by the authors for low coverage. 100 bp single-end reads, older chemistry.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Laporte et al. 2019 (Sci Adv) names PRJNA501856; methods read in PMC full text (PMC6795504).
+    Dwarf (Temiscouata Lake) and normal (Aylmer Lake) lake whitefish caught 2012, crossed at LARSA (Universite Laval)
+    with mixed gametes: DD (7 females x 12 males), NN (5 x 8), ND hybrids (normal female x dwarf male, 5 x 12),
+    DN hybrids (dwarf female x normal male, 3 x 2); reared 5 years in a common garden; liver of 6 per group sampled
+    spring 2017 (non-reproductive). RRBS after Gu et al.: MspI, Klenow end repair/A-tailing, NEXTflex barcodes,
+    200-400 bp bead size selection, EZ Methylation-Gold conversion, HiSeq 2000 100 bp single-end. Authors aligned
+    de novo with Bismark (no reference genome) and masked C/T SNPs from the RAD-seq of the same fish. Deposit: 24
+    RRBS runs (DD03-21, NN42-57, DN23-38, ND60-80) and 24 RAD runs of the same fish with separate BioSamples; library
+    selection deposited as ''PolyA'' (wrong). Sex not recorded (''missing'').'
+  source_links:
+  - https://doi.org/10.1126/sciadv.aaw1644
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA501856

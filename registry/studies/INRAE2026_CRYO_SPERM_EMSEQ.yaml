@@ -1,0 +1,66 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: INRAE2026_CRYO_SPERM_EMSEQ
+aree_study_id: null
+accessions:
+  bioproject: PRJEB110863
+  sra: null
+  ena: ERP191506
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Oncorhynchus mykiss
+population: null
+original_assembly: null
+chemistry: emseq
+library_layout: paired
+platform: Illumina NovaSeq X
+samples:
+  n_runs: 20
+  n_libraries: 20
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit; no paper found.
+themes:
+- cryopreservation
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 532.4
+  published_dml_dmr_tables: null
+  access_notes: ENA portal API read_run, fastq_bytes (2 runs) and submitted_bytes (20 runs), 2026-12-20.
+quality_flags:
+- unpublished
+- no_spike_in
+limitations: No paper yet. ENA has generated FASTQ for only 2 of the 20 runs; the other 18 are available as submitted
+  files (fq.gz) and in NCBI SRA. The embryo methylomes described in the study text are not in the deposit (2026-12-20).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'No paper found (Europe PMC, PubMed, bioRxiv searches 2026-12-20); the study_id uses the submitting
+    centre (INRAE) in place of an author surname because the deposit names no person; rename when the paper appears.
+    Study text: sperm of each male split into fresh and cryopreserved aliquots, both used for fertilization; sperm and
+    mid-blastula embryos profiled by enzymatic methyl-seq (EM-seq). Deposit: 20 runs, sperm only, 10 males x (fresh,
+    cryopreserved) (BioSample aliases F01-F10, C01-C10), collected 2025-11-22, France; 2 x 150 bp NovaSeq X. Design within
+    male. fastq_size_gb is ENA submitted_bytes for all 20 runs (532.4 GB); ENA fastq_bytes cover only 2 runs (24.8 GB).
+    Likely the INRAE LPGP sperm-cryopreservation group (same centre as PRJEB60577) but not confirmed. no_spike_in is
+    provisional.'
+  source_links:
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB110863

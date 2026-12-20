@@ -1,0 +1,71 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment and BioSample XML), paper from the PMC full text (main text; detailed methods are in the
+# PNAS Supporting Information, not read). `factors` is empty on purpose: the design is filled from the
+# sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in
+# provenance/curation_notes.
+study_id: LELUYER2017_HATCHERY_MUSCLE_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA389610
+  sra: SRP123329
+  ena: null
+  geo: null
+  doi: 10.1073/pnas.1711229114
+  pmid: '29162695'
+  other: 'Preprint: doi 10.1101/148577. Reanalysed in Venkatesh et al. 2023 Environ Epigenet (doi
+    10.1093/eep/dvad001).'
+citation: Le Luyer J, Laporte M, Beacham TD, Kaukinen KH, Withler RE, Leong JS, Rondeau EB, Koop BF,
+  Bernatchez L (2017) Proc Natl Acad Sci USA 114(49):12964-12969
+species: Oncorhynchus kisutch
+population: Capilano and Quinsam rivers, British Columbia, Canada
+original_assembly: null
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 2000
+samples:
+  n_runs: 39
+  n_libraries: 39
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - muscle
+  life_stages:
+  - smolt
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit or described in the main text.
+themes:
+- rearing_environment
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 64.6
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+limitations: 'RRBS covers a CpG subset, single-end 100 bp. Hatchery and wild smolts were sampled at
+  different places and dates within each river (Capilano: hatchery before release, wild in a reservoir;
+  Quinsam: both in the estuary weeks after release), so rearing is partly confounded with sampling
+  context.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Hatchery- vs natural-origin coho smolts (2014) from two rivers, Capilano (n = 20) and
+    Quinsam (n = 19); dorsal white muscle sampled at the same place on each fish. Deposit groups:
+    hatchery 12 M / 8 F, wild 10 M / 9 F; river, rearing and sex are BioSample attributes
+    (birth_location, treatment, sex). Library protocol from the ENA experiment design: DNeasy extraction,
+    MspI digest, EZ DNA Methylation-Gold bisulfite conversion; paper cites Gu et al. RRBS protocol and
+    Bismark. Reference assembly and spike-in are in the SI (not read). Not the same animals as the adult
+    Quinsam/Conuma fish of PRJNA678281 (smolts were sacrificed in 2014).'
+  source_links:
+  - https://doi.org/10.1073/pnas.1711229114
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA389610

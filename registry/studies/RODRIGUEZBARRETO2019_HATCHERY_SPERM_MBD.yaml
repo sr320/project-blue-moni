@@ -1,0 +1,71 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: RODRIGUEZBARRETO2019_HATCHERY_SPERM_MBD
+aree_study_id: null
+accessions:
+  bioproject: PRJNA509232
+  sra: SRP172985
+  ena: null
+  geo: null
+  doi: 10.1093/molbev/msz135
+  pmid: '31180510'
+  other: null
+citation: 'Rodriguez Barreto D, Garcia de Leaniz C, Verspoor E, Sobolewska H, Coulson M, Consuegra S (2019) DNA
+  methylation changes in the sperm of captive-reared fish: a route to epigenetic introgression in wild populations.
+  Mol Biol Evol 36(10):2205-2211'
+species: Salmo salar
+population: River Allier, France (wild and CNSS hatchery)
+original_assembly: ICSASG_v2
+chemistry: mbd
+library_layout: paired
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 17
+  n_libraries: 17
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  - parr
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit or the paper.
+themes:
+- rearing_environment
+- transgenerational
+factors: []
+goals:
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 65.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA509232, 2026-12-20.'
+quality_flags:
+- enrichment_assay
+- low_replication
+limitations: 'MBD enrichment (no bisulfite): coverage-based, not comparable to base-resolution data. Three libraries
+  per group (two for H2 offspring), and parental read length (2x125/2x126) differs from offspring (2x101).'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names SRR8296345-SRR8296361 (PMC full text). Methods: sperm on FTA cards; DNA fragmented
+    with NEBNext dsDNA Fragmentase, methylated DNA captured with the Invitrogen MethylMiner kit (MBD2, high-salt
+    elution), with methylated/unmethylated spike-in controls before enrichment; Nextera-XT libraries; HiSeq 2500
+    2x125; aligned with Bowtie2 to ICSASG_v2; MEDIPS and Methylaction. Design: parents (9 runs) = 3 wild anadromous
+    males (Allier, Vichy, 2015), 3 H1 hatchery mature parr (reconditioned wild parents), 3 H2 hatchery mature parr
+    (hatchery-reared mothers); each father fertilised pooled eggs of the same three wild females; offspring (8 runs)
+    = mature male parr sperm at 8 months, 3 W, 3 H1, 2 H2 libraries. The paper says sperm of eight juvenile males
+    per offspring group was analysed, but the deposit has 2-3 libraries per group, so offspring libraries may be
+    pools: not confirmed (sample_unit unknown).'
+  source_links:
+  - https://doi.org/10.1093/molbev/msz135
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA509232

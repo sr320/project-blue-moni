@@ -1,0 +1,68 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: ISU2024_REDBAND_HEAT_FIN_BSCAP
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1016365
+  sra: SRP460216
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Oncorhynchus mykiss gairdneri
+population: Columbia River redband trout, southwest Idaho streams
+original_assembly: null
+chemistry: bs_capture
+library_layout: paired
+platform: Illumina MiSeq
+samples:
+  n_runs: 96
+  n_libraries: 96
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - fin
+  life_stages:
+  - adult
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit; no paper found.
+themes:
+- temperature
+- genotype_or_population
+factors: []
+goals:
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 2.8
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- capture_subset
+- unpublished
+- sex_unknown
+limitations: 'Two genes only: usable for its own desert-against-montane contrast, not for any genome-wide or cross-species
+  work. Chemistry is from the deposit (library_selection ''Hybrid Selection'', ''targeted bisulfite sequencing''); it
+  may be amplicon sequencing instead.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'No paper found (Europe PMC and PubMed searches 2026-12-20); the study_id uses the submitting institution
+    (Idaho State University) because the deposit names no person; rename when the paper appears. NSF grant OIA-1757324.
+    Deposited as Oncorhynchus mykiss gairdneri (redband trout). Design from BioSamples: 92 adult fin clips from five
+    Idaho streams, treatment desert (48; Big Jacks, Little Jacks, Upper Mann creeks) or montane (44; Duncan, Keithly
+    creeks), sampled in June, August and October 2020 (repeated sampling); sex not collected. 96 runs: 4 fish (e.g. RBE-166,
+    RBE-167) have Rep1 and Rep2 libraries. MiSeq paired reads (~2 x 200 bases), about 30 MB per run. Target genes (two
+    heat-stress genes) not named in the deposit. Whether this is hybrid capture or bisulfite amplicon sequencing must
+    be checked from the read starts in the pilot (amplicon reads all start at primer positions; then switch chemistry
+    to bs_amplicon).'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1016365

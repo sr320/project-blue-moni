@@ -1,0 +1,75 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: NARUD2023_MILT_STORAGE_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB61229
+  sra: ERP146322
+  ena: null
+  geo: null
+  doi: 10.3389/fgene.2023.1199681
+  pmid: '37693310'
+  other: null
+citation: Narud B, Khezri A, Zeremichael TT, et al. (2023) Front Genet 14:1199681
+species: Salmo salar
+population: null
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq 4000
+samples:
+  n_runs: 14
+  n_libraries: 14
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - male_gamete
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the paper or the deposit.
+themes:
+- cryopreservation
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 45.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. The deposit has 16 runs:
+    14 under Salmo salar, ERR11779400 under Salmo trutta and ERR11779399 under ''Salmo sp.''.'
+quality_flags:
+- rrbs_subset
+- deposited_under_other_taxon
+limitations: 'Four males only, each sampled under four storage treatments: the design is within-animal, and the
+  paper found samples cluster by male, not treatment. Two of the 16 libraries are filed under other taxa (see curation_notes),
+  so a run fetch by taxon returns only 14 and leaves two groups with 3 males.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Narud et al. 2023 (Front Genet) names PRJEB61229 in its data statement; methods read in PMC full
+    text (PMC10483119). Milt from 8 mature males (broodstock facility, central Norway, gonad extraction, 2020);
+    RRBS on 4 of the 8 males x 4 conditions: day 1 at 2 C (deposited ''Day 1 - Fresh''), day 1 at 2 C then cryopreserved
+    (''Day 1 - Cryo''), day 4 at 2 C (''Day 4 - 2C''), day 4 at 8 C (''Day 4 - 8C''). Library: gel-free multiplexed
+    RRBS (Boyle et al. 2012), MspI + TaqI (Taq-alpha-I) double digest, 300-500 bp size selection, NEXTflex bisulfite
+    barcodes, EpiTect conversion, HiSeq 4000 2x150 bp. TaqI fragments start with CGA as well as CGG; keep Trim Galore
+    --rrbs only after checking the read starts in the pilot. Mapped by the authors to ICSASG_v2 with Bismark. Deposit
+    sample names are ''Laks <male> - Day <d> - <condition>'' (laks = salmon): ERR11779400 (''Laks 1 - Day 1 - Fresh'',
+    taxon Salmo trutta, common name ''river trout'', collection date 2022) and ERR11779399 (''Laks 7 - Day 1 - Cryo'',
+    taxon ''Salmo sp.'', 2021) are salmon libraries of this design misfiled under other taxa; with them the design
+    is a complete 4 x 4. The study schema allows one taxon_exception taxid, so they are not added here: the coordinator
+    should decide whether to admit both (tooling change) or run 14. n_runs counts the 14 Salmo salar runs. Whether
+    spike-ins were used was not checked. The paper''s DMC tables are in its supplement (not checked).'
+  source_links:
+  - https://doi.org/10.3389/fgene.2023.1199681
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB61229

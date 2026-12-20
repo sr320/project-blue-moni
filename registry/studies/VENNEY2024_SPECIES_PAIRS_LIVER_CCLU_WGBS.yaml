@@ -1,0 +1,79 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: VENNEY2024_SPECIES_PAIRS_LIVER_CCLU_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA559821
+  sra: SRP218103
+  ena: null
+  geo: null
+  doi: 10.1093/gbe/evae013
+  pmid: '38271269'
+  other: null
+citation: Venney CJ, Merot C, Normandeau E, Rougeux C, Laporte M, Bernatchez L (2024) Genome Biol Evol 16(2):evae013
+species: Coregonus clupeaformis
+population: Cliff Lake and Indian Lake (Maine) benthic-limnetic pairs
+original_assembly: ASM1839867v1 (C. clupeaformis)
+chemistry: wgbs
+library_layout: paired
+platform: HiSeq X Ten
+samples:
+  n_runs: 32
+  n_libraries: 32
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA448004
+  notes: 'PRJNA448004 (''whitefish species parallelism'', liver RNA-seq; Rougeux et al. 2019 Mol Ecol, doi 10.1111/mec.15226)
+    has 24 lake whitefish: CD17-22, CN5-7, CN10-12, ID1-4, ID7, ID9, IN5-10. 23 of them have a WGBS library of the
+    same name (all but CN7); the paper says six fish per lake were reused from Rougeux et al. 2019. Pair by fish
+    name.'
+themes:
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 610.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags: []
+limitations: 'Wild fish; species, lake and sampling are confounded with genetic divergence (the paper''s point).
+  The deposit''s library names and BioSample labels disagree for 31 of 32 runs (see curation_notes): the group of
+  at least 3 runs is uncertain until resolved.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Venney et al. 2024 (Genome Biol Evol) names PRJNA559821 for WGBS; methods read in PMC full text
+    (PMC10849188). The deposit spans two species (64 runs): this file is the 32 Coregonus clupeaformis runs; the
+    32 C. lavaretus runs are already excluded. Lake whitefish benthic (normal) and limnetic (dwarf) fish gill-netted
+    in Cliff Lake and Indian Lake, Maine; liver; paper: 8 per species in Cliff, 7 benthic and 9 limnetic in Indian.
+    WGBS libraries ''in-house'' at McGill/Genome Quebec, HiSeq X 2x150 bp, ~10x. Authors mapped with bwa-meth to
+    C. clupeaformis ASM1839867v1 (Merot et al. 2023) and masked C/T SNPs per individual from WGS of the same fish
+    (PRJNA820751). Deposit: strategy WGS, design text ''Illumina Truseq from liver RNA'' (wrong; experiment titles
+    say WGBS_coregonus_liver); BioSample ecotype Benthic 15, Limnetic 16, Dwarf 1 (SRR9951353, sex missing), others
+    male. Library names (e.g. HI.4137.006.Index_19.IN14) carry fish codes C/I = Cliff/Indian, D/N = dwarf/normal,
+    but the BioSample alias is shifted against them on 31 of 32 runs (e.g. SRR9951348 library IN14, sample wgbs_IN12),
+    and three runs change group: SRR9951360 (library CN10, sample CD32 Limnetic), SRR9951391 (library ID1, sample
+    CN6 Benthic), SRR9951395 (library IN10, sample ID9 Limnetic). Libraries IN7 and IN7_rep are both present (SRR9951375,
+    SRR9951374). The lake is not in the BioSample attributes. Resolve the fish-to-run map with the authors'' table
+    before building the sample sheet. The 2019 bioRxiv preprint by Rougeux et al. (doi 10.1101/784231) used the
+    same deposit. Spike-in not checked.'
+  source_links:
+  - https://doi.org/10.1093/gbe/evae013
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA559821
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA448004

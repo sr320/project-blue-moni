@@ -1,0 +1,76 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject. No paper was found, so the study_id uses
+# the submitting institution (no submitter or PI name is public). `factors` is empty on purpose: the design is filled from the sample sheet when the
+# study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: STIRLING2024_GXE_BRAIN_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB53340
+  sra: ERP138128
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salmo salar
+population: null
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 42
+  n_libraries: 42
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - brain
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJEB53340
+  notes: '42 RNA-seq runs in the same BioProject (164.5 GB) with their own BioSamples but the same Submitter Ids
+    (800.A1.1 ... BL.A6.2) and descriptions as the 42 RRBS libraries: one RNA-seq library per fish. Pair by Submitter
+    Id.'
+themes:
+- temperature
+- nutrition
+- multi_stressor
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 116.03
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. RRBS (strategy OTHER)
+    runs only: 42 BioSamples, 42 runs.'
+quality_flags:
+- rrbs_subset
+- unpublished
+- sex_unknown
+- mixed_read_lengths
+limitations: 'No paper: the meaning of the feeding codes (CF, DF), the photoperiods (LL, LD) and the temperatures
+  (HT, LT) is not given in the deposit, and the factorial design is incomplete (not every combination was sampled).'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Deposit only (University of Stirling, Institute of Aquaculture; ENA study 2022, public 2024-07).
+    Title ''Genotype Environment interaction in Salmon''; experiment titles name RRBS; strategy OTHER, selection
+    Reduced Representation. MspI RRBS confirmed from reads (ERR10038978: 74% of R1 start CGG, 11% TGG). BioSample
+    attributes: tissue_type brain, dev_stage Fry, photoperiode LL/LD, feeding_regime CF/DF, temperature HT/LT, timepoint
+    800dd/Baseline, system A/B, tank, length, weight. Groups (6 fish, 2 per tank x 3 tanks): LL CF HT, LL DF HT,
+    LD DF HT (system A, 800 dd); LL DF LT, LL CF LT, LD DF LT (system B, 800 dd); baseline LL CF LT (6). Temperature
+    is confounded with system (A = HT, B = LT). ''Genotype'' in the title is not resolved by any attribute (no family
+    or line). Reads were trimmed before deposit (91-122 bp mean per pair). Searches (Europe PMC on the accession
+    and on salmon brain fry methylation photoperiod/feeding/temperature; Crossref) found no paper, 2026-12-20. No
+    PI or submitter name is public, so the study_id uses the institution.'
+  source_links:
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB53340

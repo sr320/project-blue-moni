@@ -15,8 +15,12 @@
    `--species` is a key from `config/species.yaml` (`whale assemblies` lists
    them). It is written into the registration and into the study's Nextflow
    config, and it decides which assemblies the study is aligned to. A deposit
-   that holds several species (`mixed` in the backlog) is claimed as one part
-   per species.
+   that holds several species has one backlog row per species, and each is
+   registered and claimed as a study of its own, with its own study_id and
+   the same BioProject; `whale fetch-samplesheet --filter-species` keeps only
+   that species' runs. A row that will not be processed (a taxon with no
+   reference here, a deposit that turns out not to be methylation data) goes
+   in `registry/excluded.tsv` with its reason, and stays in the backlog.
 
    A study already registered on `main` (the eight from the first sweep) is
    claimed the same way and keeps its YAML; it is free until it has a

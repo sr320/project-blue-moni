@@ -1,0 +1,75 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: VENNEY2025_CAPTIVE_REARING_FIN_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA892473
+  sra: SRP403630
+  ena: null
+  geo: null
+  doi: 10.1111/1755-0998.13766
+  pmid: '36760032'
+  other: null
+citation: 'Venney CJ, Bouchard R, April J, Normandeau E, Lecomte L, Côté G, Bernatchez L (2025) Captive rearing
+  effects on the methylome of Atlantic salmon after oceanic migration: sex-specificity and intergenerational stability.
+  Mol Ecol Resour 25:e13766 (online 2023)'
+species: Salmo salar
+population: Rimouski River, Québec (wild and hatchery-origin)
+original_assembly: GCA_923944775.1
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 64
+  n_libraries: 64
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - fin
+  life_stages:
+  - adult
+  - parr
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit or the paper (fin clips taken for parentage).
+themes:
+- rearing_environment
+- transgenerational
+- sex
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 1190.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA892473, 2026-12-20.'
+quality_flags:
+- no_spike_in
+limitations: Fin clip only, a tissue of low transcriptional relevance; F0 hatchery and wild adults differ in genetic
+  background as well as rearing, and F1 parr were sampled wild by electrofishing (assigned to cross type by parentage).
+  The authors masked C/T SNPs with WGS from two neighbouring rivers, not this population.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper data statement names PRJNA892473 (read in PMC full text). Design (deposit BioSamples +
+    paper): F0 returning spawners 2018, 8 wild female, 8 wild male, 8 stocked (hatchery-reared, adipose-clipped)
+    female, 8 stocked male = 16 breeding pairs; F1 young-of-year sampled July-August 2019, 8 each of wild x wild,
+    stocked x stocked, stocked father x wild mother, wild father x stocked mother (sex not determined). Library
+    preparation and sequencing at Génome Québec; the paper says "whole genome bisulphite sequencing" / Methyl-Seq,
+    NovaSeq 6000 S4 PE150, ~15x anticipated. Aligned with bwa-meth to GCA_923944775.1 (North American Atlantic salmon),
+    dedup with Picard. Deposit dev_stage of the F1 is "parr"; the paper calls them fry/young-of-year: recorded as
+    parr. Library kit (bisulfite vs enzymatic Methyl-Seq at Génome Québec) not named in the deposit; paper states
+    bisulphite. Spike-in not reported; no_spike_in provisional.'
+  source_links:
+  - https://doi.org/10.1111/1755-0998.13766
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA892473
+  - https://github.com/enormandeau/bwa-meth_pipeline

@@ -1,0 +1,67 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: GERMAIN2026_TPHP_CELLLINE_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB102585
+  sra: null
+  ena: ERP183977
+  geo: null
+  doi: 10.1093/eep/dvag003
+  pmid: null
+  other: PMC12907732
+citation: Germain LS, Ott BP, Hindmarch CCT, Winn LM (2026) Environ Epigenet dvag003
+species: Oncorhynchus mykiss
+population: null
+original_assembly: GCF_013265735.2
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq X
+samples:
+  n_runs: 14
+  n_libraries: 14
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - cell_line
+  life_stages: []
+  sexes_recorded: null
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJEB102585
+  notes: '18 RNA-seq runs (QuantSeq 3'' mRNA, 75 bp single-end, NextSeq 550) in the same project: 9 control and 9 exposed
+    cultures. The paper says transcriptomic and methylomic experiments were separate, so cultures do not pair one to
+    one.'
+themes:
+- pesticide_or_pollutant
+factors: []
+goals:
+- 1
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 322.1
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags: []
+limitations: A single immortalized embryonic cell line (STE-137, passages 20-30), not animals; one exposure (80 uM TPHP,
+  24 h). Low WGBS alignment (about 20%) reported by the authors. One run (ERR15903429, control C0) has no ENA FASTQ;
+  its submitted files and the NCBI SRA copy exist.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names ERP183977 (this project) in its data statement; read in PMC full text (PMC12907732). Design:
+    STE-137 rainbow trout embryonic cells exposed to 0 (control) or 80 uM triphenyl phosphate (TPHP, flame retardant)
+    for 24 h; WGBS n = 7 independent cultures per group (14 libraries: A0-G0 control, A80-G80 exposed). Library: 1 ug
+    DNA sheared to ~350 bp, methylated adaptors, bisulfite after ligation, 1 ng unmethylated lambda DNA spiked in as
+    a conversion control; 2 x 150 bp on NovaSeq X; Bismark/Bowtie2 to USDA_OmykA_1.1. sample_unit is a culture flask
+    (no vocabulary term), left ''unknown''; life_stages left empty (cell line from embryos). fastq_size_gb counts the
+    13 runs with ENA FASTQ; with ERR15903429''s submitted files the total is 391.8 GB submitted.'
+  source_links:
+  - https://doi.org/10.1093/eep/dvag003
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB102585

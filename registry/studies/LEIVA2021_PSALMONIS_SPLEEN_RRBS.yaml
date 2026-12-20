@@ -1,0 +1,69 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment and BioSample XML), paper from the PMC full text. `factors` is empty on purpose: the design
+# is filled from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not
+# confirmed is said so in provenance/curation_notes.
+study_id: LEIVA2021_PSALMONIS_SPLEEN_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA641939
+  sra: SRP268868
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2020.1864166
+  pmid: '33319647'
+  other: null
+citation: Leiva F, Bravo S, Garcia KK, Moya J, Guzman O, Bascunan N, Vidal R (2021) Epigenetics
+  16(12):1335-1346
+species: Oncorhynchus kisutch
+population: Marine Farm S.A. breeding nucleus (35 full-sib families), Puerto Montt, Chile
+original_assembly: GCA_002021735.2
+chemistry: rrbs
+library_layout: paired
+platform: HiSeq X Ten
+samples:
+  n_runs: 12
+  n_libraries: 12
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - spleen
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit or in the paper.
+themes:
+- pathogen
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 40.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+limitations: 'Three females per time point (control, 1, 5 and 15 days post-injection) and a single
+  challenge; the paper says three fish were sampled "by tank", so time point and tank may be
+  confounded (not resolved from the text).'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Post-smolt coho (about 150 g, seawater 15 C, 32-33 ppt) injected intraperitoneally
+    with P. salmonis LF-89 at the LD50 dose. Spleen from three females (same maturity) at day 0 (control,
+    before injection) and 1, 5 and 15 dpi: 4 groups x 3 = 12 RRBS libraries (deposit aliases "Control -
+    1" ... "15 dpi - 3"). Library protocol in both the deposit and the paper: MspI digest, end repair,
+    A-tailing, methylated adapters, 150-350 bp size selection, EZ DNA Methylation-Gold, 12 PCR cycles
+    (KAPA HiFi Uracil+), HiSeq X Ten PE150 at CD Genomics. Deposit library_selection "PCR" is the
+    amplification step, not the chemistry. Mapped with BatMeth2 to Okis_V2 (GCA_002021735.2); DMCs and
+    DMRs with methylKit. Life stage post-smolt = juvenile. Spike-in not checked.'
+  source_links:
+  - https://doi.org/10.1080/15592294.2020.1864166
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA641939

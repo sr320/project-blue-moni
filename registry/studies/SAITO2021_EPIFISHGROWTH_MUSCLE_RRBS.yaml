@@ -1,0 +1,71 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject. No paper was found, so the study_id uses
+# the SRA submitter's surname and the release year. `factors` is empty on purpose: the design is filled from the sample sheet when the
+# study is claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA643144
+  sra: SRP269333
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Salmo salar
+population: null
+original_assembly: null
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 36
+  n_libraries: 36
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - muscle
+  life_stages:
+  - parr
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: No RNA-seq in the deposit, and no paper was found; other IMR NutrEpi deposits pair RRBS with a separate
+    RNA-seq BioProject, so one may exist.
+themes:
+- nutrition
+- development
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 63.07
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 36 BioSamples, 36 runs,
+    1 x 51 bp.'
+quality_flags:
+- rrbs_subset
+- unpublished
+limitations: 'No paper: diet composition (the two micronutrient packages) and the trial design are known only from
+  the deposit''s group labels. Single-end 51 bp reads.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Deposit only (Institute of Marine Research, Bergen; BioProject submitted 2020-06, public 2021-07;
+    SRA submitter T. Saito, who submitted the NutrEpi deposits). ''EpiFishGrowth Work Package 1'': muscle of salmon
+    fed two micronutrient packages (BioSample titles Low and Medium) sampled at pre-smolt and post-smolt. 9 fish
+    per diet per stage: pre-smolt 9 F / 9 M, post-smolt 10 F / 8 M (BioSample sex). Pre-smolt read as parr and post-smolt
+    as juvenile. Deposit: MspI and TaqI digest; reads are mostly MspI (SRR12116689: 82% start CGG, 13% TGG, 3% CGA).
+    HiSeq 3000 1 x 51 bp (CeMM, Vienna, as for the NutrEpi sets). Not part of the NutrEpi trials in batches A/B
+    as far as the deposit shows (different tissue, diets and stages); no shared fish IDs (M1-M36). Searches (Europe
+    PMC on accession and ''EpiFishGrowth'', PubMed and Crossref on salmon muscle micronutrient methylation) found
+    no paper, 2026-12-20.'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA643144

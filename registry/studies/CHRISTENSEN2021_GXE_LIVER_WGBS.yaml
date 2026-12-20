@@ -1,0 +1,76 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment XML), paper from the PMC full text (main text only; full methods are in its File S1, not
+# read). `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: CHRISTENSEN2021_GXE_LIVER_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA667073
+  sra: SRP286197
+  ena: null
+  geo: null
+  doi: 10.1093/g3journal/jkab021
+  pmid: '33712817'
+  other: null
+citation: Christensen KA, Le Luyer J, Chan MTT, Rondeau EB, Koop BF, Bernatchez L, Devlin RH (2021) G3
+  (Bethesda) 11(2):jkab021
+species: Oncorhynchus kisutch
+population: Growth hormone transgenic and non-transgenic coho, Fisheries and Oceans Canada West Vancouver
+original_assembly: null
+chemistry: wgbs
+library_layout: paired
+platform: HiSeq X Five
+samples:
+  n_runs: 8
+  n_libraries: 8
+  sample_unit: pool
+  pool_size: 6
+  tissues:
+  - liver
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA667073
+  notes: 8 RNA-seq runs (HiSeq 2000, PE) in the same BioProject, one per pool. Each RNA-seq run shares its
+    BioSample with the WGBS run of the same pool (e.g. SAMN16352140 = TNT1WGBS and TNT1GE), so pair by
+    BioSample.
+themes:
+- genotype_or_population
+- rearing_environment
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 663.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20 (8 Bisulfite-Seq runs only;
+    the 8 RNA-seq runs add 23.9 GB).'
+quality_flags:
+- pooled_libraries
+- low_replication
+- sex_unknown
+limitations: 'Two pooled replicates (6 fish each) per genotype x environment cell, so between-pool
+  variance rests on two values per group. How many tanks or stream channels each environment had is in
+  File S1 (not read), so environment may be confounded with rearing unit.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Genotype-by-environment design: GH-transgenic (T) and non-transgenic (NT) coho reared
+    in hatchery tanks or nature-like simulated streams, groups size-matched. Liver from two sets of six
+    fish per genotype x environment, each set pooled: 2 genotypes x 2 environments x 2 pools = 8 WGBS
+    libraries (480-513 M read pairs each, 151 bp PE). The deposit calls the fish "fry"; the exact age is
+    in File S1 (not read). Library kit and reference assembly are not in the main text or the deposit
+    (only "Genome Quebec"); chemistry wgbs from the paper and deposit titles. Sex not recorded. Spike-in
+    not checked. A later study by the same group (PRJNA928760, CHRISTENSEN2025_FEED_LIVER_WGBS) used
+    different fish.'
+  source_links:
+  - https://doi.org/10.1093/g3journal/jkab021
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA667073

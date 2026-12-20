@@ -1,0 +1,74 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: SAITO2025_SPAWNING_SEASON_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA642998
+  sra: SRP269318
+  ena: null
+  geo: null
+  doi: 10.1371/journal.pone.0317770
+  pmid: '39992963'
+  other: null
+citation: Saito T, Espe M, Mommens M, Bock C, Fernandes JMO, Skjærven KH (2025) Altered spawning seasons of Atlantic
+  salmon broodstock transcriptionally and epigenetically influence cell cycle and lipid-mediated regulations in
+  their offspring. PLoS One 20(2):e0317770
+species: Salmo salar
+population: AquaGen broodstock offspring (NutrEpi WP2)
+original_assembly: GCF_000233375.1
+chemistry: rrbs
+library_layout: single
+platform: Illumina HiSeq 3000
+samples:
+  n_runs: 20
+  n_libraries: 20
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - fry
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJNA680425
+  notes: 'RNA-seq in PRJNA680425. Two larval livers were taken per broodstock female, one for RNA and one for DNA:
+    same families and groups, different larvae.'
+themes:
+- transgenerational
+- life_history
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 31.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA642998, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: Five offspring per season, one per broodstock female, so season is confounded with the five mothers
+  and the off-season group was also reared in RAS rather than sea pens. Deposited reads are 51 bp (probably trimmed,
+  as in the WP1 deposit).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper data statement names PRJNA642998 (RRBS) and PRJNA680425 (RNA-seq) (PMC full text). Design:
+    broodstock spawned in four seasons, normal (regular), early (two months advanced, sea pen), late (two months
+    delayed, sea pen) and off-season (five months advanced, RAS); eggs fertilised with pooled cryopreserved sperm
+    of two males; liver of start-feeding larvae (979-994 degree-days) one per female, 5 per season (deposit R1-R5,
+    E1-E5, L1-L5, O1-O5). Digestion: the deposit says MspI and TaqI, the paper says MspI (CeMM, Vienna; HiSeq 3000/4000);
+    Bismark to ICSASG_v2. Start-feeding larvae recorded as fry (deposit "Larva"). Same programme as batch B NutrEpi
+    rows but different animals from WP1 (PRJNA628740, PRJNA680423).'
+  source_links:
+  - https://doi.org/10.1371/journal.pone.0317770
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA642998
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA680425

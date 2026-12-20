@@ -1,0 +1,67 @@
+# Registered in Phase 1 from the 2026-12-19/20 sweep (batch A): deposit metadata from ENA (portal API,
+# browser XML) and BioSamples, paper from Europe PMC / PMC full text where one exists. `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed (docs/adding_a_study.md).
+# Anything not confirmed is said so in provenance/curation_notes.
+study_id: DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA992799
+  sra: SRP448201
+  ena: null
+  geo: null
+  doi: 10.1080/15592294.2024.2305079
+  pmid: '38281164'
+  other: null
+citation: Dhanasiri AKS, Siciliani D, Kortner TM, Krogdahl Å (2024) Epigenetic changes in pyloric caeca of Atlantic
+  salmon fed diets containing increasing levels of lipids and choline. Epigenetics 19(1):2305079
+species: Salmo salar
+population: Nofima Sunndalsøra research station stock
+original_assembly: GCA_905237065.2
+chemistry: rrbs
+library_layout: single
+platform: Illumina NextSeq 550
+samples:
+  n_runs: 24
+  n_libraries: 24
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - pyloric_caeca
+  life_stages:
+  - parr
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq named in the paper or in the BioProject.
+themes:
+- nutrition
+factors: []
+goals:
+- 1
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 17.0
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and FASTQ sizes: ENA portal API, read_run, PRJNA992799, 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+- no_spike_in
+limitations: NuGEN Ovation RRBS libraries start with diversity bases and need NuGEN trimming instead of Trim Galore
+  --rrbs; deposited reads are 55-63 bp from a 75 bp run, so they may be partly trimmed already. Diet lipid and choline
+  levels co-vary (soybean lecithin added to the highest-lipid diet).
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper data statement names PRJNA992799 (PMC full text). Design: four diets for 8 weeks to 25
+    g salmon at 8 C, duplicate tanks; 3 fish of mixed sex per tank, n = 6 per diet; deposit has L16, L20, L25, L28
+    x 6 (24 runs). The paper reports L16, L25 and L28 only; the L20 runs are deposited but not analysed (as read).
+    Library: NuGEN Ovation RRBS Methyl-Seq (MspI), NextSeq SE75 with 4% PhiX; Bismark (directional) to Ssal_v3.1
+    (GCA_905237065.2). Life stage: deposit dev_stage parr (25 g at start).'
+  source_links:
+  - https://doi.org/10.1080/15592294.2024.2305079
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA992799

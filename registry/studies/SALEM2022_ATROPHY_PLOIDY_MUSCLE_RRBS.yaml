@@ -1,0 +1,72 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA431930
+  sra: SRP131630
+  ena: null
+  geo: null
+  doi: 10.3390/genes13071151
+  pmid: '35885934'
+  other: null
+citation: Salem M, Al-Tobasei R, Ali A, Kenney B (2022) Genes 13(7):1151
+species: Oncorhynchus mykiss
+population: Flowing Springs Trout Farm, West Virginia
+original_assembly: GCF_002163495.1
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq 4000
+samples:
+  n_runs: 8
+  n_libraries: 8
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - muscle
+  life_stages:
+  - adult
+  sexes_recorded: true
+  ploidy:
+  - diploid
+  - triploid
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA431930
+  notes: 8 RNA-seq runs (Ribo-Zero total RNA, 2 x 100 bp, HiSeq 2000) and 8 miRNA-seq runs from the same 8 fish in the
+    same BioProject; libraries pair by name (G1-G4 gravid, I1-I4 sterile; RNA G1-R1 etc.) and share one BioSample per
+    fish (SAMN08426496-503) across all three data types.
+themes:
+- life_history
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 36.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- confounded_design
+limitations: Ploidy and maturation are confounded (gravid fish are diploid, sterile fish triploid), so neither effect
+  can be separated. Four fish per group.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper names this BioProject for Methyl-MiniSeq and SRP131630 (same project) for RNA-seq; read in PMC
+    full text (PMC9319582). Mature gravid diploid females against sterile triploid females (~500 g, one farm, same raceways),
+    white muscle, 4 + 4. Zymo Methyl-MiniSeq: TaqaI then MspI digestion, methylated adapters, 150-350 bp gel selection,
+    EZ Methylation-Lightning bisulfite; Bismark to Omyk_1.0. Chemistry recorded as rrbs (MspI-anchored plus TaqaI), not
+    epiGBS. The bisulfite runs were made public in 2026-04, years after the paper. BioSample age ''1 yr''; life stage
+    set to adult (mature). Read lengths 2 x ~90 bp after processing (deposit average 176-183 bases per spot).'
+  source_links:
+  - https://doi.org/10.3390/genes13071151
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA431930

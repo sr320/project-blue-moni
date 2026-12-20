@@ -1,0 +1,79 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment and BioSample XML) and the NCBI BioProject. No paper was found, so the study_id uses the
+# submitting institution (no submitter or PI name is public in the deposit). `factors` is empty on
+# purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: UCALGARY2023_HATCHERY_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA937312
+  sra: SRP423785
+  ena: null
+  geo: null
+  doi: null
+  pmid: null
+  other: null
+citation: null
+species: Oncorhynchus kisutch
+population: null
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq 4000 and Illumina NovaSeq 6000
+samples:
+  n_runs: 285
+  n_libraries: null
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - smolt
+  - adult
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit. The other two University of Calgary coho BioProjects found
+    (PRJNA986956, PRJNA986573) are genomic (selection, population structure), not RNA-seq.
+themes:
+- rearing_environment
+- life_history
+factors: []
+goals:
+- 1
+- 2
+- 3
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 286.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20. HiSeq 4000: 95 runs, 14.0
+    GB (median 2.3 M reads); NovaSeq 6000: 190 runs, 272.9 GB (median 17.8 M reads).'
+quality_flags:
+- rrbs_subset
+- unpublished
+- mixed_read_lengths
+limitations: 'No paper, so the design rests on four BioSample attributes; river, year and rearing
+  details are unknown. Each fish was sequenced three times (HiSeq, NovaSeq run 1, NovaSeq run 2) with
+  different read lengths, and the UMI reads the submitters describe are not in the ENA FASTQ (two files
+  per run), so UMI-based deduplication may not be possible.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'BioProject (University of Calgary, 2023): RRBS of wild and hatchery coho at two life
+    stages (smolt, escapee), with two hatchery groups (conventional, semi-natural). 95 fish, all liver,
+    each with three runs (library names <id>_HiSeq, <id>_NovaSeq1, <id>_NovaSeq2): 285 runs. Whether the
+    three runs are one library resequenced or separate libraries is not stated, so n_libraries is null;
+    merge the three runs per fish. BioSample attributes: ecotype Trad (conventional hatchery) 33,
+    Enriched (semi-natural hatchery) 36, Wild 26; age Returnee 35, Smolt 60 (20 per group); sex recorded for 62 fish
+    (missing for 33 smolts). Returnee read as adult. Experiment design: each library has R1/R2 plus a UMI
+    read from the index read, which matches NuGEN/Tecan Ovation RRBS Methyl-Seq (MspI; needs its own
+    diversity-adapter trimming); the kit and enzyme are not named, so confirm in the pilot. Spot lengths:
+    HiSeq about 106 bp per pair, NovaSeq about 200 bp per pair. 3 runs have under 1 M reads. Paper
+    searches (Europe PMC on the accession, title words, coho RRBS liver hatchery) found none, 2026-12-20.
+    No evidence of animals shared with PRJNA678281 or PRJNA389610: different lab, design (semi-natural
+    hatchery group) and sample naming (F/M/G/H numbers).'
+  source_links:
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA937312

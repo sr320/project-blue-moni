@@ -1,0 +1,77 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA and NCBI SRA
+# (read_run, runinfo, experiment and BioSample XML), paper from the PMC full text (open access).
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: LIU2025_TEMPERATURE_MUSCLE_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1229465
+  sra: SRP566753
+  ena: null
+  geo: null
+  doi: 10.1002/ece3.72154
+  pmid: '40936595'
+  other: null
+citation: Liu S, Jonsson B, Greenberg L, Hansen MM (2025) Ecol Evol 15(9):e72154
+species: Salmo trutta
+population: River Imsa, Norway (anadromous and resident spawners)
+original_assembly: GCF_901001165.1
+chemistry: wgbs
+library_layout: paired
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 8
+  n_libraries: 8
+  sample_unit: pool
+  pool_size: 20
+  tissues:
+  - muscle
+  life_stages:
+  - parr
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: none
+  bioproject: null
+  notes: No RNA-seq in the deposit or the paper.
+themes:
+- temperature
+- transgenerational
+- life_history
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 442.5
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API read_run and NCBI SRA runinfo, 2026-12-20. Only 4 of
+    the 8 runs hold data (AR_warm, AR_cold, RA_warm, RA_cold; 773-848 M spots each). The 4 runs of the
+    pure crosses (AA_warm, AA_cold, RR_warm, RR_cold: SRR32511049-52) have 0 spots and no files in ENA or
+    SRA.'
+quality_flags:
+- pooled_libraries
+- low_replication
+- sex_unknown
+- excluded_samples
+limitations: 'One pool of about 20 fish per cross x temperature group and no replicate pools, so
+  contrasts have no within-group variance. Half the deposit is empty: only the two reciprocal hybrid
+  crosses (AR, RA) can be processed until the AA and RR runs are loaded.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Crosses of wild anadromous (A) and resident (R) brown trout from the River Imsa (Nov
+    2018): AA, AR (anadromous female x resident male), RA, RR. Eggs incubated at ambient ("cold") or
+    about +3 C ("warm") until first feeding, then common rearing; dorsal muscle sampled at 10.5 months
+    post-fertilization (BioSample: 2019-09-12). DNA of each group pooled equimolar (20 individuals per
+    pool per deposit titles): 4 crosses x 2 temperatures = 8 pools. WGBS by Novogene, HiSeq 2500 PE150,
+    aiming at 80x per pool; Bismark to GCF_901001165.1, deduplicated. The deposit library_selection "MF"
+    (methyl filtration) is a submission error: the paper and the run titles say whole-genome bisulfite
+    sequencing, so chemistry is wgbs. 4 of 8 runs are empty (see access_notes); ask the submitters or NCBI
+    to reload them. Spike-in not checked.'
+  source_links:
+  - https://doi.org/10.1002/ece3.72154
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1229465

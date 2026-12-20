@@ -1,0 +1,71 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch E): deposit metadata from ENA, NCBI SRA/BioSample
+# and GEO, paper from PubMed / PMC full text where open. `factors` is empty on purpose: the design is filled
+# from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not confirmed is said so
+# in provenance/curation_notes.
+study_id: MATLOSZ2022_MORPHS_EMBRYO_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB45551
+  sra: ERP129674
+  ena: null
+  geo: null
+  doi: 10.1111/mec.16620
+  pmid: '35848921'
+  other: null
+citation: Matlosz S, Sigurgeirsson B, Franzdottir SR, Palsson A, Jonsson ZO (2022) Mol Ecol 31(18):4739-4761
+species: Salvelinus alpinus
+population: Lake Thingvallavatn morphs (PL, LB, PI, SB)
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: Illumina MiSeq
+samples:
+  n_runs: 48
+  n_libraries: 48
+  sample_unit: unknown
+  pool_size: null
+  tissues:
+  - whole_body
+  life_stages:
+  - embryo
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: unknown
+  bioproject: null
+  notes: The paper followed 14 genes by qPCR (abstract); full text not open, so RNA-seq on the same embryos was
+    not checked.
+themes:
+- development
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 50.8
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: MiSeq depth (5-10 M read pairs a library) limits CpG coverage; families are unevenly spread across
+  stages for two morphs. Whether each library is one embryo or a pool is not confirmed.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Matlosz et al. 2022 (Mol Ecol) is the University of Iceland study of the four Thingvallavatn
+    morphs during development; paper not open access, design from the abstract and the deposit. ENA study: RRBS
+    of four ecomorphs (PL, LB, PI, SB) at four stages (50, 100, 150, 200 tau-somites), 2017 crosses. 48 runs, 12
+    per morph, 3 per morph x stage; sample names give year, morph and family (e.g. 17PI3 = 2017, PI, family 3);
+    LB and PI use three families each across all stages, PL and SB mix families. BioSample attributes: dev_stage,
+    ecotype; ''sex: Male'' on samples is probably the sire (not interpreted). MiSeq paired, R1 up to 301 bp. MspI
+    confirmed from read starts (2000 reads of ERR6018935: 85% CGG/TGG). Not confirmed: embryo pooling, the assembly
+    used, spike-ins. The paper is not cited by accession in Europe PMC; the deposit''s title, centre and design
+    match the paper.'
+  source_links:
+  - https://doi.org/10.1111/mec.16620
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB45551

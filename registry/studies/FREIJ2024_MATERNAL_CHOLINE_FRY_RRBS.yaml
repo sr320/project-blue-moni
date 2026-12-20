@@ -1,0 +1,72 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1120077
+  sra: SRP511766
+  ena: null
+  geo: null
+  doi: 10.1016/j.cbd.2024.101348
+  pmid: '39515277'
+  other: null
+citation: Freij K, Cleveland B, Biga P (2024) Comp Biochem Physiol Part D 52:101348
+species: Oncorhynchus mykiss
+population: NCCCWA (USDA-ARS) breeding program families
+original_assembly: null
+chemistry: rrbs
+library_layout: paired
+platform: NextSeq 500
+samples:
+  n_runs: 17
+  n_libraries: 17
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - whole_body
+  life_stages:
+  - alevin
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJNA1017360
+  notes: 'PRJNA1017360 (GEO, same lab): RNA-seq of whole sac-fry with the same labels (diet x family A/B/E x sire 1/2)
+    at 0 and 14 days post-hatch. The methylation set is 0 dph only. Whether RNA and DNA come from the same fry is not
+    stated, so same_design.'
+themes:
+- transgenerational
+- nutrition
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 31.7
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- rrbs_subset
+- sex_unknown
+limitations: Families are crossed with diet (3 families x 2 sires per diet) and one Low-choline sample is missing. Sex
+  not recorded in sac-fry.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Paper named in the BioProject (PMID 39515277); abstract read, full text not open access. Six broodstock
+    families (NCCCWA, genotype ARS-Fp/Fc-R) fed Low (2065 ppm), Medium (5657 ppm) or High (9248 ppm) choline from 18
+    months post-hatch to spawning; offspring sampled as whole sac-fry at hatch (0 dph). Deposit (GEO via SRA, GSM8306xxx):
+    17 libraries, Low 5, Medium 6, High 6, labelled by family (A, B, E) and sire (1, 2). Library protocol in the deposit:
+    Ovation RRBS Methyl-Seq kit (MspI), so rrbs despite library_selection RANDOM; reads 2 x ~40 bp (81 bases per spot),
+    NextSeq 500. Whether each library is one fry or a pool is not stated (individual assumed from ''Whole sac-fry'').
+    Mapping assembly not confirmed.'
+  source_links:
+  - https://doi.org/10.1016/j.cbd.2024.101348
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1120077
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1017360

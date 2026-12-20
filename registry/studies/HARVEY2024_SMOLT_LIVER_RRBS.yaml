@@ -1,0 +1,77 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: HARVEY2024_SMOLT_LIVER_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJEB60411
+  sra: ERP145471
+  ena: null
+  geo: null
+  doi: 10.1371/journal.pone.0302388
+  pmid: '38648207'
+  other: PRJEB72206 (ATAC-seq, same experiment)
+citation: Harvey TN, Gillard GB, Røsæg LL, et al. (2024) PLoS One 19(4):e0302388
+species: Salmo salar
+population: null
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq X Five
+samples:
+  n_runs: 27
+  n_libraries: 27
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - liver
+  life_stages:
+  - parr
+  - smolt
+  sexes_recorded: null
+  ploidy: []
+paired_rnaseq:
+  relationship: same_design
+  bioproject: PRJEB52829
+  notes: The paper's RNA-seq (PRJEB52829, ArrayExpress E-MTAB-11746) and ATAC-seq (PRJEB72206) come from other fish
+    sampled at the same time points from the same tanks; the paper says the RRBS fish were not the RNA-seq fish.
+themes:
+- life_history
+- development
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 144.62
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. 27 BioSamples, 27 runs,
+    all 2 x 150 bp.'
+quality_flags:
+- rrbs_subset
+- low_replication
+limitations: Two fish per tank and time point; the deposit holds a constant-light control series that the paper
+  does not analyse, so the paper's 15-library design is a subset. NuGEN Ovation RRBS reads need the kit's diversity-adapter
+  trimming.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Harvey et al. 2024 (PLoS One) lists PRJEB60411 for RRBS in its data statement (Europe PMC search
+    hit); methods read in PMC full text (PMC11034671). Liver RRBS through smoltification: week 1 (before artificial
+    winter), week 10 (after 8 h light winter), week 19 (smolt, before seawater) and week 25 (after seawater transfer).
+    BioSample descriptions give week, water, photoperiod, tank and fish: week 1 24 h light tanks 1-2 (4); week 10
+    8 h light tanks 1-2 (4) and control 24 h light tanks 3-4 (4); week 19 tanks 1-2 (4) and control tanks 3-4 (4);
+    week 25 seawater tanks 1-2 (3) and control tanks 3-4 (4): 27 libraries. The paper analyses 4 fish per time point
+    (3 at week 25) of the main series only. Ovation RRBS Methyl-Seq (NuGEN; MspI), Epitect Fast bisulfite, HiSeq
+    X 2 x 150 bp (Novogene); R2 reads start with diversity bases then CGG/TGG (checked on ERR10962117). Mapped with
+    Bismark to ICSASG_v2. Sex is in the paper''s S1 table, not the deposit. Population/strain not stated in the
+    deposit.'
+  source_links:
+  - https://doi.org/10.1371/journal.pone.0302388
+  - https://www.ebi.ac.uk/ena/browser/view/PRJEB60411
+  - https://gitlab.com/sandve-lab/GSFsmolt

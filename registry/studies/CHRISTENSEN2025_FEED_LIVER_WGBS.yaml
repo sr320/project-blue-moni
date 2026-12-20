@@ -1,0 +1,79 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 sweep: deposit metadata from ENA (read_run,
+# experiment XML), paper from the PMC full text (open access). `factors` is empty on purpose: the design
+# is filled from the sample sheet when the study is claimed (docs/adding_a_study.md). Anything not
+# confirmed is said so in provenance/curation_notes.
+study_id: CHRISTENSEN2025_FEED_LIVER_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA928760
+  sra: SRP419441
+  ena: null
+  geo: null
+  doi: 10.1007/s10126-025-10476-3
+  pmid: '40504268'
+  other: null
+citation: Christensen KA, Collette E, Perley D, Sakhrani D, Muttray AF, Leggatt RA, Biagi CA, Koop BF,
+  Devlin RH (2025) Mar Biotechnol 27(3):96
+species: Oncorhynchus kisutch
+population: Chehalis River strain; GH-transgenic strain M77 and non-transgenic, Fisheries and Oceans
+  Canada West Vancouver
+original_assembly: GCF_002021735.2
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq 6000
+samples:
+  n_runs: 12
+  n_libraries: 12
+  sample_unit: pool
+  pool_size: 2
+  tissues:
+  - liver
+  life_stages:
+  - parr
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA928760
+  notes: 12 RNA-seq runs in the same BioProject (stranded mRNA, NovaSeq 6000 PE100). DNA for WGBS was
+    extracted from the same RNAlater liver samples as the RNA. RNA-seq and WGBS have separate BioSamples;
+    pair by library name (T0_DNA1 with T0_RNA1, etc.). Check NT0, where the RNA libraries are NT0_RNA2
+    (titled pool1) and NT0_RNA3 (titled pool2), and confirm the pool labels before pairing.
+themes:
+- nutrition
+- genotype_or_population
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 465.4
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run, 2026-12-20 (12 Bisulfite-Seq runs only;
+    the 12 RNA-seq runs add 88.5 GB).'
+quality_flags:
+- pooled_libraries
+- low_replication
+- confounded_design
+- sex_unknown
+limitations: 'Two pools of two fish per genotype x time point. Genotype is confounded with age
+  (transgenics about 6 months, non-transgenics about 19 months, size-matched) and each genotype was in
+  its own tank, so the genotype contrast cannot be separated from age or tank.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'GH-transgenic (6 months) and non-transgenic (19 months) coho parr, size-matched
+    (about 100 g), in separate 3700 L tanks at 10.5 C. Liver sampled at day 0 (fed), day 28 (after 28
+    days without feed) and day 41 (after 13 days of re-feeding). Two pools of two fish per genotype x
+    time point = 12 WGBS libraries (NEBNext Ultra II, EZ DNA Methylation-Lightning, NovaSeq 6000 PE150,
+    Genome Quebec). Bisulfite conversion over 0.99 estimated from telomere reads; no spike-in mentioned.
+    Mapped with Bismark to GCF_002021735.2; duplicates removed with Picard. Deposit sample titles label
+    the time points 0, 2 and 3 (T0/T2/T3). The paper notes pools paired fish of quite different sizes.
+    Sex not recorded. Different fish from PRJNA667073.'
+  source_links:
+  - https://doi.org/10.1007/s10126-025-10476-3
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA928760

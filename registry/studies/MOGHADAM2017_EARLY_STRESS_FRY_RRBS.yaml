@@ -1,0 +1,77 @@
+# Registered in Phase 1 from the 2026-12-20 sweep (batch B): deposit metadata from ENA (read_run,
+# study/experiment XML), BioSamples and NCBI SRA/BioProject/GEO; paper from PubMed / PMC full text where
+# open. `factors` is empty on purpose: the design is filled from the sample sheet when the study is
+# claimed (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: MOGHADAM2017_EARLY_STRESS_FRY_RRBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA388534
+  sra: SRP108315
+  ena: null
+  geo: null
+  doi: 10.1038/s41598-017-05222-2
+  pmid: '28694447'
+  other: null
+citation: Moghadam HK, Johnsen H, Robinson N, et al. (2017) Sci Rep 7:5023
+species: Salmo salar
+population: AquaGen farmed strain
+original_assembly: ICSASG_v2 (GCF_000233375.1)
+chemistry: rrbs
+library_layout: paired
+platform: Illumina HiSeq 2500
+samples:
+  n_runs: 24
+  n_libraries: 24
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - whole_body
+  life_stages:
+  - alevin
+  sexes_recorded: false
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA388534
+  notes: '24 RNA-seq runs (single-end) in the same BioProject from the same 24 fry: DNA and RNA were extracted together
+    (AllPrep) from each whole fry. Pair by library name (e.g. Control_3_RRBS with its RNA partner); all 48 runs
+    share one BioSample, so pairing must come from library names. A later RNA-seq study of the same fish groups
+    after an acute stress (Robinson et al. 2019, PRJNA510456) uses other animals.'
+themes:
+- handling_or_confinement
+- temperature
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 66.31
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20. Bisulfite-Seq runs only:
+    24 runs on one BioSample.'
+quality_flags:
+- rrbs_subset
+- shared_biosample
+- sex_unknown
+- mixed_read_lengths
+limitations: Libraries were cut with MspI and TaqaI together (Methyl-MiniSeq), so fragment ends are CGG or CGA;
+  short reads (about 2 x 48 bp). All runs share one BioSample, so the groups come from library names only.
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: 'Moghadam et al. 2017 (Sci Rep) names PRJNA388534; methods read in PMC full text (PMC5504078).
+    AquaGen eggs; stress = cold shock (to 0 C) plus 1 min air exposure, applied during embryogenesis (E, 5 times
+    250-450 d), the yolk-sac stage (PH, 3 times 540-800 d), both (EPH) or never (CO); 6 whole fry per group sampled
+    just before first feeding (880 d), n = 24. Methyl-MiniSeq (Zymo): TaqaI + MspI double digest, size selection,
+    bisulfite; reads confirm it (SRR5630828 R1: 75% start CGA, 12% CGG). Registered as rrbs (MspI-type CG-overhang
+    ends, so --rrbs end trimming applies) rather than epigbs; the coordinator may prefer a note in the pipeline.
+    Mapped with Bismark to ICSASG_v2. All 48 runs (24 RRBS, 24 RNA-seq) carry BioSample SAMN07174817; library names
+    (e.g. Control_3_RRBS) and experiment design fields carry the group. Read length varies slightly (94-96 bp per
+    pair).'
+  source_links:
+  - https://doi.org/10.1038/s41598-017-05222-2
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA388534

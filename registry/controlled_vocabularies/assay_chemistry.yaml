@@ -85,3 +85,11 @@ terms:
       Counts short tags at methylated CCGG/CCWGG sites; no bisulfite, no methylation proportion.
       Deposited as library_strategy "OTHER". NO WORKFLOW YET: workflows/enrichment counts fragments
       in 1 kb tiles and was not written for site tags. Registered so the study is on the backlog.
+  ms_ddrad:
+    label: Methylation-sensitive ddRAD (a methylation-sensitive enzyme such as AciI or HpaII with a common cutter, no bisulfite)
+    tier: enrichment
+    deduplicate: false
+    notes: >-
+      Tags appear only where the methylation-sensitive site was unmethylated, so read counts per site
+      stand in for methylation state; no bisulfite, no methylation proportion. Deposited as "RAD-Seq".
+      NO WORKFLOW YET: registered so the study is on the backlog.

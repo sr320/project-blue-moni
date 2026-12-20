@@ -1,0 +1,69 @@
+# Registered in Phase 1 (PLAN.md §8) from the 2026-12-19 ENA survey (batch C): deposit metadata from the ENA
+# portal and browser APIs, EBI BioSamples and NCBI; paper from PubMed and PMC full text where open access.
+# `factors` is empty on purpose: the design is filled from the sample sheet when the study is claimed
+# (docs/adding_a_study.md). Anything not confirmed is said so in provenance/curation_notes.
+study_id: ARAVENACANALES2024_CORTISOL_MUSCLE_WGBS
+aree_study_id: null
+accessions:
+  bioproject: PRJNA1122133
+  sra: SRP512900
+  ena: null
+  geo: null
+  doi: 10.3390/ijms25147586
+  pmid: '39062828'
+  other: null
+citation: Aravena-Canales D, Valenzuela-Muñoz V, Gallardo-Escarate C, Molina A, Valdés JA (2024) Int J Mol Sci 25(14):7586
+species: Oncorhynchus mykiss
+population: Rio Blanco hatchery (PUCV), Chile
+original_assembly: GCF_013265735.2
+chemistry: wgbs
+library_layout: paired
+platform: Illumina NovaSeq X
+samples:
+  n_runs: 6
+  n_libraries: 6
+  sample_unit: individual
+  pool_size: null
+  tissues:
+  - muscle
+  life_stages:
+  - juvenile
+  sexes_recorded: true
+  ploidy: []
+paired_rnaseq:
+  relationship: same_animals
+  bioproject: PRJNA1122133
+  notes: '6 RNA-seq runs in the same BioProject share the 6 BioSamples with the WGBS runs (control 1-3, cortisol 1-3).
+    The paper''s data statement gives PRJNA985763 for RNA-seq, but that project is Genypterus maculatus liver RNA-seq:
+    a wrong accession in the paper; the BioSample accessions it lists (SAMN41775533-38) are this project''s.'
+themes:
+- handling_or_confinement
+factors: []
+goals:
+- 1
+- 2
+- 3
+- 4
+- 5
+data_availability:
+  raw_data_available: true
+  fastq_size_gb: 30.9
+  published_dml_dmr_tables: null
+  access_notes: 'Run counts and sizes: ENA portal API, read_run (fastq_bytes), 2026-12-20.'
+quality_flags:
+- low_replication
+limitations: 'Three fish per group; all deposited fish are male. Library kit (Zymo-Seq WGBS) is a post-bisulfite method:
+  check directionality in the pilot.'
+provenance:
+  registered_by: Phase 1 sweep (Claude, for S. Roberts)
+  date_registered: '2026-12-20'
+  curation_notes: Paper read in PMC full text (PMC11276852). Juvenile rainbow trout (6 months, Rio Blanco, Chile) injected
+    intraperitoneally with cortisol (10 mg/kg) or vehicle; skeletal muscle sampled 7 days later; WGBS of 3 + 3 fish (Zymo-Seq
+    WGBS Library Kit, 100 ng DNA, 2 x 150 bp NovaSeq; deposit says NovaSeq X), CLC Genomics Workbench against USDA_OmykA_1.1.
+    Conversion >99% reported (no spike-in stated). The deposit's library_selection 'DNase' is a deposit error. Crowding-stress
+    follow-up by the same lab (Aravena-Canales et al. 2025, Front Endocrinol, PRJNA1189086) also reports WGBS of 6 fish,
+    but PRJNA1189086 holds only 6 RNA-seq runs and no bisulfite deposit for it was found in ENA or NCBI SRA (searched
+    2026-12-20).
+  source_links:
+  - https://doi.org/10.3390/ijms25147586
+  - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1122133
