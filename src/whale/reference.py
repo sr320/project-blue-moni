@@ -9,7 +9,12 @@ A bundle lives in ``$WHALE_REFERENCE/<ACCESSION>/`` (default
 * ``tx2gene.tsv``   transcript -> NCBI GeneID, only with ``--rnaseq``
 * ``chrom.sizes``   sequence name and length, from the genome
 * ``features/``     BED6 tracks the per-sample summaries and analyses use
-                    (PLAN.md §6.1): genes, exons, introns, promoters, intergenic
+                    (PLAN.md §5.1): genes, exons, introns, promoters,
+                    intergenic, first exons, first introns and 3' flanks from
+                    the GTF; CpG islands, shores and 1 kb tiles from the
+                    sequence (src/whale/genome_features.py). Repeats and
+                    tile mappability are added later by `whale add-repeats`
+                    and `whale add-mappability` from workflows/reference.
 
 plus the compressed NCBI originals, NCBI's ``md5checksums.txt`` and
 ``reference_provenance.json``: where every file came from, its checksums, the
@@ -17,9 +22,12 @@ rules the features were derived with, and whether the GTF's annotation
 release is the one registered in data/reference/genome_assemblies.yaml (NCBI
 can re-annotate an assembly in place).
 
+An assembly NCBI does not annotate (no GCF accession or no registered
+release) gets a genome-only bundle: the FASTA, chrom.sizes and the
+sequence-derived tracks, no GTF.
+
 Every download is checked against NCBI's published MD5 before use. Bismark
-indexes are not built here; the workflow builds them. The CpG index and the
-C/T SNP mask are later Phase 1 work.
+indexes are not built here; the workflow builds them.
 
 Adapted from AREE's src/intake/reference_bundle.py (github.com/sr320/AREE).
 """
@@ -38,25 +46,31 @@ import yaml
 
 from whale import species
 from whale.checksums import md5_file, sha256_file
+from whale.genome_features import GENOME_FEATURE_RULES, build_genome_features
 from whale.net import get_text
 
 NCBI_GENOMES_BASE = "https://ftp.ncbi.nlm.nih.gov/genomes/all"
 TIMEOUT = 300
 PROVENANCE_NAME = "reference_provenance.json"
-BUNDLER_VERSION = "1.0.0"
+BUNDLER_VERSION = "1.1.0"
 
 CORE_FILES = {"_genomic.fna.gz": "genomic.fna", "_genomic.gtf.gz": "genomic.gtf"}
 RNASEQ_FILES = {"_rna.fna.gz": "rna.fna"}
+PROTEIN_FILES = {"_protein.faa.gz": "protein.faa"}   # the ortholog table (src/whale/orthologs.py)
 
-# Promoter window around each gene's TSS, strand-aware (PLAN.md §6.1).
+# Promoter window around each gene's TSS, and the flank after its TES, strand-aware (PLAN.md §5.1).
 PROMOTER_UPSTREAM = 1000
-PROMOTER_DOWNSTREAM = 200
+PROMOTER_DOWNSTREAM = 500
+FLANK_DOWNSTREAM = 1000
 FEATURE_RULES = {
     "genes": "GTF `gene` features; name = NCBI GeneID; score column = gene_biotype",
     "exons": "GTF `exon` features of every transcript, de-duplicated by (chrom, start, end, strand, gene)",
     "introns": "gaps between consecutive exons of each transcript, de-duplicated like exons",
     "promoters": f"per gene, {PROMOTER_UPSTREAM} bp upstream to {PROMOTER_DOWNSTREAM} bp downstream of the gene's TSS, strand-aware, clipped to the sequence",
     "intergenic": "sequence not covered by any gene, either strand",
+    "first_exons": "the 5'-most exon of each transcript (strand-aware), de-duplicated like exons",
+    "first_introns": "the intron after each transcript's first exon, de-duplicated like exons",
+    "three_prime_flanks": f"per gene, {FLANK_DOWNSTREAM} bp downstream of the gene's TES, strand-aware, clipped",
 }
 
 
@@ -71,9 +85,10 @@ def load_assemblies(repo: Path) -> list[dict]:
     return doc["assemblies"]
 
 
-def resolve_assembly(repo: Path, value: str | None = None) -> dict:
+def resolve_assembly(repo: Path, value: str | None = None, *, require_annotation: bool = True) -> dict:
     """The registered assembly named by id or accession; when value is None, the lead one of
-    the selected species (`whale --species`)."""
+    the selected species (`whale --species`). An assembly NCBI does not annotate is refused
+    unless require_annotation is False (genome-only bundles, sequence tracks)."""
     assemblies = load_assemblies(repo)
     if value is None:
         problems = registry_problems(repo)
@@ -90,7 +105,7 @@ def resolve_assembly(repo: Path, value: str | None = None) -> dict:
         if not matches:
             raise ReferenceError(f"{value!r} is not in data/reference/genome_assemblies.yaml; register it first.")
         record = matches[0]
-    if not record["ncbi_assembly_accession"].startswith("GCF_") or not record.get("annotation_release"):
+    if require_annotation and not annotated(record):
         raise ReferenceError(f"{record['assembly_id']} has no NCBI RefSeq annotation, so NCBI publishes no GTF for it.")
     return record
 
@@ -299,12 +314,19 @@ def build_features(gtf: Path, sizes: list[tuple[str, int]]) -> dict[str, list[tu
     if unknown_chroms:
         raise ReferenceError(f"GTF names sequences absent from the genome: {sorted(unknown_chroms)[:5]}")
 
-    introns = set()
+    introns, first_exons, first_introns = set(), set(), set()
     for parts in tx_exons.values():
         parts.sort(key=lambda p: p[1])
+        tx_introns = []
         for prev, nxt in zip(parts, parts[1:], strict=False):
             if nxt[1] > prev[2]:
-                introns.add((prev[0], prev[2], nxt[1], prev[3], ".", prev[4]))
+                tx_introns.append((prev[0], prev[2], nxt[1], prev[3], ".", prev[4]))
+        introns.update(tx_introns)
+        minus = parts[0][4] == "-"
+        first = parts[-1] if minus else parts[0]
+        first_exons.add((first[0], first[1], first[2], first[3], ".", first[4]))
+        if tx_introns:
+            first_introns.add(tx_introns[-1] if minus else tx_introns[0])
 
     promoters = []
     for chrom, s, e, gene, _, strand in genes:
@@ -315,6 +337,12 @@ def build_features(gtf: Path, sizes: list[tuple[str, int]]) -> dict[str, list[tu
         ps, pe = max(0, ps), min(length[chrom], pe)
         if pe > ps:
             promoters.append((chrom, ps, pe, gene, ".", strand))
+    flanks = []
+    for chrom, s, e, gene, _, strand in genes:
+        fs, fe = (s - FLANK_DOWNSTREAM, s) if strand == "-" else (e, e + FLANK_DOWNSTREAM)
+        fs, fe = max(0, fs), min(length[chrom], fe)
+        if fe > fs:
+            flanks.append((chrom, fs, fe, gene, ".", strand))
 
     by_chrom: dict[str, list[tuple[int, int]]] = {}
     for chrom, s, e, *_ in genes:
@@ -334,7 +362,8 @@ def build_features(gtf: Path, sizes: list[tuple[str, int]]) -> dict[str, list[tu
 
     return {name: sorted(rows, key=key) for name, rows in {
         "genes": genes, "exons": list(exons), "introns": list(introns),
-        "promoters": promoters, "intergenic": intergenic}.items()}
+        "promoters": promoters, "intergenic": intergenic, "first_exons": list(first_exons),
+        "first_introns": list(first_introns), "three_prime_flanks": flanks}.items()}
 
 
 def write_bed(rows: list[tuple], path: Path) -> None:
@@ -500,17 +529,23 @@ def read_gene_info(path: Path) -> dict[str, dict]:
         return {r["gene_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
 
 
-def plan_bundle(repo: Path, assembly: str | None = None, *, rnaseq: bool = False,
+def plan_bundle(repo: Path, assembly: str | None = None, *, rnaseq: bool = False, proteins: bool = False,
                 get_text=_http_get_text) -> dict:
     """What would be fetched, reading only NCBI's directory listing and md5checksums.txt."""
-    record = resolve_assembly(repo, assembly)
+    record = resolve_assembly(repo, assembly, require_annotation=False)
     accession = record["ncbi_assembly_accession"]
     parent = accession_dir_url(accession)
     folder = find_assembly_folder(get_text(parent), accession)
     base = f"{parent}{folder}/"
     md5s = parse_md5_listing(get_text(f"{base}md5checksums.txt"))
+    if not annotated(record):
+        if rnaseq or proteins:
+            raise ReferenceError(f"{accession} has no NCBI annotation, so no transcripts or proteins")
+        wanted = {"_genomic.fna.gz": "genomic.fna"}
+    else:
+        wanted = {**CORE_FILES, **(RNASEQ_FILES if rnaseq else {}), **(PROTEIN_FILES if proteins else {})}
     files = []
-    for suffix, local in {**CORE_FILES, **(RNASEQ_FILES if rnaseq else {})}.items():
+    for suffix, local in wanted.items():
         remote = f"{folder}{suffix}"
         if remote not in md5s:
             raise ReferenceError(f"{remote} is not listed in {base}md5checksums.txt")
@@ -519,14 +554,14 @@ def plan_bundle(repo: Path, assembly: str | None = None, *, rnaseq: bool = False
 
 
 def fetch_bundle(repo: Path, assembly: str | None = None, *, dest: Path | None = None,
-                 rnaseq: bool = False, get_text=_http_get_text, download=_http_download,
+                 rnaseq: bool = False, proteins: bool = False, get_text=_http_get_text, download=_http_download,
                  today: str | None = None, log=lambda msg: None) -> dict:
     """Download, verify, derive and record a bundle. Returns the provenance dict.
 
     Compressed files already present with NCBI's MD5 are reused, so a re-run
     (or adding --rnaseq later) downloads only what is missing.
     """
-    plan = plan_bundle(repo, assembly, rnaseq=rnaseq, get_text=get_text)
+    plan = plan_bundle(repo, assembly, rnaseq=rnaseq, proteins=proteins, get_text=get_text)
     record = plan["assembly"]
     dest = Path(dest) if dest else default_bundle_dir(repo, record["ncbi_assembly_accession"])
     dest.mkdir(parents=True, exist_ok=True)
@@ -556,14 +591,18 @@ def fetch_bundle(repo: Path, assembly: str | None = None, *, dest: Path | None =
     (dest / "chrom.sizes").write_text("".join(f"{c}\t{n}\n" for c, n in sizes))
     files.append({"file": "chrom.sizes", "sha256": sha256_file(dest / "chrom.sizes"), "derived_from": "genomic.fna"})
 
-    features = build_features(dest / "genomic.gtf", sizes)
+    has_gtf = annotated(record)
     (dest / "features").mkdir(exist_ok=True)
     feature_counts = {}
-    for name, rows in features.items():
-        path = dest / "features" / f"{name}.bed"
-        write_bed(rows, path)
-        feature_counts[name] = len(rows)
-        files.append({"file": f"features/{name}.bed", "sha256": sha256_file(path), "derived_from": "genomic.gtf"})
+    sources = [(build_genome_features(dest / "genomic.fna", sizes), "genomic.fna")]
+    if has_gtf:
+        sources.insert(0, (build_features(dest / "genomic.gtf", sizes), "genomic.gtf"))
+    for features, source in sources:
+        for name, rows in features.items():
+            path = dest / "features" / f"{name}.bed"
+            write_bed(rows, path)
+            feature_counts[name] = len(rows)
+            files.append({"file": f"features/{name}.bed", "sha256": sha256_file(path), "derived_from": source})
 
     tx2gene = None
     if rnaseq:
@@ -574,7 +613,7 @@ def fetch_bundle(repo: Path, assembly: str | None = None, *, dest: Path | None =
         files.append({"file": "tx2gene.tsv", "sha256": sha256_file(dest / "tx2gene.tsv"), "derived_from": "genomic.gtf"})
         tx2gene = {"transcripts": len(pairs), "genes": len({g for _, g in pairs})}
 
-    header = gtf_header(dest / "genomic.gtf")
+    header = gtf_header(dest / "genomic.gtf") if has_gtf else {}
     provenance = {
         "bundle": dest.name,
         "bundler": "whale fetch-reference (src/whale/reference.py)",
@@ -586,17 +625,19 @@ def fetch_bundle(repo: Path, assembly: str | None = None, *, dest: Path | None =
         "ncbi_assembly_accession": record["ncbi_assembly_accession"],
         "registered_annotation_release": record.get("annotation_release"),
         "gtf_header": header,
+        "annotated": has_gtf,
         "annotation_release_matches_registry": annotation_release_matches(
-            record.get("annotation_release"), header.get("annotation-source")),
+            record.get("annotation_release"), header.get("annotation-source")) if has_gtf else None,
         "source_base_url": plan["base_url"],
         "md5checksums_sha256": sha256_file(md5_path),
         "sequences": len(sizes),
         "genome_length": sum(n for _, n in sizes),
         "feature_counts": feature_counts,
-        "feature_rules": FEATURE_RULES,
+        "feature_rules": {**(FEATURE_RULES if has_gtf else {}), **GENOME_FEATURE_RULES},
         "files": files,
         **({"tx2gene": tx2gene} if tx2gene else {}),
-        "not_included": "Bismark index (built by the workflow); CpG index and C/T SNP mask (later Phase 1).",
+        "not_included": ("Bismark index (built by the workflow); repeats and tile mappability (added by "
+                         "`whale add-repeats` and `whale add-mappability`); C/T SNP mask (Phase 5)."),
     }
     (dest / PROVENANCE_NAME).write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
     return provenance
@@ -616,7 +657,37 @@ def check_bundle(dest: Path) -> list[str]:
             problems.append(f"{entry['file']}: missing")
         elif sha256_file(path) != entry["sha256"]:
             problems.append(f"{entry['file']}: SHA-256 differs from {PROVENANCE_NAME}")
-    if not provenance.get("annotation_release_matches_registry"):
+    if provenance.get("annotated", True) and not provenance.get("annotation_release_matches_registry"):
         problems.append(f"GTF annotation-source {provenance.get('gtf_header', {}).get('annotation-source')!r} "
                         f"does not name the registered release {provenance.get('registered_annotation_release')!r}")
     return problems
+
+
+def add_tracks(dest: Path, tracks: dict[str, list[tuple]], *, derived_from: str, source_sha256: str,
+               rules: dict, key: str, extra: dict | None = None, header: dict | None = None) -> dict:
+    """Write extra tracks into an existing bundle's features/ and record them in its provenance.
+
+    `tracks` maps a file name in features/ (e.g. repeats.bed) to its rows; `header` gives the
+    column names for files that carry one. Re-adding replaces the earlier entries for those files."""
+    dest = Path(dest)
+    prov_path = dest / PROVENANCE_NAME
+    if not prov_path.exists():
+        raise ReferenceError(f"{prov_path} is missing; fetch the bundle with `whale fetch-reference` first")
+    provenance = json.loads(prov_path.read_text())
+    names = {f"features/{n}" for n in tracks}
+    provenance["files"] = [f for f in provenance["files"] if f["file"] not in names]
+    (dest / "features").mkdir(exist_ok=True)
+    for name, rows in tracks.items():
+        path = dest / "features" / name
+        with open(path, "w") as fh:
+            if header and name in header:
+                fh.write("\t".join(header[name]) + "\n")
+            for r in rows:
+                fh.write("\t".join(str(x) for x in r) + "\n")
+        provenance["files"].append({"file": f"features/{name}", "sha256": sha256_file(path),
+                                    "derived_from": derived_from, "source_sha256": source_sha256})
+        provenance.setdefault("feature_counts", {})[name.rsplit(".", 1)[0]] = len(rows)
+    provenance.setdefault("feature_rules", {}).update(rules)
+    provenance[key] = {"source": derived_from, "source_sha256": source_sha256, **(extra or {})}
+    prov_path.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
+    return provenance

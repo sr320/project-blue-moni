@@ -58,9 +58,11 @@ def test_no_literal_of_the_source_species_is_left():
 
 
 def test_the_taxids_and_assemblies_are_written_only_in_their_own_files(real_config):
-    """Code, workflows, schemas and site read them; only the two registries hold them.
+    """Code, workflows, schemas and site read them; only the registries (and the species tree) hold them.
     Tests and docs may quote them."""
-    holders = {"config/species.yaml", "data/reference/genome_assemblies.yaml", "data/reference/snp_masks.yaml"}
+    # config/species_tree.nwk names the species by key: their phylogeny, which species.yaml cannot hold.
+    holders = {"config/species.yaml", "config/species_tree.nwk", "data/reference/genome_assemblies.yaml",
+               "data/reference/snp_masks.yaml"}
     code = [f for f in _files() if f.startswith(("src/", "workflows/", "modules/", "schemas/", "site/", "config/"))
             and f not in holders and not f.startswith("site/data") and not f.startswith("site/genes/")]
     names = [n for e in species.entries(REPO) for n in (e["key"], e["species"])]

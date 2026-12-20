@@ -428,7 +428,7 @@ A read-only MCP server (`whale mcp`) is kept so the results can be queried.
 |---|---|---|
 | **0. Scaffold** | Repo from Red Whale at a recorded commit; multi-species `config/species.yaml`; part claims; vendoring log; gannet and `klone.env.sh` settings for this project (**code done 2026-12-19**; still open: the gannet directory itself, and the first push) | Tests and CI pass with no oyster literal outside the vendoring log; a fixture with two species records two sets of results; an empty dashboard is live |
 | **1. Registry** | Full sweep; a study YAML for each study with paper, chemistry, tissue, life stage, contrasts, theme and RNA-seq relationship (**done 2026-12-20**: 57 registered, 8 excluded; designs described in words, `factors` filled at claim) | Dashboard shows the backlog and both grids; every study is registered or excluded with a reason |
-| **2. References** | Bundle, feature BEDs, CpG islands, TE annotation and mappability per lead assembly; ortholog table with pike | `fetch-reference` verifies each against NCBI checksums; the ortholog table reports its counts |
+| **2. References** | Bundle, feature BEDs, CpG islands, TE annotation and mappability per lead assembly; ortholog table with pike (**code done 2026-12-20**, [docs/reference_tracks.md](docs/reference_tracks.md); not yet run on klone) | `fetch-reference` verifies each against NCBI checksums; the ortholog table reports its counts |
 | **3. Pilot and benchmark** | One small WGBS study and one RRBS study end to end on klone; aligner benchmark; chunking proven under preemption; QC gate set | Both merged as `summarized`; a cost estimate for the backlog is written down |
 | **4. Mirror** | All FASTQ on gannet, largest studies last | Mirror ledger complete and verified |
 | **5. Masks** | Deepest WGBS study per species; SNP mask v1 per species | Masks versioned and applied |
@@ -476,3 +476,9 @@ have a summarized study in the same tissue.
     the fry's sires are probably among the sperm samples. Parent and offspring
     are related, not the same animals; decide whether a parent-offspring
     analysis is in scope.
+13. **Repeat library** (Phase 2): RepeatMasker needs one library used for
+    every species, so TE families keep their names across genomes. Choose
+    between an existing salmonid library (for example the Atlantic salmon
+    library of Lien et al. 2016), Dfam's families, or a library built with
+    RepeatModeler from several of the genomes. NCBI's RepeatMasker output
+    exists for rainbow trout and pike only, so it cannot serve all species.

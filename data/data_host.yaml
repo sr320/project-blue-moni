@@ -2,11 +2,12 @@
 # They are never committed; each study's methylome_manifest.tsv lists every
 # file's URL, SHA-256 and size under `url_base`.
 #
-# NOT CHECKED YET (2026-12-19): the directory below has not been created on
-# gannet, and its free space has not been looked at (PLAN.md §9, decision 1).
-# Before the first mirror or upload, create it and check from klone that a file
-# sent by rsync over key-only SSH (BatchMode) to `upload_target` can be read
-# back from `url_base`. Red Whale's directory beside it passed that check.
+# 2026-12-20: the directory below and its raw/, methylomes/ and reference/
+# folders exist on gannet and are served at `url_base` (a test file read back
+# over HTTPS). NOT CHECKED YET: gannet's free space (PLAN.md §9, decision 1),
+# and the upload path: a file sent from klone by rsync over key-only SSH
+# (BatchMode) to `upload_target` and read back from `url_base`
+# (docs/setup_gannet_klone.md, step 3).
 version: "0.2.0"
 host: gannet
 hostname: gannet.fish.washington.edu
