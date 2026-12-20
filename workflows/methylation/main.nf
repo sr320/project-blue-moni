@@ -49,6 +49,7 @@ include { QC_GATE }                       from '../../modules/methylation/qc.nf'
 include { FEATURE_SUMMARY }               from '../../modules/methylation/features.nf'
 include { MANIFEST }                      from '../../modules/methylation/manifest.nf'
 include { runAssemblies; assemblyOutdir } from '../../modules/common/species.nf'
+include { flag } from '../../modules/common/flags.nf'
 
 // Mirrors registry/controlled_vocabularies/assay_chemistry.yaml (base-resolution terms).
 def chemistries() {
@@ -195,7 +196,7 @@ def argWords(Object s) {
 }
 
 def checkPilot() {
-    if (!params.require_pilot) return
+    if (!flag('require_pilot')) return
     def f = file("${workflow.launchDir}/data/studies/${params.study_id}/pilot.yaml")
     if (!f.exists()) {
         error "No pilot is recorded for ${params.study_id} (${f}). Run workflows/pilot with this study's " +
@@ -323,7 +324,7 @@ workflow {
     }
 
     def filter_reports = Channel.empty()
-    if (params.filter_non_conversion) {
+    if (flag('filter_non_conversion')) {
         log.info "Non-conversion filter: filter_non_conversion ${params.non_conversion_args}"
         BISMARK_FILTER_NON_CONVERSION(bam_ch, params.non_conversion_args)
         bam_ch = BISMARK_FILTER_NON_CONVERSION.out.bam
@@ -360,7 +361,7 @@ workflow {
             chemistry_align_args: chem.align,
             extractor_args: params.extractor_args, ignore_r2: ignore_r2, trim_args: params.trim_args,
             swap_mates: params.swap_mates,
-            non_conversion_filter: params.filter_non_conversion ? params.non_conversion_args : null,
+            non_conversion_filter: flag('filter_non_conversion') ? params.non_conversion_args : null,
             qc_min_mapping: gate.min_mapping, qc_min_conversion: gate.min_conversion,
             qc_min_cpgs_5x: gate.min_cpgs_5x, snp_mask: masks[asm]?.info,
             deduplicate: chem.deduplicate, profile: workflow.profile,
@@ -373,7 +374,7 @@ workflow {
              versions_ch, samplesheet)
 
     onComplete:
-    if (workflow.success && params.record_status && !workflow.stubRun) {
+    if (workflow.success && flag('record_status') && !workflow.stubRun) {
         // Lead first: the study's stage follows the lead assembly.
         runAssemblies().each { asm -> recordRun(asm) }
     }

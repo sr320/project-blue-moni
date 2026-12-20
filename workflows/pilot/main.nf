@@ -34,6 +34,7 @@ include { PILOT_SUBSAMPLE }            from '../../modules/methylation/pilot.nf'
 include { PILOT_ALIGN }                from '../../modules/methylation/pilot.nf'
 include { PILOT_REPORT }               from '../../modules/methylation/pilot.nf'
 include { runAssemblies }              from '../../modules/common/species.nf'
+include { flag } from '../../modules/common/flags.nf'
 
 // The trim preset of each base-resolution chemistry (workflows/methylation).
 def trimPreset(String chemistry) {
@@ -101,7 +102,7 @@ workflow {
         pilot_reads: params.pilot_reads as int, pilot_skip: params.pilot_skip as int,
         bismark_align_args: baseAlignArgs(), trim_preset: trimPreset(params.chemistry),
         trim_args: (params.trim_args ?: '').toString().trim(),
-        non_conversion_filter: params.filter_non_conversion ? params.non_conversion_args : null,
+        non_conversion_filter: flag('filter_non_conversion') ? params.non_conversion_args : null,
         nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
     ]))
 

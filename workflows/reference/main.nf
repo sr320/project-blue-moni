@@ -26,6 +26,7 @@ nextflow.enable.dsl = 2
 
 include { SPLIT_GENOME; REPEATMASKER; MERGE_REPEATMASKER; CONVERT_GENOME; GENMAP } from '../../modules/reference/reference.nf'
 include { oneAssembly } from '../../modules/common/species.nf'
+include { flag } from '../../modules/common/flags.nf'
 
 def gitCommit() {
     try {
@@ -44,7 +45,7 @@ workflow {
     def common = [genome_assembly: asm, nextflow_version: nextflow.version.toString(), run_name: workflow.runName,
                   commit: workflow.commitId ?: gitCommit(), profile: workflow.profile]
 
-    if (params.run_repeats) {
+    if (flag('run_repeats')) {
         if (!params.rm_library && !params.rm_species && !workflow.stubRun)
             error "name the repeat library: --rm_library <FASTA> (preferred: one library for every species) or --rm_species <Dfam clade>"
         def library = params.rm_library ? file(params.rm_library, checkIfExists: true) : file("${projectDir}/NO_LIBRARY")
@@ -57,7 +58,7 @@ workflow {
             options: '-e rmblast -xsmall -nolow -no_is -gff'])
         MERGE_REPEATMASKER(asm, REPEATMASKER.out.out.collect(), REPEATMASKER.out.versions.first(), rm_params)
     }
-    if (params.run_mappability) {
+    if (flag('run_mappability')) {
         CONVERT_GENOME(asm, genome)
         def map_params = groovy.json.JsonOutput.toJson(common + [
             kmer: params.genmap_kmer, errors: params.genmap_errors, extra_args: params.genmap_args,

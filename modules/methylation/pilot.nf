@@ -2,6 +2,8 @@
 // few libraries, aligned in every Bismark mode on one assembly, to settle the
 // library type, swapped mates and read-end clipping before a full run.
 
+include { flag } from '../common/flags.nf'
+
 // Slice each FASTQ, record its base composition, then trim it as the full run
 // will (same chemistry preset and trim_args).
 process PILOT_SUBSAMPLE {
@@ -67,7 +69,7 @@ process PILOT_ALIGN {
     // are removed, then the report's strand counts and methylation are
     // recounted from the filtered BAM (first read of a pair decides its
     // strand), so the library type is judged on converted reads only.
-    def filter = !params.filter_non_conversion ? '' : """
+    def filter = !flag('filter_non_conversion') ? '' : """
         perl \$(command -v filter_non_conversion) ${paired ? '--paired' : '--single'} ${params.non_conversion_args} ${stem}.bam
         mv ${stem}.nonCG_filtered.bam ${stem}.bam
         rm -f ${stem}.nonCG_removed_seqs.bam
