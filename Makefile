@@ -20,6 +20,7 @@ validate:
 # enrichment run are for one assembly at a time.
 stub:
 	nextflow run workflows/pilot -profile test -stub
+	bash tests/check_pilot_filter_resume.sh
 	nextflow run workflows/methylation -profile test -stub
 	nextflow run workflows/snp_mask -profile test -stub --genome_assembly TEST
 	nextflow run workflows/rnaseq -profile test -stub
@@ -36,6 +37,8 @@ stub:
 real-run:
 	nextflow run workflows/pilot -profile test,docker
 	python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST
+	nextflow run workflows/pilot -profile test,docker -resume --filter_non_conversion true
+	python3 tests/check_pilot_run.py results/test/TEST2026_FIXTURE_WGBS/pilot/TEST --filtered
 	nextflow run workflows/methylation -profile test,docker
 	python3 tests/check_real_run.py results/test/TEST2026_FIXTURE_WGBS/TEST
 	python3 tests/check_real_run.py results/test/TEST2026_FIXTURE_WGBS/TEST2
