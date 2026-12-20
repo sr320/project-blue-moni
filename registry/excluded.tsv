@@ -1,0 +1,8 @@
+# Backlog rows that will not be processed, each with its reason (PLAN.md §8, phase 1).
+# One row per accession and species, as in registry/backlog.tsv. Reversible: delete a row to put it back.
+accession	species	taxon	reason	decided
+PRJNA802599	none	Salvelinus umbla	No reference assembly for Salvelinus umbla here. Open decision 7 (PLAN.md §9): exclude, map to S. alpinus, or find an assembly.	2026-12-20
+PRJEB61229	none	Salmo sp.	One run filed as Salmo sp. (taxid 8031), species unknown. Open decision 7 (PLAN.md §9).	2026-12-20
+PRJNA559821	none	Coregonus lavaretus	No reference assembly for Coregonus lavaretus here. Open decision 7 (PLAN.md §9): exclude, map to C. clupeaformis, or find an assembly.	2026-12-20
+PRJNA658243	none	Coregonus lavaretus	No reference assembly for Coregonus lavaretus here. Open decision 7 (PLAN.md §9).	2026-12-20
+PRJNA1026604	oncorhynchus_mykiss	Oncorhynchus mykiss	Native Nanopore methylation calls: no workflow here, and not comparable to bisulfite data without one. Revisit if more long-read studies appear.	2026-12-20

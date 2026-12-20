@@ -115,7 +115,8 @@ def accessions_in(study: dict) -> set[str]:
 
 def find_conflicts(accession: str, study_id: str, part: str | None,
                    registered: dict[str, set[str]], claimed_branches: list[str],
-                   started: set[str] | None = None) -> list[str]:
+                   started: set[str] | None = None, species_of: dict[str, str] | None = None,
+                   species: str | None = None) -> list[str]:
     """Reasons this claim cannot be made. Empty means it is free.
 
     `registered` maps each study_id on main to its accessions; `claimed_branches`
@@ -124,7 +125,14 @@ def find_conflicts(accession: str, study_id: str, part: str | None,
     is written before any study runs (PLAN.md §7, phase 1), so a registered
     study with no status is still free. With `started` None every registered
     study counts as taken.
+
+    A deposit that spans species is claimed as one study per species (PLAN.md §4.1), so with
+    `species_of` (study_id -> species key) and the claim's `species`, a study of another species
+    under the same accession is not a conflict.
     """
+    def other_species(sid: str) -> bool:
+        return bool(species_of and species and species_of.get(sid) and species_of[sid] != species)
+
     problems = []
     if part is None:
         if study_id in registered and (started is None or study_id in started):
@@ -133,11 +141,11 @@ def find_conflicts(accession: str, study_id: str, part: str | None,
         elif study_id in registered and accession not in registered[study_id]:
             problems.append(f"{accession} is not an accession of {study_id} on main.")
         for sid, accs in sorted(registered.items()):
-            if sid != study_id and accession in accs:
+            if sid != study_id and accession in accs and not other_species(sid):
                 problems.append(f"accession {accession} is already registered on main as {sid}.")
         for branch in sorted(claimed_branches):
             parsed = parse_branch(branch)
-            if parsed and (parsed[0] == accession or parsed[1] == study_id):
+            if parsed and (parsed[1] == study_id or (parsed[0] == accession and not other_species(parsed[1]))):
                 problems.append(f"already claimed by branch {branch}.")
         return problems
 
@@ -356,6 +364,20 @@ def registered_on(ref: str, repo) -> dict[str, set[str]]:
     return out
 
 
+def species_on(ref: str, repo) -> dict[str, str]:
+    """study_id -> species key for every study YAML at `ref` whose species is in config/species.yaml."""
+    names = _run(["git", "ls-tree", "--name-only", ref, "registry/studies/"], repo).split()
+    out = {}
+    for name in names:
+        if not name.endswith(".yaml") or Path(name).name.startswith("_"):
+            continue
+        study = yaml.safe_load(_run(["git", "show", f"{ref}:{name}"], repo)) or {}
+        e = whale_species.find(study.get("species") or "", repo)
+        if e:
+            out[study.get("study_id") or Path(name).stem] = e["key"]
+    return out
+
+
 def started_on(ref: str, repo) -> set[str]:
     """Study IDs with a status.yaml at `ref`: claimed at some point, whatever came of it."""
     names = _run(["git", "ls-tree", "-r", "--name-only", ref, "data/studies/"], repo).split()
@@ -443,12 +465,12 @@ def start_study(accession: str, study_id: str, *, repo, profile: str, part: str 
     _run(["git", "fetch", "--quiet", remote, base], repo)
     base_ref = f"{remote}/{base}"
     claimed = sorted(set(remote_study_branches(remote, repo)) | set(local_study_branches(repo)))
+    sp = _claim_species(repo, base_ref, study_id, species)
     problems = find_conflicts(accession, study_id, part, registered_on(base_ref, repo), claimed,
-                              started=started_on(base_ref, repo))
+                              started=started_on(base_ref, repo), species_of=species_on(base_ref, repo),
+                              species=sp["key"])
     if problems:
         raise ClaimError("Cannot claim this study:\n  - " + "\n  - ".join(problems))
-
-    sp = _claim_species(repo, base_ref, study_id, species)
 
     _run(["git", "worktree", "add", "--quiet", "-b", branch, str(worktree), base_ref], repo)
 

@@ -49,6 +49,11 @@ def test_conflicts_whole_study():
     assert find_conflicts(ACC, SID, None, {SID: {ACC}}, [])
     assert find_conflicts(ACC, SID, None, {"OTHER2020_X": {ACC}}, [])
     assert find_conflicts(ACC, "NEW2020_X", None, {}, [f"study/{ACC}/{SID}"])
+    # One deposit, several species: a study of another species under the same accession is free.
+    sp = {"OTHER2020_X": "piscis_secundus"}
+    assert find_conflicts(ACC, SID, None, {"OTHER2020_X": {ACC}}, [], species_of=sp, species="piscis_primus") == []
+    assert find_conflicts(ACC, SID, None, {}, [f"study/{ACC}/OTHER2020_X"], species_of=sp, species="piscis_primus") == []
+    assert find_conflicts(ACC, SID, None, {"OTHER2020_X": {ACC}}, [], species_of=sp, species="piscis_secundus")
 
 
 def test_conflicts_parts():

@@ -135,6 +135,12 @@
         }
       }
     },
+    "themes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true,
+      "description": "The study's themes for the species x theme grid and the theme pages (PLAN.md §5.3): stressor.yaml terms. Set at registration, from the deposit and the paper, before the factors are filled."
+    },
     "goals": {
       "type": "array",
       "items": {"type": "integer", "enum": [1, 2, 3, 4, 5]},

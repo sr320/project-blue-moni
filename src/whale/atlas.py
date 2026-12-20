@@ -181,6 +181,9 @@ def pool(repo: Path, assembly: str | None = None, *, mbd_bs: bool = False) -> di
             # enter the genome-wide landscape, bimodality or gene classes pooled here.
             reason = ("MBD-enriched bisulfite: calls only in captured (methylated) regions, "
                       "left out of the genome-wide atlas")
+        elif chemistry_tier(repo, s.get("chemistry")) == "targeted":
+            # PLAN.md §4.2: a panel of chosen loci enters its own study's contrasts only.
+            reason = "targeted panel (capture or amplicons): its own study's contrasts only"
         elif not all(p.exists() for p in paths.values()):
             reason = "no gene tables (recorded before gene-level summaries)"
         elif not (s.get("snp_mask") or {}).get("mask_id"):

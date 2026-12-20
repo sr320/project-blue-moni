@@ -77,6 +77,37 @@ def test_build_merges_backlog_registry_claims_and_mirror(repo):
     assert data["claims_available"] and data["mirror_available"]
     assert "excluded" not in [st["id"] for st in data["stages"]]
 
+    # Grids count registered studies per species and term (PLAN.md §7).
+    g = data["grids"]
+    assert [c["id"] for c in g["tissue"]["columns"]] == ["gill"]
+    row = next(x for x in g["tissue"]["rows"] if x["species"] == SPECIES)
+    assert row["cells"]["gill"] == {"studies": 1, "done": 0, "in_progress": 0, "study_ids": ["WANG2020_TIDAL_HEAT_WGBS"]}
+    assert [c["id"] for c in g["theme"]["columns"]] == ["temperature", "genotype_or_population"]
+    assert next(x for x in g["theme"]["rows"] if x["species"] == OTHER_SPECIES)["cells"] == {}
+
+
+def test_a_mixed_deposit_and_an_exclusion(repo):
+    """One deposit with two species gets a row each; a row in registry/excluded.tsv shows as excluded."""
+    import csv
+    with open(repo / "registry" / "backlog.tsv", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    cols = list(rows[0])
+    extra = [dict(rows[2], species=OTHER_SPECIES, taxon="Piscis secundus", suggested_study_id="(name on claim)"),
+             dict(rows[2], species="none", taxon="Piscis tertius", suggested_study_id="(name on claim)")]
+    with open(repo / "registry" / "backlog.tsv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows + extra)
+    (repo / "registry" / "excluded.tsv").write_text(
+        "# test\naccession\tspecies\ttaxon\treason\tdecided\n"
+        "PRJNA562805\tnone\tPiscis tertius\tno reference for this species\t2026-12-20\n")
+    data = build(repo, claims=[], mirrors={}, repo_url=URL)
+    mine = [r for r in data["studies"] if r["accession"] == "PRJNA562805"]
+    assert [(r["species"], r["registered"], r["state"]) for r in mine] == [
+        (SPECIES, True, "registered"), (OTHER_SPECIES, False, "not started"), (None, False, "excluded")]
+    assert mine[2]["excluded_reason"] == "no reference for this species" and mine[2]["species_name"] == "Piscis tertius"
+    assert data["totals"]["excluded"] == 1 and data["totals"]["backlog"] == 7
+
 
 def test_merged_study_reads_its_status_on_main(repo):
     status_dir = repo / "data" / "studies" / "WANG2020_TIDAL_HEAT_WGBS"
@@ -296,7 +327,7 @@ def test_page_reads_every_key_it_uses(repo_root):
                 "min_cpgs", "bin", "snp_mask"):
         assert f"v.{key}" in html, key
     for key in ("generated_at", "commit", "repo_url", "claims_available", "mirror_available", "stages",
-                "totals", "studies", "findings", "genes", "species", "pilots", "gene_map"):
+                "totals", "studies", "findings", "genes", "species", "pilots", "gene_map", "grids"):
         assert key in data and f"data.{key}" in html, key
     for key in data["totals"]:
         assert f"t.{key}" in html, key

@@ -76,6 +76,10 @@ def chemistries() {
         // Capture of bisulfite-converted DNA: random-sheared, so duplicates are
         // PCR copies and are removed; no trim or align preset.
         bs_capture: [deduplicate: true, trim: '', align: ''],
+        // Bisulfite amplicons: every read starts at a primer, so duplicates are kept.
+        // Trim the primers with params.trim_args. A panel covers few CpGs, so the
+        // genome-wide CpG gate does not apply.
+        bs_amplicon: [deduplicate: false, trim: '', align: '', qc: [min_cpgs_5x: 0]],
     ]
 }
 
