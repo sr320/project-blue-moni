@@ -6,7 +6,8 @@
 # folders exist on gannet and are served at `url_base`. The upload path works:
 # a file sent from klone by rsync over key-only SSH (BatchMode) to
 # `upload_target` was read back from `url_base` (docs/setup_gannet_klone.md,
-# step 3). NOT CHECKED YET: gannet's free space (PLAN.md §9, decision 1).
+# step 3). Free space: enough for the whole backlog, as the lab confirmed on
+# 2026-12-20 (PLAN.md §9, decision 1); no figure recorded.
 version: "0.2.0"
 host: gannet
 hostname: gannet.fish.washington.edu

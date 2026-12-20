@@ -128,9 +128,10 @@ def test_fetch_bundle_end_to_end(repo_root, tmp_path):
     assert (d / "tx2gene.tsv").read_text() == "XM_1.1\t1\nXM_2.1\t1\nXR_3.1\t2\n"
     assert prov["annotation_release_matches_registry"] is True
     assert prov["genome_length"] == 300
+    # chr1 (ACGT x 50: 200 bp, GC 0.5) is one island spanning the whole sequence, so no shores.
     assert prov["feature_counts"] == {"genes": 2, "exons": 4, "introns": 2, "promoters": 2, "intergenic": 4,
                                       "first_exons": 2, "first_introns": 2, "three_prime_flanks": 2,
-                                      "cpg_islands": 0, "cpg_shores": 0, "tiles": 2}
+                                      "cpg_islands": 1, "cpg_shores": 0, "tiles": 2}
     assert prov["annotated"] is True and set(prov["feature_rules"]) >= {"cpg_islands", "first_exons"}
     assert json.loads((d / "reference_provenance.json").read_text())["files"] == prov["files"]
     assert check_bundle(d) == []

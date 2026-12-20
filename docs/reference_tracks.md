@@ -26,11 +26,14 @@ holds:
 | `promoters` | GTF | TSS −1 kb to +500 bp, strand-aware |
 | `first_exons`, `first_introns` | GTF | the 5′-most exon of each transcript and the intron after it |
 | `three_prime_flanks` | GTF | 1 kb after each gene's TES |
-| `cpg_islands` | sequence | Takai & Jones (2002): 200 bp windows, GC ≥ 55 %, CpG o/e ≥ 0.65, merged, ≥ 500 bp |
+| `cpg_islands` | sequence | Gardiner-Garden & Frommer (1987): 200 bp windows, GC ≥ 50 %, CpG o/e ≥ 0.6, merged, ≥ 200 bp (PLAN.md decision 14) |
 | `cpg_shores` | sequence | 2 kb either side of each island, islands removed |
 | `tiles` | sequence | 1 kb from the start of every sequence |
 
 Grayling has no NCBI annotation, so its bundle has only the sequence tracks.
+When the island rules change, `whale refresh-genome-features --assembly <ACC>`
+recomputes islands and shores from the bundle's `genomic.fna` and updates its
+provenance; nothing is downloaded again, and the other tracks are kept.
 `reference_provenance.json` records every file's checksum and the rule it was
 made with, and `--check` verifies them.
 
@@ -77,12 +80,63 @@ rainbow trout and pike only, is not used for the same reason. Without
 `--rm_library`, `--rm_species <Dfam clade>` runs RepeatMasker against the
 Dfam families its container carries.
 
-Not yet confirmed on a real run:
-- Whether GenMap also counts reverse-complement occurrences. This decides
-  whether it double-counts against the G→A copy; check `genmap map --help`
-  on the first run and record the answer here.
-- The memory GenMap needs to index about 5.5 Gb of converted sequence. The
-  klone profile asks for 160 GB.
+### The first runs (klone, 2026-12-20)
+
+GenMap ran for the nine salmonid assemblies (pike is not needed: no study is
+aligned to it), mappability only, with repeats waiting on decision 13. Each
+run was one Nextflow driver with `-params-file` setting `run_repeats: false`
+(on the command line `false` arrived as a string, fixed since in
+`modules/common/flags.nf`).
+
+| | |
+|---|---|
+| GenMap per assembly | 1 h 21 min (grayling) to 2 h 58 min (whitefish), 16 CPUs |
+| Peak memory | 39–104 GiB, whitefish highest: the 160 GB request leaves room |
+| bedGraph | 4.4–7.2 GB compressed, about 120 million lines per GB |
+| `add-mappability` | 8–16 min and under 1 GB per assembly, reading the bedGraph as a stream |
+
+| Assembly | 1 kb tiles below 0.5 mappability |
+|---|---|
+| Chinook | 23.4 % |
+| Grayling | 26.1 % |
+| Rainbow trout | 29.1 % |
+| Brown trout | 29.4 % |
+| Coho | 29.7 % |
+| Arctic charr | 33.2 % |
+| Brook charr | 35.3 % |
+| Atlantic salmon | 36.7 % |
+| Lake whitefish | 42.4 % |
+
+GenMap counts reverse-complement occurrences unless given
+`--no-reverse-complement`, and the workflow does not pass it. The reverse
+complement of a k-mer of the C→T copy can match the G→A copy only at an
+inverted repeat, and Bismark also aligns reads to the G→A genome in reverse, so
+counting it approximates Bismark's search rather than double-counting. This is
+reasoned from the conversions, not tested against Bismark alignments.
+
+### CpG islands across the bundles
+
+With the 200 bp rule (PLAN.md decision 14), every annotated bundle has an
+island in 21–27 % of its promoters, against 2–3 % under Takai & Jones. Most
+islands are away from genes: 311,000–477,000 per salmonid genome and 140,565
+in pike, of which 4–5 % overlap a promoter. Six rules compared on four genomes
+(Atlantic salmon shown; rainbow trout, whitefish and pike behave alike):
+
+| Rule (min bp, GC, CpG o/e) | Islands | % of genome | TSSs with an island within 1 kb | Islands within 1 kb of a TSS |
+|---|---|---|---|---|
+| Takai & Jones (500, .55, .65) | 54,308 | 1.9 | 3.5 % | 2.8 % |
+| **Gardiner-Garden & Frommer (200, .50, .60)** | 374,666 | 7.3 | 30.3 % | 3.9 % |
+| 200, .55, .65 | 183,704 | 3.3 | 13.7 % | 3.4 % |
+| 300, .50, .60 | 229,122 | 6.1 | 20.5 % | 4.1 % |
+| 300, .55, .65 | 106,775 | 2.7 | 7.9 % | 3.2 % |
+| 400, .55, .65 | 81,102 | 2.3 | 5.9 % | 3.2 % |
+
+No rule makes islands more promoter-like, so the one finding the most
+promoters is kept. Islands stay provisional until repeats are masked, and
+promoter-island analyses use islands that overlap promoters. The caller drops a
+merged region whole when it fails the thresholds over its full length (Takai &
+Jones trim it instead); with the stricter thresholds that loses about half of
+the TSS islands whose windows pass.
 
 ## 3. The ortholog table: `workflows/orthologs`
 

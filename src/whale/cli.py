@@ -369,6 +369,34 @@ def add_repeats_cmd(assembly, rm_out, library):
         click.echo(f"  {k:16} {d['hits']:>10,} hits  {100 * d['bp'] / genome:5.1f}% of the genome")
 
 
+@main.command("refresh-genome-features")
+@click.option("--assembly", default=None, help="Default: the lead assembly.")
+def refresh_genome_features_cmd(assembly):
+    """Recompute features/cpg_islands.bed and cpg_shores.bed of a fetched bundle from its genomic.fna,
+    with the current island rules, and record them in its provenance; nothing is downloaded."""
+    from datetime import date
+
+    from whale.checksums import sha256_file
+    from whale.genome_features import GENOME_FEATURE_RULES, build_genome_features
+    from whale.reference import BUNDLER_VERSION, ReferenceError, add_tracks
+
+    record, dest, sizes = _bundle_for(assembly)
+    fasta = dest / "genomic.fna"
+    if not fasta.exists():
+        raise click.ClickException(f"{fasta} is missing; run `whale fetch-reference` first.")
+    feats = build_genome_features(fasta, sizes)
+    names = ("cpg_islands", "cpg_shores")
+    try:
+        add_tracks(dest, {f"{n}.bed": feats[n] for n in names}, derived_from="genomic.fna",
+                   source_sha256=sha256_file(fasta), rules={n: GENOME_FEATURE_RULES[n] for n in names},
+                   key="genome_features_refreshed", extra={"bundler_version": BUNDLER_VERSION,
+                                                           "date": date.today().isoformat()})
+    except ReferenceError as exc:
+        raise click.ClickException(str(exc)) from None
+    click.echo(f"{record['assembly_id']}: {len(feats['cpg_islands']):,} CpG islands, "
+               f"{len(feats['cpg_shores']):,} shore intervals")
+
+
 @main.command("add-mappability")
 @click.option("--assembly", default=None, help="Default: the lead assembly.")
 @click.option("--bedgraph", required=True, type=click.Path(exists=True, dir_okay=False),
