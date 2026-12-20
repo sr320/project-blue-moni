@@ -1,0 +1,48 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: DHANASIRI2024_LIPID_CHOLINE_CAECA_RRBS
+assembly: GCF_905237065.1
+date: '2026-12-20'
+decided_by: Steven Roberts
+library_type: directional
+bismark_mode_args: ''
+trim_args: --three_prime_clip_r1 1
+swap_mates: []
+overrides_suggestion: []
+note: Rerun with --three_prime_clip_r1 1 shows flat read ends (no further clipping suggested); this records the
+  clip the rerun was made with. Reads already start at the MspI site (CGG/TGG at position 1 in 100% of 200k reads),
+  so NuGEN diversity trimming is not needed. ~53% of reads align equally well to two places (salmonid duplication),
+  which is why unique mapping is ~41%.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR25207772
+  - SRR25207773
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: --three_prime_clip_r1 1
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: jovial_goldberg
+libraries:
+  SRR25207772:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 40.6%, non_directional 40.5%, pbat 4.4%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR25207773:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 42.1%, non_directional 42.1%, pbat 4.9%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []
