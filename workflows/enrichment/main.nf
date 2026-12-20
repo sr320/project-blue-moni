@@ -36,6 +36,7 @@ include { MARKDUP }            from '../../modules/enrichment/dedup.nf'
 include { ENRICHMENT_COUNT }   from '../../modules/enrichment/counts.nf'
 include { ENRICHMENT_QC_GATE } from '../../modules/enrichment/counts.nf'
 include { oneAssembly; assemblyOutdir } from '../../modules/common/species.nf'
+include { flag } from '../../modules/common/flags.nf'
 
 // Mirrors registry/controlled_vocabularies/assay_chemistry.yaml (tier: enrichment).
 def chemistries() {
@@ -165,7 +166,7 @@ workflow {
     MANIFEST(Channel.of(tuple(asm, genome_fasta, features, run_params)), versions_ch, samplesheet)
 
     onComplete:
-    if (workflow.success && params.record_status && !workflow.stubRun) {
+    if (workflow.success && flag('record_status') && !workflow.stubRun) {
         recordRun()
     }
 }

@@ -118,6 +118,12 @@ jobs:
           nextflow run workflows/reference -profile test -stub --genome_assembly TEST
           test -s results/test/reference_tracks/TEST/repeatmasker/TEST.rm.out.gz
           test -s results/test/reference_tracks/TEST/mappability/TEST.bs_mappability.bedgraph.gz
+          # On/off params given on the command line arrive as strings: "false" must mean off.
+          rm -rf results/test/reference_tracks
+          nextflow run workflows/reference -profile test -stub --genome_assembly TEST --run_repeats false
+          test ! -e results/test/reference_tracks/TEST/repeatmasker
+          test -s results/test/reference_tracks/TEST/mappability/TEST.bs_mappability.bedgraph.gz
+          ! nextflow run workflows/reference -profile test -stub --genome_assembly TEST --run_repeats maybe
           nextflow run workflows/orthologs -profile test -stub
           test -s results/test/orthologs/orthofinder/Results_stub/Species_Tree/SpeciesTree_rooted_node_labels.txt
       # Last: these runs replace the session that `nextflow log last` and -resume read.

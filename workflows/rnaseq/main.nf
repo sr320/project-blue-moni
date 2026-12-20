@@ -42,6 +42,7 @@ include { RNASEQ_QC }     from '../../modules/rnaseq/matrices.nf'
 include { MULTIQC }       from '../../modules/rnaseq/multiqc.nf'
 include { MANIFEST }      from '../../modules/rnaseq/manifest.nf'
 include { runAssemblies } from '../../modules/common/species.nf'
+include { flag } from '../../modules/common/flags.nf'
 
 def bundleDir(String asm) {
     return "${params.reference_dir}/${asm}"
@@ -214,7 +215,7 @@ workflow {
              versions_ch, samplesheet)
 
     onComplete:
-    if (workflow.success && params.record_status && !workflow.stubRun) {
+    if (workflow.success && flag('record_status') && !workflow.stubRun) {
         runAssemblies().each { asm -> recordRun(asm) }
     }
 }

@@ -26,6 +26,9 @@ stub:
 	nextflow run workflows/enrichment -profile test -stub --genome_assembly TEST
 	nextflow run workflows/enrichment -profile test -stub --genome_assembly TEST2
 	nextflow run workflows/reference -profile test -stub --genome_assembly TEST
+	rm -rf results/test/reference_tracks
+	nextflow run workflows/reference -profile test -stub --genome_assembly TEST --run_repeats false
+	test ! -e results/test/reference_tracks/TEST/repeatmasker
 	nextflow run workflows/orthologs -profile test -stub
 
 # Every real command, in Docker, on the simulated fixtures; then check the calls,
