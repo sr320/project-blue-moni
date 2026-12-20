@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 import yaml
@@ -65,11 +66,17 @@ def test_the_taxids_and_assemblies_are_written_only_in_their_own_files(real_conf
                "data/reference/snp_masks.yaml"}
     code = [f for f in _files() if f.startswith(("src/", "workflows/", "modules/", "schemas/", "site/", "config/"))
             and f not in holders and not f.startswith("site/data") and not f.startswith("site/genes/")]
-    names = [n for e in species.entries(REPO) for n in (e["key"], e["species"])]
+    keys = [e["key"] for e in species.entries(REPO)]
+    names = [e["species"] for e in species.entries(REPO)]
+    # A study's run config (config/<STUDY_ID>.config) names its species by key, as `whale start-study`
+    # writes it: that is how the run finds the assemblies. It may hold the key, never an assembly or name.
+    studies = {p.stem for p in (REPO / "registry" / "studies").glob("*.yaml")}
     hits = []
     for f in code:
         text = _text(REPO / f) or ""
-        hits += [f"{f}: {needle}" for needle in (*species.all_assemblies(REPO), *names) if needle in text]
+        run_config = f.startswith("config/") and f.endswith(".config") and Path(f).stem in studies
+        needles = (*species.all_assemblies(REPO), *names, *([] if run_config else keys))
+        hits += [f"{f}: {needle}" for needle in needles if needle in text]
     assert not hits, "\n".join(hits)
 
 
