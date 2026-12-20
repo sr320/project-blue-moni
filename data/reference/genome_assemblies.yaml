@@ -1,0 +1,79 @@
+# Reference assemblies every study is processed against (PLAN.md §4.1).
+#
+# A dataset is run on each assembly config/species.yaml lists for its species:
+# the `default: true` one leads for that species (dashboard, atlas, paper
+# replication), each `check: true` one is a second-assembly check. Results are
+# kept per assembly and never mixed; lift-over is never used. An entry with
+# neither flag only records an assembly some study's authors used.
+#
+# `annotation_release` must be the string in the GTF's `#!annotation-source`
+# header: `whale fetch-reference` checks it and refuses a bundle that does not
+# match. Accessions, taxids and release names are as NCBI Datasets reported
+# them on 2026-12-19. No bundle has been fetched or verified yet (Phase 2).
+# Thymallus thymallus has no RefSeq assembly and no NCBI annotation, so there
+# is no GTF for it: levels and tiles only (PLAN.md §9, decision 7).
+version: "0.2.0"
+assemblies:
+  - assembly_id: "Ssal_v3.1"
+    ncbi_assembly_accession: "GCF_905237065.1"
+    genbank_accession: "GCA_905237065.2"
+    species: "Salmo salar"
+    ncbi_taxid: 8030
+    annotation_release: "GCF_905237065.1-RS_2025_05"
+    default: true
+  - assembly_id: "USDA_OmykA_1.1"
+    ncbi_assembly_accession: "GCF_013265735.2"
+    genbank_accession: "GCA_013265735.3"
+    species: "Oncorhynchus mykiss"
+    ncbi_taxid: 8022
+    annotation_release: "NCBI Oncorhynchus mykiss Annotation Release 101"
+    default: true
+  - assembly_id: "Okis_V2"
+    ncbi_assembly_accession: "GCF_002021735.2"
+    genbank_accession: "GCA_002021735.2"
+    species: "Oncorhynchus kisutch"
+    ncbi_taxid: 8019
+    annotation_release: "GCF_002021735.2-RS_2025_07"
+    default: true
+  - assembly_id: "Otsh_v2.0"
+    ncbi_assembly_accession: "GCF_018296145.1"
+    genbank_accession: "GCA_018296145.1"
+    species: "Oncorhynchus tshawytscha"
+    ncbi_taxid: 74940
+    annotation_release: "NCBI Oncorhynchus tshawytscha Annotation Release 101"
+    default: true
+  - assembly_id: "fSalTru1.2"
+    ncbi_assembly_accession: "GCF_901001165.2"
+    genbank_accession: "GCA_901001165.2"
+    species: "Salmo trutta"
+    ncbi_taxid: 8032
+    annotation_release: "GCF_901001165.2-RS_2026_01"
+    default: true
+  - assembly_id: "ASM2944872v1"
+    ncbi_assembly_accession: "GCF_029448725.1"
+    genbank_accession: "GCA_029448725.1"
+    species: "Salvelinus fontinalis"
+    ncbi_taxid: 8038
+    annotation_release: "GCF_029448725.1-RS_2023_04"
+    default: true
+  - assembly_id: "SLU_Salpinus.1"
+    ncbi_assembly_accession: "GCF_045679555.1"
+    genbank_accession: "GCA_045679555.1"
+    species: "Salvelinus alpinus"
+    ncbi_taxid: 8036
+    annotation_release: "GCF_045679555.1-RS_2025_01"
+    default: true
+  - assembly_id: "ASM2061545v1"
+    ncbi_assembly_accession: "GCF_020615455.1"
+    genbank_accession: "GCA_020615455.1"
+    species: "Coregonus clupeaformis"
+    ncbi_taxid: 59861
+    annotation_release: "NCBI Coregonus clupeaformis Annotation Release 101"
+    default: true
+  - assembly_id: "fThyThy.pri.20220222"
+    ncbi_assembly_accession: "GCA_023634145.1"
+    genbank_accession: null
+    species: "Thymallus thymallus"
+    ncbi_taxid: 36185
+    annotation_release: null
+    default: true

@@ -1,0 +1,31 @@
+# The species file the tests read (tests/conftest.py), so they do not depend on
+# which species and assemblies config/species.yaml holds. Two species: one
+# with a lead and a check assembly, one with a lead only. The accessions are
+# made up.
+version: "0.2.0"
+resource: "Test Resource"
+repository: "example/test-resource"
+group: "Testidae"
+group_common_name: "test fishes"
+group_taxid: 1000
+
+species:
+  - key: "piscis_primus"
+    species: "Piscis primus"
+    common_name: "first fish"
+    ncbi_taxid: 1001
+    other_taxids: [1011]
+    deposited_names:
+      - "Piscis primus"
+      - "Piscis primus borealis"
+    assemblies:
+      - "GCF_100000001.1"
+      - "GCF_100000002.1"
+  - key: "piscis_secundus"
+    species: "Piscis secundus"
+    common_name: "second fish"
+    ncbi_taxid: 1002
+    deposited_names:
+      - "Piscis secundus"
+    assemblies:
+      - "GCF_200000001.1"

@@ -1,0 +1,19 @@
+# Where per-sample methylomes and other large outputs are kept (PLAN.md §6.2).
+# They are never committed; each study's methylome_manifest.tsv lists every
+# file's URL, SHA-256 and size under `url_base`.
+#
+# NOT CHECKED YET (2026-12-19): the directory below has not been created on
+# gannet, and its free space has not been looked at (PLAN.md §9, decision 1).
+# Before the first mirror or upload, create it and check from klone that a file
+# sent by rsync over key-only SSH (BatchMode) to `upload_target` can be read
+# back from `url_base`. Red Whale's directory beside it passed that check.
+version: "0.2.0"
+host: gannet
+hostname: gannet.fish.washington.edu
+path: /volume1/v1_web/project-blue-moni
+url_base: https://gannet.fish.washington.edu/v1_web/project-blue-moni
+upload_target: sr320@gannet.fish.washington.edu:/volume1/v1_web/project-blue-moni
+layout:
+  methylomes: "methylomes/<STUDY_ID>/<ASSEMBLY>/<sample_id>/"
+  references: "reference/<ASSEMBLY>/"
+  raw: "raw/<ACCESSION>/"   # FASTQ mirrored from NCBI/ENA; ledger raw/<ACCESSION>/mirror_manifest.tsv (docs/fastq_mirror.md)
