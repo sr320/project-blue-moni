@@ -589,7 +589,9 @@ def mirror(repo: Path, accessions: list[str], store, *, staging: Path, jobs: int
     Work is done per run. With source "ncbi", a run whose files are all missing
     is taken as one .sra from NCBI's S3 bucket (MD5-checked), converted with
     fasterq-dump and checked against ENA's read and base counts; if any of that
-    fails, or only some of a run's files are missing, its files come from ENA.
+    fails, its missing files come from ENA. A run with only some files missing
+    (one mate mirrored from ENA earlier, say) is also taken whole from NCBI, and
+    every mate replaced, so the mates of a pair always come from one source.
 
     Returns {"locked": bool, "plans", "mirrored": [...], "failed": [(what, reason)], "bytes": int,
     "sources": {"ncbi_sra": n, "ena": n}}.
@@ -622,7 +624,7 @@ def mirror(repo: Path, accessions: list[str], store, *, staging: Path, jobs: int
             for run, fs in todo_runs.items():
                 if budget is not None and budget <= 0:
                     break
-                tasks.append((p["accession"], run, fs, len(fs) == len(by_run[run])))
+                tasks.append((p["accession"], run, fs, by_run[run]))
                 if budget is not None:
                     budget -= sum(int(f["bytes"] or 0) for f in fs)
 
@@ -686,10 +688,13 @@ def mirror(repo: Path, accessions: list[str], store, *, staging: Path, jobs: int
                 shutil.rmtree(work, ignore_errors=True)
                 shutil.rmtree(tmp / run, ignore_errors=True)
 
-        def one_run(acc: str, run: str, fs: list[dict], whole: bool) -> list[tuple[str, int, str]]:
-            if source == "ncbi" and whole:
+        def one_run(acc: str, run: str, fs: list[dict], run_files: list[dict]) -> list[tuple[str, int, str]]:
+            if source == "ncbi":
+                if len(fs) < len(run_files):
+                    log(f"note {acc}/{run}: {len(run_files) - len(fs)} of its files already mirrored; "
+                        "taking the whole run from NCBI so its mates match")
                 try:
-                    return [(name, size, "ncbi_sra") for name, size in from_ncbi(acc, run, fs)]
+                    return [(name, size, "ncbi_sra") for name, size in from_ncbi(acc, run, run_files)]
                 except NcbiUnavailable as exc:
                     log(f"note {acc}/{run}: NCBI not used ({exc}); fetching from ENA")
             return [(f["file"], from_ena(acc, f), "ena") for f in fs]

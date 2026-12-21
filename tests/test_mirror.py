@@ -452,6 +452,42 @@ def test_ncbi_read_count_mismatch_falls_back(repo, ncbi, ena, tmp_path):
     assert LocalStore(tmp_path / "host").read_ledger(ACC)["SRR1_2.fastq.gz"]["source"] == "fastq_ftp"
 
 
+def test_ncbi_takes_a_half_mirrored_run_whole(repo, ncbi, ena, tmp_path):
+    """One mate mirrored from ENA earlier, the other missing: both come from NCBI, so a pair is never
+    one ENA file and one converted file."""
+    ncbi.missing = {"SRR1", "SRR2"}
+    first = _run(repo, tmp_path, source="ncbi")
+    assert first["sources"] == {"ncbi_sra": 0, "ena": 4}
+    store = LocalStore(tmp_path / "host")
+    (tmp_path / "host/raw" / ACC / "SRR1_2.fastq.gz").unlink()
+    store.write_ledger(ACC, {k: v for k, v in store.read_ledger(ACC).items() if k != "SRR1_2.fastq.gz"},
+                       tmp_path / "staging")
+
+    ncbi.missing = set()
+    ena.requests.clear()
+    res = _run(repo, tmp_path, source="ncbi")
+    assert res["failed"] == [] and res["sources"] == {"ncbi_sra": 2, "ena": 0}
+    assert sorted(res["mirrored"]) == [f"{ACC}/SRR1_1.fastq.gz", f"{ACC}/SRR1_2.fastq.gz"]
+    assert [n for n, _ in ena.requests] == ["SRR1.sra"]
+    ledger = store.read_ledger(ACC)
+    assert ledger["SRR1_1.fastq.gz"]["source"] == ledger["SRR1_2.fastq.gz"]["source"] == "ncbi_sra"
+    assert ledger["SRR2_1.fastq.gz"]["source"] == "fastq_ftp"
+    host = tmp_path / "host/raw" / ACC
+    assert gzip.decompress((host / "SRR1_1.fastq.gz").read_bytes()) == _fq("SRR1", 1)
+
+
+def test_half_mirrored_run_falls_back_to_ena_for_the_missing_file(repo, ncbi, ena, tmp_path):
+    ncbi.missing = {"SRR1", "SRR2"}
+    _run(repo, tmp_path, source="ncbi")
+    store = LocalStore(tmp_path / "host")
+    (tmp_path / "host/raw" / ACC / "SRR1_2.fastq.gz").unlink()
+    store.write_ledger(ACC, {k: v for k, v in store.read_ledger(ACC).items() if k != "SRR1_2.fastq.gz"},
+                       tmp_path / "staging")
+    res = _run(repo, tmp_path, source="ncbi")
+    assert res["mirrored"] == [f"{ACC}/SRR1_2.fastq.gz"] and res["sources"] == {"ncbi_sra": 0, "ena": 1}
+    assert store.read_ledger(ACC)["SRR1_1.fastq.gz"]["source"] == "fastq_ftp"
+
+
 def _report_with(monkeypatch, ena, **fields):
     report = ena.report
 
