@@ -338,6 +338,17 @@ def _urlopen(req):
     return urllib.request.urlopen(req, timeout=TIMEOUT)  # noqa: S310 - ENA URLs from ENA's report
 
 
+def _content_range(resp) -> str | None:
+    headers = getattr(resp, "headers", None)
+    return headers.get("Content-Range") if headers is not None else None
+
+
+def _resumes_at(resp, offset: int) -> bool:
+    """A 206 reply starts at offset, by its Content-Range (taken on trust when it sends none)."""
+    rng = _content_range(resp)
+    return rng is None or rng.strip().startswith(f"bytes {offset}-")
+
+
 def download(url: str, dest: Path, *, expected_bytes: int | None = None,
              throttle: Throttle | None = None, opener=None) -> str:
     """Fetch url to dest via dest.part, resuming a partial file; return the MD5 of what was written.
@@ -345,7 +356,7 @@ def download(url: str, dest: Path, *, expected_bytes: int | None = None,
     Network errors are retried with back-off, each time resuming where the
     partial file ends, and so is a response that ends early without an error
     (when the size is known). A server that ignores the Range header restarts
-    the file.
+    the file, and so does a 206 reply whose Content-Range starts at another byte.
     """
     part = dest.with_name(dest.name + ".part")
     if part.exists() and expected_bytes is not None and part.stat().st_size > expected_bytes:
@@ -366,6 +377,11 @@ def download(url: str, dest: Path, *, expected_bytes: int | None = None,
                 status = getattr(resp, "status", 200)
                 if have and status != 206:
                     have, h = 0, hashlib.md5()
+                if have and not _resumes_at(resp, have):
+                    # Appending a range that starts elsewhere would give a file of the right size
+                    # with the wrong bytes. Start the file again on the next attempt.
+                    part.unlink(missing_ok=True)
+                    raise ConnectionError(f"asked to resume at byte {have:,}, got {_content_range(resp)!r}")
                 with open(part, "ab" if have else "wb") as out:
                     for chunk in iter(lambda: resp.read(CHUNK), b""):
                         out.write(chunk)
@@ -548,7 +564,12 @@ def convert_sra(sra: Path, outdir: Path, files: list[dict], *, tools: dict, thre
     want_reads, want_bases = files[0].get("read_count"), files[0].get("base_count")
     if paired and counts[0][0] != counts[1][0]:
         raise NcbiUnavailable(f"mates differ: {counts[0][0]} vs {counts[1][0]} reads")
-    if want_reads and spots != int(want_reads):
+    # ENA counts each mate as a read for some paired runs (those submitted to ENA: ERR runs), so its
+    # read_count is every read, about twice the spots; base_count counts every base either way.
+    # Accept that count only when the bases agree exactly.
+    reads = sum(c for c, _ in counts) + extra[0]
+    per_mate = paired and want_reads and int(want_reads) == reads and want_bases and bases == int(want_bases)
+    if want_reads and spots != int(want_reads) and not per_mate:
         raise NcbiUnavailable(f"{spots} spots, ENA reports {want_reads}")
     if want_bases and bases != int(want_bases):
         raise NcbiUnavailable(f"{bases} bases, ENA reports {want_bases}")
