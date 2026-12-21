@@ -48,6 +48,7 @@ class FakeENA:
         self.cut_once: set[str] = set()     # fail these mid-stream once
         self.short_once: set[str] = set()   # end these early once, without an error
         self.corrupt: set[str] = set()      # serve wrong bytes every time
+        self.bad_range_once: set[str] = set()  # answer one resume with a 206 from byte 0
         self.ignore_range = False
         self.requests: list[tuple[str, str]] = []
 
@@ -77,21 +78,27 @@ class FakeENA:
         if name not in self.files:
             raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
         body = b"x" * len(self.files[name]) if name in self.corrupt else self.files[name]
-        status = 200
+        status, headers, size = 200, {}, len(body)
         if rng and not self.ignore_range:
-            body, status = body[int(rng.removeprefix("bytes=").rstrip("-")):], 206
+            start = int(rng.removeprefix("bytes=").rstrip("-"))
+            if name in self.bad_range_once:
+                self.bad_range_once.discard(name)
+                start = 0
+            body, status = body[start:], 206
+            headers = {"Content-Range": f"bytes {start}-{size - 1}/{size}"}
         if name in self.cut_once:
             self.cut_once.discard(name)
-            return _Resp(body[: len(body) // 3], status, fail=True)
+            return _Resp(body[: len(body) // 3], status, fail=True, headers=headers)
         if name in self.short_once:
             self.short_once.discard(name)
-            return _Resp(body[: len(body) // 3], status)
-        return _Resp(body, status)
+            return _Resp(body[: len(body) // 3], status, headers=headers)
+        return _Resp(body, status, headers=headers)
 
 
 class _Resp:
-    def __init__(self, body, status, fail=False):
+    def __init__(self, body, status, fail=False, headers=None):
         self.buf, self.status, self.fail = io.BytesIO(body), status, fail
+        self.headers = headers or {}
 
     def read(self, n):
         chunk = self.buf.read(min(n, 700))
@@ -211,6 +218,18 @@ def test_partial_file_from_earlier_run_resumes(ena, tmp_path):
     dest.with_name(name + ".part").write_bytes(ena.files[name][:1000])
     assert download(f"https://{BASE}/SRR1/{name}", dest) == ena.md5(name)
     assert dest.read_bytes() == ena.files[name]
+
+
+def test_resume_at_the_wrong_offset_starts_again(ena, tmp_path):
+    """A 206 that starts at another byte than asked is not appended: the file would be the right
+    size with the wrong bytes (seen from klone through its proxy)."""
+    name = "SRR1_1.fastq.gz"
+    ena.short_once, ena.bad_range_once = {name}, {name}
+    dest = tmp_path / name
+    md5 = download(f"https://{BASE}/SRR1/{name}", dest, expected_bytes=len(ena.files[name]))
+    assert md5 == ena.md5(name) and dest.read_bytes() == ena.files[name]
+    third = len(ena.files[name]) // 3
+    assert ena.requests == [(name, ""), (name, f"bytes={third}-"), (name, "")]
 
 
 def test_md5_mismatch_is_not_mirrored(repo, ena, tmp_path):
@@ -431,6 +450,31 @@ def test_ncbi_read_count_mismatch_falls_back(repo, ncbi, ena, tmp_path):
     res = _run(repo, tmp_path, source="ncbi")
     assert res["sources"] == {"ncbi_sra": 2, "ena": 2}
     assert LocalStore(tmp_path / "host").read_ledger(ACC)["SRR1_2.fastq.gz"]["source"] == "fastq_ftp"
+
+
+def _report_with(monkeypatch, ena, **fields):
+    report = ena.report
+
+    def changed(acc):
+        rows = report(acc)
+        for r in rows:
+            r.update(fields)
+        return rows
+    monkeypatch.setattr(mirror_mod, "fetch_run_report", changed)
+
+
+def test_ncbi_accepts_ena_counting_each_mate(repo, ncbi, ena, tmp_path, monkeypatch):
+    """ENA's read_count counts both mates for runs submitted to ENA; the bases still have to agree."""
+    _report_with(monkeypatch, ena, read_count="1000")
+    res = _run(repo, tmp_path, source="ncbi")
+    assert res["failed"] == [] and res["sources"] == {"ncbi_sra": 4, "ena": 0}
+
+
+def test_ncbi_per_mate_count_needs_the_bases_to_agree(repo, ncbi, ena, tmp_path, monkeypatch):
+    _report_with(monkeypatch, ena, read_count="1000", base_count="4004")
+    assert _run(repo, tmp_path, source="ncbi")["sources"] == {"ncbi_sra": 0, "ena": 4}
+    _report_with(monkeypatch, ena, read_count="1000", base_count="")
+    assert _run(repo, tmp_path / "again", source="ncbi")["sources"] == {"ncbi_sra": 0, "ena": 4}
 
 
 def test_ncbi_unpaired_leftover_counts_then_is_dropped(repo, ncbi, ena, tmp_path, monkeypatch):
