@@ -57,7 +57,16 @@ def chemistries() {
         wgbs : [deduplicate: true,  trim: '',       align: ''],
         emseq: [deduplicate: true,  trim: '',       align: ''],
         pbat : [deduplicate: true,  trim: '',       align: '--pbat'],
-        rrbs : [deduplicate: false, trim: '--rrbs', align: '', ignore_r2: 0],
+        // RRBS: MspI fragments only, so the CpGs a library can cover are fixed by
+        // its size selection, and depth past saturation adds none. A narrowly
+        // size-selected library holds ~1.2 million CpGs and covers >80% of
+        // them at 5x, short of the 1 million whole-genome default however deep
+        // it is sequenced. A failed library is shallow as well as narrow.
+        // PROVISIONAL: set 2026-12-22 after six studies (112 libraries:
+        // 0.62-2.2 million CpGs at 5x; 1 million failed 31 of the 51 libraries
+        // of the three studies sequenced at 28-30x, all saturated). Review as
+        // more RRBS studies run.
+        rrbs : [deduplicate: false, trim: '--rrbs', align: '', ignore_r2: 0, qc: [min_cpgs_5x: 500000]],
         // epiGBS: AseI/NsiI digest, not MspI, so no --rrbs end-trimming; duplicates kept.
         // Reduced representation reads only next to the cut sites, so far fewer
         // CpGs reach 5x than in whole-genome data. PROVISIONAL: set 2026-12-07
