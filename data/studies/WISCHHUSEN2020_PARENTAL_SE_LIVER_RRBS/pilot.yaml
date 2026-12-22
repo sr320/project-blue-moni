@@ -1,0 +1,47 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS
+assembly: GCF_013265735.2
+date: '2026-12-21'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3 --three_prime_clip_r1 2
+swap_mates: []
+overrides_suggestion: []
+note: First pilot (kept as run1-unclipped) showed raised CHH at the first 1-3 read bases (up to 22% at base 1 against
+  ~1% mid-read) and a CpG dip at bases 50-51; the rerun with --clip_r1 3 --three_prime_clip_r1 2 has flat read ends.
+  Deposited reads are 51 bp.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR11657864
+  - SRR11657865
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: --clip_r1 3 --three_prime_clip_r1 2
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: amazing_brazil
+libraries:
+  SRR11657864:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 49.3%, non_directional 48.5%, pbat 9.0%'
+    - 1.7% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR11657865:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 50.4%, non_directional 49.2%, pbat 8.5%'
+    - 1.6% of non-directional alignments on complementary strands
+    biased_ends: []
