@@ -1,0 +1,125 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: SAITO2022_MICRONUTRIENT_GONAD_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: distraught_pare
+commit: f9f2e86f5cbafe24f6db4afc0c897b9cb5f90d7c
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 18
+passed: 18
+failed: []
+qc:
+  mapping_pct:
+    n: 18
+    median: 43.8
+    mean: 43.52
+    min: 41.8
+    max: 44.5
+    sd: 0.78
+  duplication_pct: null
+  conversion_pct:
+    n: 18
+    median: 99.2
+    mean: 99.21
+    min: 99.17
+    max: 99.25
+    sd: 0.02
+  cpgs_5x:
+    n: 18
+    median: 953514.5
+    mean: 953263.11
+    min: 618155.0
+    max: 1170044.0
+    sd: 128019.17
+  mean_depth:
+    n: 18
+    median: 29.1
+    mean: 29.38
+    min: 24.04
+    max: 42.41
+    sd: 4.46
+cpg_methylation_pct:
+  n: 18
+  median: 82.23
+  mean: 82.13
+  min: 80.45
+  max: 82.95
+  sd: 0.6
+by_factor:
+- factor_id: diet
+  column: diet
+  reference_level: L1
+  levels:
+  - level: L1
+    n: 6
+    median: 82.36
+    mean: 82.48
+    min: 82.12
+    max: 82.95
+    sd: 0.37
+  - level: L2
+    n: 6
+    median: 82.13
+    mean: 82.16
+    min: 81.61
+    max: 82.73
+    sd: 0.41
+  - level: L3
+    n: 6
+    median: 81.92
+    mean: 81.76
+    min: 80.45
+    max: 82.66
+    sd: 0.79
+by_condition:
+- condition: L1
+  n: 6
+  median: 82.36
+  mean: 82.48
+  min: 82.12
+  max: 82.95
+  sd: 0.37
+- condition: L2
+  n: 6
+  median: 82.13
+  mean: 82.16
+  min: 81.61
+  max: 82.73
+  sd: 0.41
+- condition: L3
+  n: 6
+  median: 81.92
+  mean: 81.76
+  min: 80.45
+  max: 82.66
+  sd: 0.79
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 17024
+    meth_pct:
+      n: 17024
+      median: 86.58
+      mean: 79.72
+      min: 0.0
+      max: 98.95
+      sd: 19.72
+    methylated_ge_50pct: 15568
+  promoter:
+    covered_in_all: 882
+    meth_pct:
+      n: 882
+      median: 1.85
+      mean: 24.5
+      min: 0.0
+      max: 98.64
+      sd: 36.11
+    methylated_ge_50pct: 215
+methylomes:
+  files: 90
+  bytes: 210197738
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/SAITO2022_MICRONUTRIENT_GONAD_RRBS/GCF_905237065.1/
