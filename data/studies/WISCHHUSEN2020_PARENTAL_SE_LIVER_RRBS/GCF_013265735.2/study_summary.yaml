@@ -1,0 +1,125 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: tender_wilson
+commit: 873eeb784e0bc2e10021f2a0ee2cda75745840fe
+genome_assembly: GCF_013265735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 12
+passed: 12
+failed: []
+qc:
+  mapping_pct:
+    n: 12
+    median: 49.75
+    mean: 49.89
+    min: 48.0
+    max: 52.1
+    sd: 1.49
+  duplication_pct: null
+  conversion_pct:
+    n: 12
+    median: 98.95
+    mean: 98.93
+    min: 98.77
+    max: 98.99
+    sd: 0.06
+  cpgs_5x:
+    n: 12
+    median: 955511.5
+    mean: 979868.42
+    min: 690652.0
+    max: 1477457.0
+    sd: 223913.64
+  mean_depth:
+    n: 12
+    median: 29.55
+    mean: 28.69
+    min: 20.41
+    max: 37.98
+    sd: 4.58
+cpg_methylation_pct:
+  n: 12
+  median: 80.19
+  mean: 80.08
+  min: 78.38
+  max: 81.1
+  sd: 0.73
+by_factor:
+- factor_id: diet
+  column: diet
+  reference_level: NC
+  levels:
+  - level: NC
+    n: 4
+    median: 80.19
+    mean: 80.31
+    min: 79.82
+    max: 81.02
+    sd: 0.51
+  - level: SS
+    n: 4
+    median: 79.95
+    mean: 79.89
+    min: 79.33
+    max: 80.32
+    sd: 0.44
+  - level: SO
+    n: 4
+    median: 80.36
+    mean: 80.05
+    min: 78.38
+    max: 81.1
+    sd: 1.17
+by_condition:
+- condition: NC
+  n: 4
+  median: 80.19
+  mean: 80.31
+  min: 79.82
+  max: 81.02
+  sd: 0.51
+- condition: SO
+  n: 4
+  median: 80.36
+  mean: 80.05
+  min: 78.38
+  max: 81.1
+  sd: 1.17
+- condition: SS
+  n: 4
+  median: 79.95
+  mean: 79.89
+  min: 79.33
+  max: 80.32
+  sd: 0.44
+genes:
+  universe: 72772
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 18294
+    meth_pct:
+      n: 18294
+      median: 86.53
+      mean: 78.93
+      min: 0.05
+      max: 98.77
+      sd: 20.37
+    methylated_ge_50pct: 16609
+  promoter:
+    covered_in_all: 1223
+    meth_pct:
+      n: 1223
+      median: 2.32
+      mean: 24.68
+      min: 0.0
+      max: 98.3
+      sd: 36.45
+    methylated_ge_50pct: 303
+methylomes:
+  files: 60
+  bytes: 145975463
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS/GCF_013265735.2/
