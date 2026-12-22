@@ -1,0 +1,13 @@
+sample_id	run_accession	fastq_1	fastq_2	library_id	label	sample_accession	sample_alias	condition	diet	fish	library_strategy	library_layout	instrument_model	read_count
+SRR11657864	SRR11657864	SRR11657864.fastq.gz		SRX8218801	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL10	SAMN14783909	PSL10	SO	SO	PSL10	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	81182143
+SRR11657865	SRR11657865	SRR11657865.fastq.gz		SRX8218800	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL9	SAMN14783908	PSL9	SO	SO	PSL9	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	76132782
+SRR11657866	SRR11657866	SRR11657866.fastq.gz		SRX8218799	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL8	SAMN14783907	PSL8	SO	SO	PSL8	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	56246481
+SRR11657867	SRR11657867	SRR11657867.fastq.gz		SRX8218798	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL7	SAMN14783906	PSL7	SS	SS	PSL7	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	68777605
+SRR11657868	SRR11657868	SRR11657868.fastq.gz		SRX8218797	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL6	SAMN14783905	PSL6	SS	SS	PSL6	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	45961260
+SRR11657869	SRR11657869	SRR11657869.fastq.gz		SRX8218796	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL5	SAMN14783904	PSL5	SS	SS	PSL5	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	60651044
+SRR11657870	SRR11657870	SRR11657870.fastq.gz		SRX8218795	Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL4	SAMN14783903	PSL4	NC	NC	PSL4	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	65140804
+SRR11657871	SRR11657871	SRR11657871.fastq.gz		SRX8218794	Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL3	SAMN14783902	PSL3	NC	NC	PSL3	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	56111353
+SRR11657872	SRR11657872	SRR11657872.fastq.gz		SRX8218793	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL12	SAMN14783911	PSL12	SS	SS	PSL12	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	73867618
+SRR11657873	SRR11657873	SRR11657873.fastq.gz		SRX8218792	Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL11	SAMN14783910	PSL11	SO	SO	PSL11	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	58890418
+SRR11657874	SRR11657874	SRR11657874.fastq.gz		SRX8218791	Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL2	SAMN14783901	PSL2	NC	NC	PSL2	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	40153213
+SRR11657875	SRR11657875	SRR11657875.fastq.gz		SRX8218790	Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL1	SAMN14783900	PSL1	NC	NC	PSL1	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	55562747

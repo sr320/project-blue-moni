@@ -1,0 +1,13 @@
+run_accession	mate	file	url	md5	bytes	source
+SRR11657864	1	SRR11657864.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/064/SRR11657864/SRR11657864.fastq.gz	ef23b603399712f123a1f74eb5aa0623	2354111232	fastq_ftp
+SRR11657865	1	SRR11657865.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/065/SRR11657865/SRR11657865.fastq.gz	0d35fd07948c7406e21c1446f6fffd69	2205474607	fastq_ftp
+SRR11657866	1	SRR11657866.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/066/SRR11657866/SRR11657866.fastq.gz	dc9b626d937c521b330c4ed4b0b3f339	1614603005	fastq_ftp
+SRR11657867	1	SRR11657867.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/067/SRR11657867/SRR11657867.fastq.gz	4ae41990ac137cddb6e25fc54ad71661	1961164374	fastq_ftp
+SRR11657868	1	SRR11657868.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/068/SRR11657868/SRR11657868.fastq.gz	4573f814e96d62330cea095d778b019c	1325206037	fastq_ftp
+SRR11657869	1	SRR11657869.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/069/SRR11657869/SRR11657869.fastq.gz	d122296286c5db75d43f3913f9dec668	1736138383	fastq_ftp
+SRR11657870	1	SRR11657870.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/070/SRR11657870/SRR11657870.fastq.gz	d0ff933e8f95d1f655201addb107eca2	1868782388	fastq_ftp
+SRR11657871	1	SRR11657871.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/071/SRR11657871/SRR11657871.fastq.gz	7c136f97c16345f354c16d2e60055668	1639416701	fastq_ftp
+SRR11657872	1	SRR11657872.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/072/SRR11657872/SRR11657872.fastq.gz	697d4f168975e8e64518a060249a7ef9	2167252864	fastq_ftp
+SRR11657873	1	SRR11657873.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/073/SRR11657873/SRR11657873.fastq.gz	7a3f472f81aa4e403b40d6668f13a731	1708672422	fastq_ftp
+SRR11657874	1	SRR11657874.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/074/SRR11657874/SRR11657874.fastq.gz	c49419ef9a1ef4f436a9e66a05a06dd7	1175209357	fastq_ftp
+SRR11657875	1	SRR11657875.fastq.gz	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR116/075/SRR11657875/SRR11657875.fastq.gz	92b107f8553471be48ea9507e0a092c3	1625683832	fastq_ftp
