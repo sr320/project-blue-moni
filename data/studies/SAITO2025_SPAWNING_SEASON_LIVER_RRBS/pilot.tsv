@@ -1,0 +1,7 @@
+sample_id	mode	pairs_or_reads	mapping_pct	aligned	pct_original_strands	pct_complementary_strands	cpg_meth_pct	chg_meth_pct	chh_meth_pct
+SRR12115357	directional	999732	45.3	453045	100.0	0.0	81.9	1.0	0.9
+SRR12115357	non_directional	999732	45.0	449428	99.25	0.75	81.9	1.1	2.2
+SRR12115357	pbat	999732	8.1	80603	0.0	100.0	96.5	87.8	72.1
+SRR12115358	directional	999675	45.3	453148	100.0	0.0	81.3	1.0	0.9
+SRR12115358	non_directional	999675	44.8	447822	99.16	0.84	81.3	1.1	2.5
+SRR12115358	pbat	999675	8.6	85903	0.0	100.0	96.4	85.8	70.1
