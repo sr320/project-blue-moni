@@ -17,7 +17,7 @@ species: Oncorhynchus mykiss
 population: NCCCWA (USDA-ARS) breeding program families
 original_assembly: null
 chemistry: rrbs
-library_layout: paired
+library_layout: single
 platform: NextSeq 500
 samples:
   n_runs: 17
@@ -39,7 +39,15 @@ paired_rnaseq:
 themes:
 - transgenerational
 - nutrition
-factors: []
+factors:
+- factor_id: choline
+  factor_original: 'broodstock fed Low (2065 ppm), Medium (5657 ppm) or High (9248 ppm) choline from 18 months post-hatch to spawning; offspring whole sac-fry at hatch (titles High/Medium/Low choline)'
+  factor_standardized: transgenerational
+  levels:
+  - Low
+  - Medium
+  - High
+  reference_level: Low
 goals:
 - 1
 - 2

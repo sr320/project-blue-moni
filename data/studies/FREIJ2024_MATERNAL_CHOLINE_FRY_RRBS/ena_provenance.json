@@ -1,0 +1,71 @@
+{
+  "study_id": "FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS",
+  "bioproject": "PRJNA1120077",
+  "date_generated": "2026-12-21",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1120077&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "choline"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 17
+  },
+  "n_runs": 17,
+  "n_libraries": 17,
+  "n_biosamples": 17,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "NextSeq 500"
+  ],
+  "group_sizes_runs": {
+    "High": 6,
+    "Low": 5,
+    "Medium": 6
+  },
+  "group_sizes_libraries": {
+    "High": 6,
+    "Low": 5,
+    "Medium": 6
+  },
+  "min_group_libraries": 5,
+  "total_fastq_bytes": 31711143627,
+  "fastq_sources": {
+    "fastq_ftp": 17,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS/samplesheet.tsv": "2cbd5eb71e295b5e1b3c992dedb74562183edc00343166beebe46721b01a8c72",
+    "data/studies/FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS/fastq_manifest.tsv": "f741c4b086296a83e09bf393ee54f813cd040939e6e76d768aafbaeaa5dc6630"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Whole sac-fry, (?P<choline>High|Medium|Low) choline, Family (?P<family>[A-Z]), Sire (?P<sire>[0-9]+),.*$",
+    "labels": {
+      "SRR29283739": "NextSeq 500 sequencing: GSM8306055: Whole sac-fry, Low choline, Family E, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283740": "NextSeq 500 sequencing: GSM8306054: Whole sac-fry, Low choline, Family E, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283741": "NextSeq 500 sequencing: GSM8306053: Whole sac-fry, Medium choline, Family B, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283742": "NextSeq 500 sequencing: GSM8306052: Whole sac-fry, High choline, Family A, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283743": "NextSeq 500 sequencing: GSM8306051: Whole sac-fry, Medium choline, Family A, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283744": "NextSeq 500 sequencing: GSM8306050: Whole sac-fry, Low choline, Family A, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283745": "NextSeq 500 sequencing: GSM8306049: Whole sac-fry, High choline, Family E, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283746": "NextSeq 500 sequencing: GSM8306048: Whole sac-fry, Medium choline, Family E, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283747": "NextSeq 500 sequencing: GSM8306047: Whole sac-fry, Medium choline, Family E, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283748": "NextSeq 500 sequencing: GSM8306046: Whole sac-fry, High choline, Family B, Sire 2, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283749": "NextSeq 500 sequencing: GSM8306045: Whole sac-fry, Low choline, Family B, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283750": "NextSeq 500 sequencing: GSM8306044: Whole sac-fry, High choline, Family E, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283751": "NextSeq 500 sequencing: GSM8306043: Whole sac-fry, Medium choline, Family B, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283752": "NextSeq 500 sequencing: GSM8306042: Whole sac-fry, High choline, Family A, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283753": "NextSeq 500 sequencing: GSM8306041: Whole sac-fry, Medium choline, Family A, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283754": "NextSeq 500 sequencing: GSM8306040: Whole sac-fry, Low choline, Family A, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq",
+      "SRR29283755": "NextSeq 500 sequencing: GSM8306039: Whole sac-fry, High choline, Family B, Sire 1, 0-days post-hatch BS Oncorhynchus mykiss Bisulfite-Seq"
+    }
+  }
+}
