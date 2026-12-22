@@ -3,7 +3,7 @@
 study_id: WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS
 accession: PRJNA629594
 part: null
-stage: registered
+stage: fastq_staged
 profile: klone
 machine: klone
 claimed_by: STEVEN
@@ -16,6 +16,10 @@ history:
   machine: klone
   note: null
 - stage: registered
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: fastq_staged
   date: '2026-12-22'
   machine: klone
   note: null
