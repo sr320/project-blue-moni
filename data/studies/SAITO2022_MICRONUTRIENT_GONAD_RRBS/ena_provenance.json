@@ -1,0 +1,72 @@
+{
+  "study_id": "SAITO2022_MICRONUTRIENT_GONAD_RRBS",
+  "bioproject": "PRJNA680423",
+  "date_generated": "2026-12-21",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA680423&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 18
+  },
+  "n_runs": 18,
+  "n_libraries": 18,
+  "n_biosamples": 18,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6
+  },
+  "group_sizes_libraries": {
+    "L1": 6,
+    "L2": 6,
+    "L3": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 32851214042,
+  "fastq_sources": {
+    "fastq_ftp": 18,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SAITO2022_MICRONUTRIENT_GONAD_RRBS/samplesheet.tsv": "8f1c2980d1ac0024b207b70d2caa2f1f8c75cd69b9c378a646146e3fbbfe95d3",
+    "data/studies/SAITO2022_MICRONUTRIENT_GONAD_RRBS/fastq_manifest.tsv": "43c7c1fe0c0aabe04472763d4b0881cddf329fcc280fe8fffe9f32c7a86d537d"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Salmon Gonad (?P<diet>L[123])diet (?P<sex>Female|Male) (?P<fish>G[0-9]+)$",
+    "labels": {
+      "SRR13123631": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G18",
+      "SRR13123632": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G41",
+      "SRR13123633": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G19",
+      "SRR13123634": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G42",
+      "SRR13123635": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G37",
+      "SRR13123636": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G26",
+      "SRR13123637": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G17",
+      "SRR13123638": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G40",
+      "SRR13123639": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G11",
+      "SRR13123640": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G24",
+      "SRR13123641": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G8",
+      "SRR13123642": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G31",
+      "SRR13123643": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G2",
+      "SRR13123644": "Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G1",
+      "SRR13123645": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G43",
+      "SRR13123646": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G28",
+      "SRR13123647": "Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G27",
+      "SRR13123648": "Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G25"
+    }
+  }
+}

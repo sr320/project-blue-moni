@@ -1,0 +1,19 @@
+sample_id	run_accession	fastq_1	fastq_2	library_id	label	sample_accession	sample_alias	condition	diet	sex	fish	library_strategy	library_layout	instrument_model	read_count
+SRR13123631	SRR13123631	SRR13123631.fastq.gz		SRX9565673	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G18	SAMN16879290	G18	L2	L2	Male	G18	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	56177214
+SRR13123632	SRR13123632	SRR13123632.fastq.gz		SRX9565672	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G41	SAMN16879289	G41	L1	L1	Male	G41	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	60983466
+SRR13123633	SRR13123633	SRR13123633.fastq.gz		SRX9565671	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G19	SAMN16879288	G19	L2	L2	Female	G19	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	68047324
+SRR13123634	SRR13123634	SRR13123634.fastq.gz		SRX9565670	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G42	SAMN16879287	G42	L1	L1	Female	G42	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	56515033
+SRR13123635	SRR13123635	SRR13123635.fastq.gz		SRX9565669	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G37	SAMN16879286	G37	L3	L3	Female	G37	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	56764573
+SRR13123636	SRR13123636	SRR13123636.fastq.gz		SRX9565668	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G26	SAMN16879285	G26	L3	L3	Male	G26	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	59683364
+SRR13123637	SRR13123637	SRR13123637.fastq.gz		SRX9565667	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G17	SAMN16879284	G17	L2	L2	Female	G17	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	81747324
+SRR13123638	SRR13123638	SRR13123638.fastq.gz		SRX9565666	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G40	SAMN16879283	G40	L3	L3	Male	G40	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	63985797
+SRR13123639	SRR13123639	SRR13123639.fastq.gz		SRX9565665	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G11	SAMN16879298	G11	L1	L1	Male	G11	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	63055747
+SRR13123640	SRR13123640	SRR13123640.fastq.gz		SRX9565664	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Male G24	SAMN16879297	G24	L1	L1	Male	G24	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	62996220
+SRR13123641	SRR13123641	SRR13123641.fastq.gz		SRX9565663	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G8	SAMN16879296	G8	L3	L3	Female	G8	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	53436323
+SRR13123642	SRR13123642	SRR13123642.fastq.gz		SRX9565662	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G31	SAMN16879295	G31	L2	L2	Male	G31	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	64840528
+SRR13123643	SRR13123643	SRR13123643.fastq.gz		SRX9565661	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Female G2	SAMN16879294	G2	L2	L2	Female	G2	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	72767434
+SRR13123644	SRR13123644	SRR13123644.fastq.gz		SRX9565660	Illumina HiSeq 3000 sequencing: Salmon Gonad L2diet Male G1	SAMN16879293	G1	L2	L2	Male	G1	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	67215253
+SRR13123645	SRR13123645	SRR13123645.fastq.gz		SRX9565659	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G43	SAMN16879292	G43	L1	L1	Female	G43	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	75624919
+SRR13123646	SRR13123646	SRR13123646.fastq.gz		SRX9565658	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Female G28	SAMN16879291	G28	L3	L3	Female	G28	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	66669800
+SRR13123647	SRR13123647	SRR13123647.fastq.gz		SRX9565657	Illumina HiSeq 3000 sequencing: Salmon Gonad L3diet Male G27	SAMN16879282	G27	L3	L3	Male	G27	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	69717039
+SRR13123648	SRR13123648	SRR13123648.fastq.gz		SRX9565656	Illumina HiSeq 3000 sequencing: Salmon Gonad L1diet Female G25	SAMN16879281	G25	L1	L1	Female	G25	Bisulfite-Seq	SINGLE	Illumina HiSeq 3000	84013594
