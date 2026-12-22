@@ -1,0 +1,48 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS
+assembly: GCF_013265735.2
+date: '2026-12-21'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3
+swap_mates: []
+overrides_suggestion: []
+note: 'Ovation RRBS (NuGEN): read 2 in the deposit is a 6-base index read, so the first pilot aligned nothing; the
+  samplesheet keeps read 1 only and the study YAML says single. Read 1 starts with 0-3 diversity bases before the
+  MspI site; --clip_r1 3 removes them (no NuGEN-specific trimming in the pipeline). Rerun: 55% mapping, read ends
+  flat apart from base 1-2 CpG slightly high (82/79% against 76%).'
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR29283739
+  - SRR29283740
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: --clip_r1 3
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: peaceful_hirsch
+libraries:
+  SRR29283739:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 54.9%, non_directional 54.9%, pbat 2.4%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR29283740:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 55.1%, non_directional 55.1%, pbat 2.5%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []
