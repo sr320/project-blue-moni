@@ -365,7 +365,10 @@ Red Whale's `klone` profile and partition order are kept: `srlab`
   fit the allocation.
 
 The pilot step (library mode, M-bias, swapped mates) runs before every full
-run. The QC gate is set per chemistry before the first study.
+run. The QC gate is set per chemistry before the first study. RRBS's is
+500,000 CpGs at ≥5× (provisional, 2026-12-22), not the whole-genome
+1,000,000: a narrowly size-selected RRBS library saturates near 1.2 million
+CpGs however deeply it is sequenced.
 
 ### 6.2 Storage
 
