@@ -3,7 +3,7 @@
 study_id: FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS
 accession: PRJNA1120077
 part: null
-stage: registered
+stage: fastq_staged
 profile: klone
 machine: klone
 claimed_by: STEVEN
@@ -16,6 +16,10 @@ history:
   machine: klone
   note: null
 - stage: registered
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: fastq_staged
   date: '2026-12-22'
   machine: klone
   note: null
