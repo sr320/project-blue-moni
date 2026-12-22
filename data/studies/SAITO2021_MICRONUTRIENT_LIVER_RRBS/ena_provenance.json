@@ -1,0 +1,75 @@
+{
+  "study_id": "SAITO2021_MICRONUTRIENT_LIVER_RRBS",
+  "bioproject": "PRJNA628740",
+  "date_generated": "2026-12-21",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA628740&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 21
+  },
+  "n_runs": 21,
+  "n_libraries": 21,
+  "n_biosamples": 21,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "L1": 9,
+    "L2": 6,
+    "L3": 6
+  },
+  "group_sizes_libraries": {
+    "L1": 9,
+    "L2": 6,
+    "L3": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 37593889890,
+  "fastq_sources": {
+    "fastq_ftp": 21,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SAITO2021_MICRONUTRIENT_LIVER_RRBS/samplesheet.tsv": "7e8e6bf5560a45269690fe26cb063b193e379083391c89234fa4eb545013f106",
+    "data/studies/SAITO2021_MICRONUTRIENT_LIVER_RRBS/fastq_manifest.tsv": "9ac49bf4e75a1cc95eba681a3202116bfc66f92e848d74ce41e2f0bb19585d03"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Salmon Liver (?P<diet>L[123])diet (?P<sex>Female|Male) (?P<fish>L[0-9]+)$",
+    "labels": {
+      "SRR11621629": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Female L20",
+      "SRR11621630": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Male L18",
+      "SRR11621631": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Female L16",
+      "SRR11621632": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Female L14",
+      "SRR11621633": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Female L13",
+      "SRR11621634": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Female L12",
+      "SRR11621635": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Male L11",
+      "SRR11621636": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Female L43",
+      "SRR11621637": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Female L7",
+      "SRR11621638": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Female L42",
+      "SRR11621639": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Female L38",
+      "SRR11621640": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Female L33",
+      "SRR11621641": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Male L32",
+      "SRR11621642": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Female L30",
+      "SRR11621643": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Female L28",
+      "SRR11621644": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Male L26",
+      "SRR11621645": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Male L24",
+      "SRR11621646": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Male L23",
+      "SRR11621647": "Illumina HiSeq 3000 sequencing: Salmon Liver L1diet Male L22",
+      "SRR11621648": "Illumina HiSeq 3000 sequencing: Salmon Liver L3diet Male L6",
+      "SRR11621649": "Illumina HiSeq 3000 sequencing: Salmon Liver L2diet Male L1"
+    }
+  }
+}

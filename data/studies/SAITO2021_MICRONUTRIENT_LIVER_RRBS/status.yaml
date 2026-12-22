@@ -1,0 +1,49 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: SAITO2021_MICRONUTRIENT_LIVER_RRBS
+accession: PRJNA628740
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-21'
+nextflow_run: small_mahavira
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-21'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: fastq_staged
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-22'
+  machine: klone
+  note: 21 libraries aligned; median mapping 44.4%
+- stage: called
+  date: '2026-12-22'
+  machine: klone
+  note: CpG calls for 21 libraries (run small_mahavira)
+- stage: qc_passed
+  date: '2026-12-22'
+  machine: klone
+  note: 21 of 21 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-22'
+  machine: klone
+  note: summaries committed; 105 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-22'
+    machine: klone
+    nextflow_run: small_mahavira
+    note: summaries committed; 105 files on gannet
