@@ -40,7 +40,16 @@ paired_rnaseq:
 themes:
 - transgenerational
 - life_history
-factors: []
+factors:
+- factor_id: season
+  factor_original: 'broodstock spawning season, regular, early (two months advanced), late (two months delayed) or off-season (five months advanced, RAS); offspring liver at start-feeding (titles Early/Late/Off/Regular season)'
+  factor_standardized: transgenerational
+  levels:
+  - Regular
+  - Early
+  - Late
+  - 'Off'
+  reference_level: Regular
 goals:
 - 1
 - 2

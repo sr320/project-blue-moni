@@ -1,0 +1,76 @@
+{
+  "study_id": "SAITO2025_SPAWNING_SEASON_LIVER_RRBS",
+  "bioproject": "PRJNA642998",
+  "date_generated": "2026-12-21",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA642998&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "season"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 20
+  },
+  "n_runs": 20,
+  "n_libraries": 20,
+  "n_biosamples": 20,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "Early": 5,
+    "Late": 5,
+    "Off": 5,
+    "Regular": 5
+  },
+  "group_sizes_libraries": {
+    "Early": 5,
+    "Late": 5,
+    "Off": 5,
+    "Regular": 5
+  },
+  "min_group_libraries": 5,
+  "total_fastq_bytes": 31034920828,
+  "fastq_sources": {
+    "fastq_ftp": 20,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SAITO2025_SPAWNING_SEASON_LIVER_RRBS/samplesheet.tsv": "a50c2c40debac794f535b91b90e2c97a10c286cbac4093bfc53c56d5e3582396",
+    "data/studies/SAITO2025_SPAWNING_SEASON_LIVER_RRBS/fastq_manifest.tsv": "e2cf6879ddb13ea08cb4551351cb113450f5bff3c8df8cbae047bbbbb7be4af8"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Salmon Larva Liver (?P<season>Early|Late|Off|Regular) season (?P<fish>[ELOR][0-9]+)$",
+    "labels": {
+      "SRR12115357": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Late season L5",
+      "SRR12115358": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Late season L4",
+      "SRR12115359": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Late season L3",
+      "SRR12115360": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Late season L2",
+      "SRR12115361": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Late season L1",
+      "SRR12115362": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Early season E5",
+      "SRR12115363": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Early season E4",
+      "SRR12115364": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Early season E3",
+      "SRR12115365": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Regular season R5",
+      "SRR12115366": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Regular season R4",
+      "SRR12115367": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Regular season R3",
+      "SRR12115368": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Regular season R2",
+      "SRR12115369": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Regular season R1",
+      "SRR12115370": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Off season O5",
+      "SRR12115371": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Off season O4",
+      "SRR12115372": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Off season O3",
+      "SRR12115373": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Off season O2",
+      "SRR12115374": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Off season O1",
+      "SRR12115375": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Early season E2",
+      "SRR12115376": "Illumina HiSeq 3000 sequencing: Salmon Larva Liver Early season E1"
+    }
+  }
+}

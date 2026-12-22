@@ -1,0 +1,139 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: SAITO2025_SPAWNING_SEASON_LIVER_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: angry_gauss
+commit: 732a64016abf6d852bee010f8f6cd0759903a019
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 20
+passed: 20
+failed: []
+qc:
+  mapping_pct:
+    n: 20
+    median: 45.7
+    mean: 45.64
+    min: 43.4
+    max: 46.9
+    sd: 0.7
+  duplication_pct: null
+  conversion_pct:
+    n: 20
+    median: 99.08
+    mean: 99.07
+    min: 99.02
+    max: 99.09
+    sd: 0.02
+  cpgs_5x:
+    n: 20
+    median: 1441097.5
+    mean: 1379629.7
+    min: 789634.0
+    max: 1904549.0
+    sd: 336041.7
+  mean_depth:
+    n: 20
+    median: 13.75
+    mean: 15.03
+    min: 8.93
+    max: 22.16
+    sd: 4.2
+cpg_methylation_pct:
+  n: 20
+  median: 81.0
+  mean: 81.15
+  min: 80.28
+  max: 81.95
+  sd: 0.46
+by_factor:
+- factor_id: season
+  column: season
+  reference_level: Regular
+  levels:
+  - level: Regular
+    n: 5
+    median: 81.53
+    mean: 81.41
+    min: 80.64
+    max: 81.95
+    sd: 0.49
+  - level: Early
+    n: 5
+    median: 80.86
+    mean: 81.03
+    min: 80.76
+    max: 81.68
+    sd: 0.38
+  - level: Late
+    n: 5
+    median: 81.13
+    mean: 81.31
+    min: 80.81
+    max: 81.85
+    sd: 0.47
+  - level: 'Off'
+    n: 5
+    median: 80.88
+    mean: 80.84
+    min: 80.28
+    max: 81.4
+    sd: 0.4
+by_condition:
+- condition: Early
+  n: 5
+  median: 80.86
+  mean: 81.03
+  min: 80.76
+  max: 81.68
+  sd: 0.38
+- condition: Late
+  n: 5
+  median: 81.13
+  mean: 81.31
+  min: 80.81
+  max: 81.85
+  sd: 0.47
+- condition: 'Off'
+  n: 5
+  median: 80.88
+  mean: 80.84
+  min: 80.28
+  max: 81.4
+  sd: 0.4
+- condition: Regular
+  n: 5
+  median: 81.53
+  mean: 81.41
+  min: 80.64
+  max: 81.95
+  sd: 0.49
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 18280
+    meth_pct:
+      n: 18280
+      median: 84.08
+      mean: 77.46
+      min: 0.15
+      max: 98.83
+      sd: 18.76
+    methylated_ge_50pct: 16652
+  promoter:
+    covered_in_all: 542
+    meth_pct:
+      n: 542
+      median: 2.01
+      mean: 22.03
+      min: 0.04
+      max: 97.99
+      sd: 34.71
+    methylated_ge_50pct: 115
+methylomes:
+  files: 100
+  bytes: 328645401
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/SAITO2025_SPAWNING_SEASON_LIVER_RRBS/GCF_905237065.1/
