@@ -1,0 +1,66 @@
+{
+  "study_id": "WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS",
+  "bioproject": "PRJNA629594",
+  "date_generated": "2026-12-21",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA629594&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 12
+  },
+  "n_runs": 12,
+  "n_libraries": 12,
+  "n_biosamples": 12,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "NC": 4,
+    "SO": 4,
+    "SS": 4
+  },
+  "group_sizes_libraries": {
+    "NC": 4,
+    "SO": 4,
+    "SS": 4
+  },
+  "min_group_libraries": 4,
+  "total_fastq_bytes": 21381715202,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS/samplesheet.tsv": "00271e085289ff0f9d513fd50284864fa0f33b2ac2ebbb7415f98f8a5ecd0203",
+    "data/studies/WISCHHUSEN2020_PARENTAL_SE_LIVER_RRBS/fastq_manifest.tsv": "86f5ed7c2eeff016e31fa484fdc4e2b6fd840fb9c7342e8452ab6be8387aa61b"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Rainbow trout Liver (?P<diet>NC|SO|SS) (?P<fish>PSL[0-9]+)$",
+    "labels": {
+      "SRR11657864": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL10",
+      "SRR11657865": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL9",
+      "SRR11657866": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL8",
+      "SRR11657867": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL7",
+      "SRR11657868": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL6",
+      "SRR11657869": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL5",
+      "SRR11657870": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL4",
+      "SRR11657871": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL3",
+      "SRR11657872": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SS PSL12",
+      "SRR11657873": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver SO PSL11",
+      "SRR11657874": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL2",
+      "SRR11657875": "Illumina HiSeq 3000 sequencing: Rainbow trout Liver NC PSL1"
+    }
+  }
+}

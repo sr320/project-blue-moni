@@ -37,7 +37,15 @@ paired_rnaseq:
 themes:
 - transgenerational
 - nutrition
-factors: []
+factors:
+- factor_id: diet
+  factor_original: 'broodstock fed a basal-Se plant diet (NC) or with sodium selenite (SS) or hydroxy-selenomethionine (SO); offspring liver at swim-up fry (titles NC/SS/SO)'
+  factor_standardized: transgenerational
+  levels:
+  - NC
+  - SS
+  - SO
+  reference_level: NC
 goals:
 - 1
 - 2
