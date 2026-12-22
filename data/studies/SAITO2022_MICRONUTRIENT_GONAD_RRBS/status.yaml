@@ -1,0 +1,49 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: SAITO2022_MICRONUTRIENT_GONAD_RRBS
+accession: PRJNA680423
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-21'
+nextflow_run: distraught_pare
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-21'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: fastq_staged
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-22'
+  machine: klone
+  note: 18 libraries aligned; median mapping 43.8%
+- stage: called
+  date: '2026-12-22'
+  machine: klone
+  note: CpG calls for 18 libraries (run distraught_pare)
+- stage: qc_passed
+  date: '2026-12-22'
+  machine: klone
+  note: 18 of 18 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-22'
+  machine: klone
+  note: summaries committed; 90 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-22'
+    machine: klone
+    nextflow_run: distraught_pare
+    note: summaries committed; 90 files on gannet

@@ -39,7 +39,15 @@ paired_rnaseq:
 themes:
 - nutrition
 - sex
-factors: []
+factors:
+- factor_id: diet
+  factor_original: 'whole-life micronutrient premix at 100% (L1), 200% (L2) or 400% (L3) of recommended levels, parr to harvest (BioSample titles L1diet/L2diet/L3diet)'
+  factor_standardized: nutrition
+  levels:
+  - L1
+  - L2
+  - L3
+  reference_level: L1
 goals:
 - 1
 - 2
