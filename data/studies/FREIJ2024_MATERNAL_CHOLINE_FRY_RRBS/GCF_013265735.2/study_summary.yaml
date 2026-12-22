@@ -1,0 +1,125 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: loquacious_mccarthy
+commit: 582715ee82a4db3334306a03e7111ab8d120af3b
+genome_assembly: GCF_013265735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 17
+passed: 17
+failed: []
+qc:
+  mapping_pct:
+    n: 17
+    median: 55.5
+    mean: 55.19
+    min: 46.8
+    max: 57.6
+    sd: 2.34
+  duplication_pct: null
+  conversion_pct:
+    n: 17
+    median: 99.55
+    mean: 99.54
+    min: 99.49
+    max: 99.58
+    sd: 0.03
+  cpgs_5x:
+    n: 17
+    median: 1991062.0
+    mean: 1955041.29
+    min: 1048771.0
+    max: 2220244.0
+    sd: 269510.7
+  mean_depth:
+    n: 17
+    median: 10.58
+    mean: 10.44
+    min: 4.69
+    max: 12.53
+    sd: 1.93
+cpg_methylation_pct:
+  n: 17
+  median: 75.77
+  mean: 75.61
+  min: 69.64
+  max: 76.9
+  sd: 1.63
+by_factor:
+- factor_id: choline
+  column: choline
+  reference_level: Low
+  levels:
+  - level: Low
+    n: 5
+    median: 75.61
+    mean: 74.66
+    min: 69.64
+    max: 76.88
+    sd: 2.86
+  - level: Medium
+    n: 6
+    median: 75.88
+    mean: 75.93
+    min: 74.95
+    max: 76.9
+    sd: 0.73
+  - level: High
+    n: 6
+    median: 76.03
+    mean: 76.1
+    min: 75.7
+    max: 76.69
+    sd: 0.37
+by_condition:
+- condition: High
+  n: 6
+  median: 76.03
+  mean: 76.1
+  min: 75.7
+  max: 76.69
+  sd: 0.37
+- condition: Low
+  n: 5
+  median: 75.61
+  mean: 74.66
+  min: 69.64
+  max: 76.88
+  sd: 2.86
+- condition: Medium
+  n: 6
+  median: 75.88
+  mean: 75.93
+  min: 74.95
+  max: 76.9
+  sd: 0.73
+genes:
+  universe: 72772
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 30844
+    meth_pct:
+      n: 30844
+      median: 82.18
+      mean: 70.15
+      min: 0.0
+      max: 97.76
+      sd: 26.75
+    methylated_ge_50pct: 24832
+  promoter:
+    covered_in_all: 10070
+    meth_pct:
+      n: 10070
+      median: 3.78
+      mean: 24.28
+      min: 0.0
+      max: 97.07
+      sd: 34.75
+    methylated_ge_50pct: 2411
+methylomes:
+  files: 85
+  bytes: 539568770
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/FREIJ2024_MATERNAL_CHOLINE_FRY_RRBS/GCF_013265735.2/
