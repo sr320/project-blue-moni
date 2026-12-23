@@ -42,7 +42,18 @@ paired_rnaseq:
     are the same two fish is not stated.
 themes:
 - tissue
-factors: []
+factors:
+- factor_id: tissue
+  factor_original: 'six tissues of two doubled-haploid Swanson fish (BioSample sample_title)'
+  factor_standardized: tissue
+  levels:
+  - 'Liver'
+  - 'Brain'
+  - 'Intestine'
+  - 'Kidney'
+  - 'Spleen'
+  - 'WhiteMuscle'
+  reference_level: 'Liver'
 goals:
 - 1
 - 2
@@ -69,7 +80,8 @@ provenance:
     bp gel selection, EZ Methylation-Lightning bisulfite, HiSeq; TrimGalore fill-in trimming, Bismark. Chemistry set
     to rrbs (MspI-anchored, plus TaqaI TCGA sites, which also leave a CG end); not epiGBS. Read length 2 x 151 for 10
     runs, about 2 x 100 for 2. Mapping assembly for methylation not confirmed (the paper names GCF_013265735.2 as its
-    genome reference). Fish sex not stated. Also used by Ali et al. 2026 (Sci Rep, PMID 41832354).'
+    genome reference). Fish sex not stated. Also used by Ali et al. 2026 (Sci Rep, PMID 41832354).
+    Claimed 2026-12-23: tissue level WhiteMuscle is the deposited ''White muscle'' with the space removed; Liver is the reference level only by choice (an atlas has no control).'
   source_links:
   - https://doi.org/10.1093/gigascience/giae092
   - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245212

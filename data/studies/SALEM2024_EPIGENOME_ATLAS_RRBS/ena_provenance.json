@@ -1,0 +1,78 @@
+{
+  "study_id": "SALEM2024_EPIGENOME_ATLAS_RRBS",
+  "bioproject": "PRJNA1027371",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1027371&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format%2Csample_title&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "tissue"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "ATAC-seq": 6,
+    "Bisulfite-Seq": 12,
+    "ChIP-Seq": 60
+  },
+  "n_runs": 12,
+  "n_libraries": 12,
+  "n_biosamples": 12,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 4000"
+  ],
+  "group_sizes_runs": {
+    "Brain": 2,
+    "Intestine": 2,
+    "Kidney": 2,
+    "Liver": 2,
+    "Spleen": 2,
+    "WhiteMuscle": 2
+  },
+  "group_sizes_libraries": {
+    "Brain": 2,
+    "Intestine": 2,
+    "Kidney": 2,
+    "Liver": 2,
+    "Spleen": 2,
+    "WhiteMuscle": 2
+  },
+  "min_group_libraries": 2,
+  "total_fastq_bytes": 118370535787,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SALEM2024_EPIGENOME_ATLAS_RRBS/samplesheet.tsv": "0854f850247bc25a13360344ac07affa5f73e38f445df60f13f1d1b11144c28c",
+    "data/studies/SALEM2024_EPIGENOME_ATLAS_RRBS/fastq_manifest.tsv": "fd1a9ff2b5e65b8e8403f65e9df51b74868282bb3c61c22e6b38c995704ade2e"
+  },
+  "run_labels": {
+    "field": "sample_title",
+    "pattern": "^Bisufite, (?P<tissue>[^,]+), (?P<fish>F[AB])$",
+    "labels": {
+      "SRR28735457": "Bisufite, WhiteMuscle, FB",
+      "SRR28735458": "Bisufite, WhiteMuscle, FA",
+      "SRR28735459": "Bisufite, Spleen, FB",
+      "SRR28735460": "Bisufite, Spleen, FA",
+      "SRR28735461": "Bisufite, Liver, FB",
+      "SRR28735462": "Bisufite, Liver, FA",
+      "SRR28735463": "Bisufite, Kidney, FB",
+      "SRR28735464": "Bisufite, Kidney, FA",
+      "SRR28735465": "Bisufite, Intestine, FB",
+      "SRR28735466": "Bisufite, Intestine, FA",
+      "SRR28735467": "Bisufite, Brain, FB",
+      "SRR28735468": "Bisufite, Brain, FA"
+    }
+  },
+  "runs_not_kept": {
+    "ATAC-seq": 6,
+    "ChIP-Seq": 60
+  }
+}
