@@ -1,0 +1,45 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS
+assembly: GCF_905237065.1
+date: '2026-12-23'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: ''
+swap_mates: []
+overrides_suggestion: []
+note: null
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR8573951
+  - SRR8573952
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: jovial_wiles
+libraries:
+  SRR8573951:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 53.3%, non_directional 53.6%, pbat 1.6%'
+    - 0.8% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR8573952:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 52.9%, non_directional 52.9%, pbat 1.6%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []
