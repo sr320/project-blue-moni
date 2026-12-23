@@ -1,0 +1,66 @@
+{
+  "study_id": "SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS",
+  "bioproject": "PRJNA431930",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA431930&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format%2Csample_title&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "group"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 8,
+    "RNA-Seq": 8,
+    "miRNA-Seq": 8
+  },
+  "n_runs": 8,
+  "n_libraries": 8,
+  "n_biosamples": 8,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 4000"
+  ],
+  "group_sizes_runs": {
+    "Gravid": 4,
+    "Sterile": 4
+  },
+  "group_sizes_libraries": {
+    "Gravid": 4,
+    "Sterile": 4
+  },
+  "min_group_libraries": 4,
+  "total_fastq_bytes": 36354035897,
+  "fastq_sources": {
+    "fastq_ftp": 8,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS/samplesheet.tsv": "607c0ba63317b3070047feabdd853eb8ceaa2c898971f05e26096673e849d689",
+    "data/studies/SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS/fastq_manifest.tsv": "3c0295147cf0258ac732608a48bb71150dd2784a2a1fa8ce7c7fcb09e3334033"
+  },
+  "run_labels": {
+    "field": "sample_title",
+    "pattern": "^(?P<group>Gravid|Sterile) fish muscel-(?P<fish>[1-4])$",
+    "labels": {
+      "SRR18670476": "Sterile fish muscel-2",
+      "SRR18670477": "Sterile fish muscel-1",
+      "SRR18670478": "Sterile fish muscel-4",
+      "SRR18670479": "Sterile fish muscel-3",
+      "SRR18670480": "Gravid fish muscel-2",
+      "SRR18670481": "Gravid fish muscel-1",
+      "SRR18670482": "Gravid fish muscel-4",
+      "SRR18670483": "Gravid fish muscel-3"
+    }
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 8,
+    "miRNA-Seq": 8
+  }
+}
