@@ -1,0 +1,48 @@
+{
+  "study_id": "URENWEBSTER2018_EARLY_STRESS_GILL_RRBS",
+  "bioproject": "PRJEB25637",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB25637&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "stress treatment"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 24
+  },
+  "n_runs": 24,
+  "n_libraries": 24,
+  "n_biosamples": 24,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "NextSeq 500"
+  ],
+  "group_sizes_runs": {
+    "acute": 8,
+    "chronic": 8,
+    "control": 8
+  },
+  "group_sizes_libraries": {
+    "acute": 8,
+    "chronic": 8,
+    "control": 8
+  },
+  "min_group_libraries": 8,
+  "total_fastq_bytes": 49407027380,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/URENWEBSTER2018_EARLY_STRESS_GILL_RRBS/samplesheet.tsv": "078bb75a4290b8acb18b6594218c176708c409c8225460a13f931388024ef97a",
+    "data/studies/URENWEBSTER2018_EARLY_STRESS_GILL_RRBS/fastq_manifest.tsv": "80ce83e11d5e3c5c2d4bac95a1262eec57f5819f67bbc2cac02b68edb5866e5d"
+  }
+}

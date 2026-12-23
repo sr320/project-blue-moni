@@ -1,0 +1,48 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: URENWEBSTER2018_EARLY_STRESS_GILL_RRBS
+assembly: GCF_905237065.1
+date: '2026-12-22'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3 --three_prime_clip_r1 2
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: Unclipped pilot showed raised CHH at read base 3 (10% against 0.4% mid-read), a CpG dip at bases 2-3 (64-72%
+  against 78%) and at the last two bases (56-64%). Clipping as in the batch-2 RRBS studies, without a clipped rerun.
+  Deposited reads are 76 bp.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - ERR2407841
+  - ERR2407842
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: dreamy_stone
+libraries:
+  ERR2407841:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 45.3%, non_directional 45.3%, pbat 4.2%'
+    - 0.1% of non-directional alignments on complementary strands
+    biased_ends: []
+  ERR2407842:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 48.9%, non_directional 48.8%, pbat 4.2%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends: []

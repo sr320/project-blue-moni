@@ -1,0 +1,125 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: URENWEBSTER2018_EARLY_STRESS_GILL_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: soggy_waddington
+commit: 306ee1f406bc7a98e7d53056cea7af53ba8ba02b
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 24
+passed: 24
+failed: []
+qc:
+  mapping_pct:
+    n: 24
+    median: 46.8
+    mean: 46.68
+    min: 43.0
+    max: 48.3
+    sd: 1.19
+  duplication_pct: null
+  conversion_pct:
+    n: 24
+    median: 99.61
+    mean: 99.63
+    min: 99.58
+    max: 99.68
+    sd: 0.04
+  cpgs_5x:
+    n: 24
+    median: 2066838.5
+    mean: 2007622.5
+    min: 1486886.0
+    max: 2584665.0
+    sd: 299498.62
+  mean_depth:
+    n: 24
+    median: 14.65
+    mean: 15.04
+    min: 10.08
+    max: 20.25
+    sd: 2.58
+cpg_methylation_pct:
+  n: 24
+  median: 77.93
+  mean: 77.78
+  min: 73.56
+  max: 81.37
+  sd: 2.18
+by_factor:
+- factor_id: stress
+  column: condition
+  reference_level: control
+  levels:
+  - level: control
+    n: 8
+    median: 77.8
+    mean: 77.9
+    min: 77.01
+    max: 78.82
+    sd: 0.56
+  - level: acute
+    n: 8
+    median: 77.36
+    mean: 77.06
+    min: 73.56
+    max: 80.0
+    sd: 2.65
+  - level: chronic
+    n: 8
+    median: 78.69
+    mean: 78.39
+    min: 73.97
+    max: 81.37
+    sd: 2.7
+by_condition:
+- condition: acute
+  n: 8
+  median: 77.36
+  mean: 77.06
+  min: 73.56
+  max: 80.0
+  sd: 2.65
+- condition: chronic
+  n: 8
+  median: 78.69
+  mean: 78.39
+  min: 73.97
+  max: 81.37
+  sd: 2.7
+- condition: control
+  n: 8
+  median: 77.8
+  mean: 77.9
+  min: 77.01
+  max: 78.82
+  sd: 0.56
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 25757
+    meth_pct:
+      n: 25757
+      median: 83.19
+      mean: 71.17
+      min: 0.08
+      max: 98.31
+      sd: 26.67
+    methylated_ge_50pct: 20826
+  promoter:
+    covered_in_all: 4929
+    meth_pct:
+      n: 4929
+      median: 1.03
+      mean: 19.69
+      min: 0.0
+      max: 98.14
+      sd: 33.63
+    methylated_ge_50pct: 979
+methylomes:
+  files: 120
+  bytes: 703638018
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/URENWEBSTER2018_EARLY_STRESS_GILL_RRBS/GCF_905237065.1/
