@@ -1,0 +1,68 @@
+{
+  "study_id": "LEIVA2021_PSALMONIS_SPLEEN_RRBS",
+  "bioproject": "PRJNA641939",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA641939&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "timepoint"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 12
+  },
+  "n_runs": 12,
+  "n_libraries": 12,
+  "n_biosamples": 12,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "HiSeq X Ten"
+  ],
+  "group_sizes_runs": {
+    "15_dpi": 3,
+    "1_dpi": 3,
+    "5_dpi": 3,
+    "Control": 3
+  },
+  "group_sizes_libraries": {
+    "15_dpi": 3,
+    "1_dpi": 3,
+    "5_dpi": 3,
+    "Control": 3
+  },
+  "min_group_libraries": 3,
+  "total_fastq_bytes": 40420091757,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/LEIVA2021_PSALMONIS_SPLEEN_RRBS/samplesheet.tsv": "61539f09e83483ee7ecb1fb4f6d67e1b3609d42449f11da5f813bf62b65c6608",
+    "data/studies/LEIVA2021_PSALMONIS_SPLEEN_RRBS/fastq_manifest.tsv": "5b1bdcfa1e5f9effdd78691f774005fadf7a9932b092c96792337be84b72ae7f"
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<timepoint>Control|[0-9]+ dpi) - (?P<rep>[0-9])$",
+    "labels": {
+      "SRR12094863": "15 dpi - 1",
+      "SRR12094864": "5 dpi - 3",
+      "SRR12094865": "5 dpi - 2",
+      "SRR12094866": "5 dpi - 1",
+      "SRR12094867": "1 dpi - 3",
+      "SRR12094868": "1 dpi - 2",
+      "SRR12094869": "1 dpi - 1",
+      "SRR12094870": "Control - 3",
+      "SRR12094871": "15 dpi - 3",
+      "SRR12094872": "15 dpi - 2",
+      "SRR12094873": "Control - 2",
+      "SRR12094874": "Control - 1"
+    }
+  }
+}
