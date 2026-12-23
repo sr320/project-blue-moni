@@ -3,12 +3,12 @@
 study_id: LEIVA2021_PSALMONIS_SPLEEN_RRBS
 accession: PRJNA641939
 part: null
-stage: fastq_staged
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-22'
-nextflow_run: null
+nextflow_run: prickly_swirles
 notes: null
 history:
 - stage: claimed
@@ -23,3 +23,27 @@ history:
   date: '2026-12-22'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-22'
+  machine: klone
+  note: 12 libraries aligned; median mapping 73.15%
+- stage: called
+  date: '2026-12-22'
+  machine: klone
+  note: CpG calls for 12 libraries (run prickly_swirles)
+- stage: qc_passed
+  date: '2026-12-22'
+  machine: klone
+  note: 12 of 12 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-22'
+  machine: klone
+  note: summaries committed; 60 files on gannet
+assemblies:
+  GCF_002021735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-22'
+    machine: klone
+    nextflow_run: prickly_swirles
+    note: summaries committed; 60 files on gannet
