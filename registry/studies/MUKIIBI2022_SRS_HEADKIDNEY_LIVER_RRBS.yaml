@@ -42,7 +42,22 @@ themes:
 - pathogen
 - genotype_or_population
 - tissue
-factors: []
+factors:
+- factor_id: tissue
+  factor_original: 'head kidney or liver of the same fish (BioSample tissue)'
+  factor_standardized: tissue
+  levels:
+  - 'Headkidney'
+  - 'Liver'
+  reference_level: 'Headkidney'
+- factor_id: infection
+  factor_original: 'Piscirickettsia salmonis challenge: healthy controls, or infected fish sampled 3 or 9 days post infection (BioSample health_state and disease_stage)'
+  factor_standardized: pathogen
+  levels:
+  - 'control'
+  - '3dpi'
+  - '9dpi'
+  reference_level: 'control'
 goals:
 - 1
 - 2
@@ -68,7 +83,8 @@ provenance:
     7 healthy controls; each sample carries a resistance EBV, and EBV values pair head kidney and liver samples,
     so the 66 runs are most likely 33 fish x 2 tissues (inferred). Fish were pre-smolts (~135 g, from Moraleda et
     al. 2021, same challenge; deposit dev_stage "Fry"): recorded as juvenile. PE100 HiSeq 4000. Assembly used not
-    confirmed (the companion RNA-seq paper used ICSASG_v2).'
+    confirmed (the companion RNA-seq paper used ICSASG_v2).
+    Claimed 2026-12-23: healthy controls carry no disease_stage, so infection (control, 3dpi, 9dpi) comes from data/studies/MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS/design_from_biosamples.tsv, built from the BioSample health_state and disease_stage attributes (joined on the SRS accession).'
   source_links:
   - https://doi.org/10.1016/j.ygeno.2022.110503
   - https://doi.org/10.1101/2021.12.20.473279

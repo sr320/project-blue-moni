@@ -1,0 +1,61 @@
+{
+  "study_id": "MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS",
+  "bioproject": "PRJNA522369",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA522369&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "tissue",
+    "infection"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 66
+  },
+  "n_runs": 66,
+  "n_libraries": 66,
+  "n_biosamples": 66,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 4000"
+  ],
+  "group_sizes_runs": {
+    "Headkidney_3dpi": 13,
+    "Headkidney_9dpi": 13,
+    "Headkidney_control": 7,
+    "Liver_3dpi": 13,
+    "Liver_9dpi": 13,
+    "Liver_control": 7
+  },
+  "group_sizes_libraries": {
+    "Headkidney_3dpi": 13,
+    "Headkidney_9dpi": 13,
+    "Headkidney_control": 7,
+    "Liver_3dpi": 13,
+    "Liver_9dpi": 13,
+    "Liver_control": 7
+  },
+  "min_group_libraries": 7,
+  "total_fastq_bytes": 132052698127,
+  "fastq_sources": {
+    "fastq_ftp": 66,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS/samplesheet.tsv": "990e978d454dfdd2908d53676decb4b82861bd900ea643d1fd8862c1d318e6ae",
+    "data/studies/MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS/fastq_manifest.tsv": "770554d71f6b14763bdf0707fd8a20fd690ac0e5143b43b0ed30bc1d35679d92"
+  },
+  "design_table": {
+    "path": "data/studies/MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS/design_from_biosamples.tsv",
+    "sha256": "bbcb1d0cde729651c72ce5ae96b559c61b67972b11520a25a6f7413186b8f7a7",
+    "join_attribute": "INSDC secondary accession",
+    "source": "NCBI BioSample attributes health_state and disease_stage (healthy controls carry no disease_stage); built 2026-12-23"
+  }
+}
