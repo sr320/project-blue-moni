@@ -39,7 +39,28 @@ paired_rnaseq:
 themes:
 - rearing_environment
 - transgenerational
-factors: []
+factors:
+- factor_id: rearing
+  factor_original: 'embryos of 22 families split between hatchery tanks and a simulated stream channel for 8 months, then a common hatchery tank (BioSample treatment)'
+  factor_standardized: rearing_environment
+  levels:
+  - 'stream'
+  - 'hatchery'
+  reference_level: 'stream'
+- factor_id: tissue
+  factor_original: 'liver of immature males or sperm of maturing males (BioSample tissue)'
+  factor_standardized: tissue
+  levels:
+  - 'Liver'
+  - 'Sperm'
+  reference_level: 'Liver'
+- factor_id: age
+  factor_original: 'age 1 at the end of treatment or age 2 after 12 months of common rearing (BioSample age)'
+  factor_standardized: age
+  levels:
+  - 'age1'
+  - 'age2'
+  reference_level: 'age1'
 goals:
 - 1
 - 2
