@@ -1,0 +1,81 @@
+{
+  "study_id": "SAITO2024_ONE_CARBON_LIVER_RRBS",
+  "bioproject": "PRJNA642024",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA642024&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 27
+  },
+  "n_runs": 27,
+  "n_libraries": 27,
+  "n_biosamples": 27,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "H": 9,
+    "L": 9,
+    "M": 9
+  },
+  "group_sizes_libraries": {
+    "H": 9,
+    "L": 9,
+    "M": 9
+  },
+  "min_group_libraries": 9,
+  "total_fastq_bytes": 42488797164,
+  "fastq_sources": {
+    "fastq_ftp": 27,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SAITO2024_ONE_CARBON_LIVER_RRBS/samplesheet.tsv": "4c3e8c1759fa6c91f2475395a878e96202aa09026220a25d52c8e75d6189163e",
+    "data/studies/SAITO2024_ONE_CARBON_LIVER_RRBS/fastq_manifest.tsv": "b9cec1b9640dfe2d5e60978445ac24a2a71ef5477079061f7368a032002b70fe"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Salmon Liver Diet (?P<diet>[HML]) (?P<sex>Female|Male) (?P<fish>L[0-9]+)$",
+    "labels": {
+      "SRR12096045": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Female L10",
+      "SRR12096046": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Male L9",
+      "SRR12096047": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Female L8",
+      "SRR12096048": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Female L7",
+      "SRR12096049": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Male L6",
+      "SRR12096050": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Female L5",
+      "SRR12096051": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Female L4",
+      "SRR12096052": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Female L27",
+      "SRR12096053": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Male L26",
+      "SRR12096054": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Female L25",
+      "SRR12096055": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Female L24",
+      "SRR12096056": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Female L23",
+      "SRR12096057": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Female L22",
+      "SRR12096058": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Male L21",
+      "SRR12096059": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Female L3",
+      "SRR12096060": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Female L20",
+      "SRR12096061": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Female L19",
+      "SRR12096062": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Male L18",
+      "SRR12096063": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Male L17",
+      "SRR12096064": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet L Female L16",
+      "SRR12096065": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Male L15",
+      "SRR12096066": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Male L14",
+      "SRR12096067": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet M Male L13",
+      "SRR12096068": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Male L12",
+      "SRR12096069": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Male L11",
+      "SRR12096070": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Male L2",
+      "SRR12096071": "Illumina HiSeq 3000 sequencing: Salmon Liver Diet H Female L1"
+    }
+  }
+}
