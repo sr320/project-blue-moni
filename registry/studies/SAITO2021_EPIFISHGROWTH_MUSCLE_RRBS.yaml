@@ -12,7 +12,7 @@ accessions:
   doi: null
   pmid: null
   other: null
-citation: null
+citation: 'Saito T et al. (2021) NCBI BioProject PRJNA643144, Institute of Marine Research, Bergen (deposit only; no paper found, 2026-12-20)'
 species: Salmo salar
 population: null
 original_assembly: null
@@ -39,7 +39,21 @@ paired_rnaseq:
 themes:
 - nutrition
 - development
-factors: []
+factors:
+- factor_id: diet
+  factor_original: 'two micronutrient packages, Low and Medium (BioSample titles); no paper found'
+  factor_standardized: nutrition
+  levels:
+  - 'Low'
+  - 'Medium'
+  reference_level: 'Low'
+- factor_id: stage
+  factor_original: 'muscle sampled at pre-smolt and post-smolt (BioSample titles and dev_stage)'
+  factor_standardized: development
+  levels:
+  - 'Pre-smolt'
+  - 'Post-smolt'
+  reference_level: 'Pre-smolt'
 goals:
 - 1
 - 2
