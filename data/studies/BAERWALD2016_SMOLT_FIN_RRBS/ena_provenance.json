@@ -1,0 +1,46 @@
+{
+  "study_id": "BAERWALD2016_SMOLT_FIN_RRBS",
+  "bioproject": "PRJNA263442",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA263442&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "migration-related phenotype"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 18
+  },
+  "n_runs": 18,
+  "n_libraries": 18,
+  "n_biosamples": 18,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2000"
+  ],
+  "group_sizes_runs": {
+    "Resident": 9,
+    "Smolt": 9
+  },
+  "group_sizes_libraries": {
+    "Resident": 9,
+    "Smolt": 9
+  },
+  "min_group_libraries": 9,
+  "total_fastq_bytes": 36562377671,
+  "fastq_sources": {
+    "fastq_ftp": 18,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/BAERWALD2016_SMOLT_FIN_RRBS/samplesheet.tsv": "c8a406bde31ecdff3139b2484c97544629254514a57ea0e51db6bd4b3674b230",
+    "data/studies/BAERWALD2016_SMOLT_FIN_RRBS/fastq_manifest.tsv": "2f879773bcf170c00e230a7e952ad2e29c7fe53c9b7aff143f722233df202501"
+  }
+}
