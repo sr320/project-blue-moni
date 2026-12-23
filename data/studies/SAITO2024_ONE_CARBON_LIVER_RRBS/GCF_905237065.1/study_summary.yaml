@@ -1,0 +1,125 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: SAITO2024_ONE_CARBON_LIVER_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: hopeful_sanger
+commit: 3f6b27356e163bd1028f8b8da88111c60ff5b8ad
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 27
+passed: 27
+failed: []
+qc:
+  mapping_pct:
+    n: 27
+    median: 44.1
+    mean: 44.06
+    min: 43.0
+    max: 45.7
+    sd: 0.62
+  duplication_pct: null
+  conversion_pct:
+    n: 27
+    median: 99.04
+    mean: 99.02
+    min: 98.96
+    max: 99.07
+    sd: 0.03
+  cpgs_5x:
+    n: 27
+    median: 944720.0
+    mean: 923364.89
+    min: 794825.0
+    max: 1016058.0
+    sd: 67302.04
+  mean_depth:
+    n: 27
+    median: 24.43
+    mean: 24.8
+    min: 19.04
+    max: 30.1
+    sd: 2.93
+cpg_methylation_pct:
+  n: 27
+  median: 82.46
+  mean: 82.51
+  min: 80.96
+  max: 83.77
+  sd: 0.83
+by_factor:
+- factor_id: diet
+  column: diet
+  reference_level: L
+  levels:
+  - level: L
+    n: 9
+    median: 81.63
+    mean: 81.68
+    min: 80.96
+    max: 82.88
+    sd: 0.58
+  - level: M
+    n: 9
+    median: 83.22
+    mean: 83.13
+    min: 82.36
+    max: 83.77
+    sd: 0.46
+  - level: H
+    n: 9
+    median: 82.56
+    mean: 82.71
+    min: 81.85
+    max: 83.69
+    sd: 0.65
+by_condition:
+- condition: H
+  n: 9
+  median: 82.56
+  mean: 82.71
+  min: 81.85
+  max: 83.69
+  sd: 0.65
+- condition: L
+  n: 9
+  median: 81.63
+  mean: 81.68
+  min: 80.96
+  max: 82.88
+  sd: 0.58
+- condition: M
+  n: 9
+  median: 83.22
+  mean: 83.13
+  min: 82.36
+  max: 83.77
+  sd: 0.46
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 17583
+    meth_pct:
+      n: 17583
+      median: 86.9
+      mean: 79.58
+      min: 0.09
+      max: 99.09
+      sd: 20.3
+    methylated_ge_50pct: 15986
+  promoter:
+    covered_in_all: 1078
+    meth_pct:
+      n: 1078
+      median: 2.19
+      mean: 24.92
+      min: 0.02
+      max: 99.01
+      sd: 36.23
+    methylated_ge_50pct: 268
+methylomes:
+  files: 135
+  bytes: 312250409
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/SAITO2024_ONE_CARBON_LIVER_RRBS/GCF_905237065.1/
