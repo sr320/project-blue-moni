@@ -1,0 +1,46 @@
+{
+  "study_id": "LELUYER2017_HATCHERY_MUSCLE_RRBS",
+  "bioproject": "PRJNA389610",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA389610&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "treatment"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 39
+  },
+  "n_runs": 39,
+  "n_libraries": 39,
+  "n_biosamples": 39,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2000"
+  ],
+  "group_sizes_runs": {
+    "hatchery": 20,
+    "wild": 19
+  },
+  "group_sizes_libraries": {
+    "hatchery": 20,
+    "wild": 19
+  },
+  "min_group_libraries": 19,
+  "total_fastq_bytes": 64621946885,
+  "fastq_sources": {
+    "fastq_ftp": 39,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/LELUYER2017_HATCHERY_MUSCLE_RRBS/samplesheet.tsv": "f067f8212d424a98fe3e0fb69daae8616138f34a7357777971301e2056b88bc5",
+    "data/studies/LELUYER2017_HATCHERY_MUSCLE_RRBS/fastq_manifest.tsv": "dd52cea0289db184ca8e8e77293088dc06f46c3966d78711025f2a641e3afd1a"
+  }
+}

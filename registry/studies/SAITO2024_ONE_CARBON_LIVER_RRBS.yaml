@@ -39,7 +39,15 @@ paired_rnaseq:
     Supplementary Table S1.
 themes:
 - nutrition
-factors: []
+factors:
+- factor_id: diet
+  factor_original: 'one-carbon nutrients (methionine, B6, B9, B12) at the recommended level (Ctrl; deposit L), medium (1C+; M) or high (1C++; H) for 220 days through smoltification; liver at post-smolt (titles Diet L/M/H)'
+  factor_standardized: nutrition
+  levels:
+  - 'L'
+  - 'M'
+  - 'H'
+  reference_level: 'L'
 goals:
 - 1
 - 2

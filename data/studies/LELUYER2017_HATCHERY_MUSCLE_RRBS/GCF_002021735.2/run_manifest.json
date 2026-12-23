@@ -1,0 +1,66 @@
+{
+  "params": {
+    "study_id": "LELUYER2017_HATCHERY_MUSCLE_RRBS",
+    "part": null,
+    "chemistry": "rrbs",
+    "genome_assembly": "GCF_002021735.2",
+    "assemblies_in_run": [
+      "GCF_002021735.2"
+    ],
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": 10000000,
+    "chemistry_align_args": "",
+    "extractor_args": "",
+    "ignore_r2": 0,
+    "trim_args": "--clip_r1 3 --three_prime_clip_r1 2",
+    "swap_mates": [],
+    "non_conversion_filter": null,
+    "qc_min_mapping": 20.0,
+    "qc_min_conversion": 98.0,
+    "qc_min_cpgs_5x": 500000,
+    "snp_mask": null,
+    "deduplicate": false,
+    "profile": "klone",
+    "nextflow_version": "26.04.6",
+    "run_name": "wise_golick",
+    "commit": "40f08667030c6c61f9de109b49e55b32fa51fe50",
+    "session": "d3ddab8e-5514-44f4-b19a-4bac295479e3"
+  },
+  "tool_versions": {
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "v0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "v0.24.2"
+    }
+  },
+  "inputs": {
+    "samplesheet": {
+      "name": "samplesheet.tsv",
+      "sha256": "f067f8212d424a98fe3e0fb69daae8616138f34a7357777971301e2056b88bc5"
+    },
+    "genome_fasta": {
+      "name": "genomic.fna",
+      "sha256": "6b4fe8aeeba78a121c7a651171c05018f5d47f0a79c4f8c816cda3ac6b8a3ef4"
+    },
+    "features": {
+      "cpg_islands.bed": "8e06a71a723ca8424f1d1fdc2b36ef6141a65ee42f7372ffc1c3161199ae34f4",
+      "cpg_shores.bed": "ce83d21042cb14922cf5ad1ec0fa6914665f524f22dfab1fb53d87296edba89c",
+      "exons.bed": "c79956f1698f266310dba5d65fd4b07a7a25f28d57cecddd53a96ad1c5048d54",
+      "first_exons.bed": "2cddfbe82fc75c985b7e4591c52f5dfd23bb930578831431f7dce4c5d19675a1",
+      "first_introns.bed": "69b32f9e295c0db5db1bb70ed9b14f1e36cae2b4f53263489e7bd62a67733c8e",
+      "genes.bed": "0a814fb2bdcecad19b36a4d64699a0b8cac5ee34a8e0477805a5491ddd9ad6f0",
+      "intergenic.bed": "48784c7a14b2603aa03b0fd921c2a6e36db71b6bff87642498e275a63e25cd47",
+      "introns.bed": "67fbe79e289ebd98912aaa19cb93cbfaa77121c3943cb101061ac3bfb84f4ad7",
+      "promoters.bed": "76a286665a0e2dca852ed3957692bb661f9860854d9663a2430c6d6d667cf9ce",
+      "three_prime_flanks.bed": "367f2467028cdf0956321f1a2d2f614e7d428a3ed792637110cf815147294d29",
+      "tiles.bed": "cfd0b2d28bee334a6d9d72b3ada88e7b6471f10a7ca27b785e2b3a24d77443c6"
+    }
+  }
+}

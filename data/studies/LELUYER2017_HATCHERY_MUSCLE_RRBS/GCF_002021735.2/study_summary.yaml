@@ -1,0 +1,111 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: LELUYER2017_HATCHERY_MUSCLE_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: wise_golick
+commit: 40f08667030c6c61f9de109b49e55b32fa51fe50
+genome_assembly: GCF_002021735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 39
+passed: 39
+failed: []
+qc:
+  mapping_pct:
+    n: 39
+    median: 66.0
+    mean: 65.91
+    min: 63.4
+    max: 67.9
+    sd: 1.18
+  duplication_pct: null
+  conversion_pct:
+    n: 39
+    median: 99.65
+    mean: 99.64
+    min: 99.51
+    max: 99.7
+    sd: 0.04
+  cpgs_5x:
+    n: 39
+    median: 1416902.0
+    mean: 1424607.36
+    min: 1290659.0
+    max: 1611622.0
+    sd: 80630.62
+  mean_depth:
+    n: 39
+    median: 13.95
+    mean: 13.29
+    min: 5.3
+    max: 19.56
+    sd: 3.99
+cpg_methylation_pct:
+  n: 39
+  median: 70.78
+  mean: 68.91
+  min: 50.4
+  max: 74.14
+  sd: 5.24
+by_factor:
+- factor_id: origin
+  column: condition
+  reference_level: wild
+  levels:
+  - level: wild
+    n: 19
+    median: 69.83
+    mean: 67.36
+    min: 54.67
+    max: 72.72
+    sd: 5.26
+  - level: hatchery
+    n: 20
+    median: 71.34
+    mean: 70.38
+    min: 50.4
+    max: 74.14
+    sd: 4.9
+by_condition:
+- condition: hatchery
+  n: 20
+  median: 71.34
+  mean: 70.38
+  min: 50.4
+  max: 74.14
+  sd: 4.9
+- condition: wild
+  n: 19
+  median: 69.83
+  mean: 67.36
+  min: 54.67
+  max: 72.72
+  sd: 5.26
+genes:
+  universe: 63489
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 26280
+    meth_pct:
+      n: 26280
+      median: 80.05
+      mean: 68.03
+      min: 0.06
+      max: 97.68
+      sd: 27.34
+    methylated_ge_50pct: 20642
+  promoter:
+    covered_in_all: 6372
+    meth_pct:
+      n: 6372
+      median: 1.06
+      mean: 18.92
+      min: 0.01
+      max: 96.96
+      sd: 31.99
+    methylated_ge_50pct: 1252
+methylomes:
+  files: 195
+  bytes: 1347180606
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/LELUYER2017_HATCHERY_MUSCLE_RRBS/GCF_002021735.2/

@@ -1,0 +1,93 @@
+{
+  "study_id": "SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS",
+  "bioproject": "PRJNA643144",
+  "date_generated": "2026-12-22",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA643144&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "diet",
+    "stage"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 36
+  },
+  "n_runs": 36,
+  "n_libraries": 36,
+  "n_biosamples": 36,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 3000"
+  ],
+  "group_sizes_runs": {
+    "Low_Post_smolt": 9,
+    "Low_Pre_smolt": 9,
+    "Medium_Post_smolt": 9,
+    "Medium_Pre_smolt": 9
+  },
+  "group_sizes_libraries": {
+    "Low_Post_smolt": 9,
+    "Low_Pre_smolt": 9,
+    "Medium_Post_smolt": 9,
+    "Medium_Pre_smolt": 9
+  },
+  "min_group_libraries": 9,
+  "total_fastq_bytes": 63070140195,
+  "fastq_sources": {
+    "fastq_ftp": 36,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS/samplesheet.tsv": "cbe862c6b34878c78805a51bbad7dc1dd40ae643b46d83201d58e3b49082d1e9",
+    "data/studies/SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS/fastq_manifest.tsv": "a3b672f5a23886e189de0b54da4bc06d45a07307b3765ad5c303436b2d8e8c3a"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "^.*Salmon Muscle (?P<stage>Pre-smolt|Post-smolt) (?P<diet>Low|Medium) (?P<fish>M[0-9]+)$",
+    "labels": {
+      "SRR12116689": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M5",
+      "SRR12116690": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M36",
+      "SRR12116691": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M35",
+      "SRR12116692": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M34",
+      "SRR12116693": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M33",
+      "SRR12116694": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M32",
+      "SRR12116695": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M31",
+      "SRR12116696": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M4",
+      "SRR12116697": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M30",
+      "SRR12116698": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M29",
+      "SRR12116699": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M28",
+      "SRR12116700": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M27",
+      "SRR12116701": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M26",
+      "SRR12116702": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M25",
+      "SRR12116703": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M24",
+      "SRR12116704": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M23",
+      "SRR12116705": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Medium M22",
+      "SRR12116706": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M21",
+      "SRR12116707": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M3",
+      "SRR12116708": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M20",
+      "SRR12116709": "Illumina HiSeq 3000 sequencing: Salmon Muscle Post-smolt Low M19",
+      "SRR12116710": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M18",
+      "SRR12116711": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M17",
+      "SRR12116712": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M16",
+      "SRR12116713": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M15",
+      "SRR12116714": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M14",
+      "SRR12116715": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M13",
+      "SRR12116716": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M10",
+      "SRR12116717": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M12",
+      "SRR12116718": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M9",
+      "SRR12116719": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M8",
+      "SRR12116720": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M7",
+      "SRR12116721": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M6",
+      "SRR12116722": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Medium M11",
+      "SRR12116723": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M2",
+      "SRR12116724": "Illumina HiSeq 3000 sequencing: Salmon Muscle Pre-smolt Low M1"
+    }
+  }
+}

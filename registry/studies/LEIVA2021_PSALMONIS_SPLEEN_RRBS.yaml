@@ -37,7 +37,16 @@ paired_rnaseq:
   notes: No RNA-seq in the deposit or in the paper.
 themes:
 - pathogen
-factors: []
+factors:
+- factor_id: timepoint
+  factor_original: 'spleen before (Control) and 1, 5 and 15 days after intraperitoneal P. salmonis LF-89 injection at the LD50 dose (library names)'
+  factor_standardized: pathogen
+  levels:
+  - 'Control'
+  - '1_dpi'
+  - '5_dpi'
+  - '15_dpi'
+  reference_level: 'Control'
 goals:
 - 1
 - 2
@@ -63,7 +72,8 @@ provenance:
     A-tailing, methylated adapters, 150-350 bp size selection, EZ DNA Methylation-Gold, 12 PCR cycles
     (KAPA HiFi Uracil+), HiSeq X Ten PE150 at CD Genomics. Deposit library_selection "PCR" is the
     amplification step, not the chemistry. Mapped with BatMeth2 to Okis_V2 (GCA_002021735.2); DMCs and
-    DMRs with methylKit. Life stage post-smolt = juvenile. Spike-in not checked.'
+    DMRs with methylKit. Life stage post-smolt = juvenile. Spike-in not checked.
+    Claimed 2026-12-22: timepoint levels are the library names with spaces made underscores (Control, 1_dpi, 5_dpi, 15_dpi).'
   source_links:
   - https://doi.org/10.1080/15592294.2020.1864166
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA641939

@@ -1,0 +1,48 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: LELUYER2017_HATCHERY_MUSCLE_RRBS
+assembly: GCF_002021735.2
+date: '2026-12-22'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3 --three_prime_clip_r1 2
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: Unclipped pilot showed mildly raised CHH at read base 1 (2.4% against 0.5% mid-read) and a CpG drop at the
+  last base (53% against 72%); the per-base CpG profile of these 100 bp reads is noisy (65-77%). Clipping as in
+  the batch-2 RRBS studies, without a clipped rerun. This pilot also built the coho Bismark index.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR6251195
+  - SRR6251196
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: high_cray
+libraries:
+  SRR6251195:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 68.3%, non_directional 68.3%, pbat 1.7%'
+    - 0.1% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR6251196:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 68.6%, non_directional 68.6%, pbat 1.8%'
+    - 0.1% of non-directional alignments on complementary strands
+    biased_ends: []

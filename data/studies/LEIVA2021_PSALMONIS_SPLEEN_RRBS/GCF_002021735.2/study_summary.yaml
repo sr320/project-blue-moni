@@ -1,0 +1,139 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: LEIVA2021_PSALMONIS_SPLEEN_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: prickly_swirles
+commit: d8111da1d7e99ae7f2d8ad66c88265988241c230
+genome_assembly: GCF_002021735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 12
+passed: 12
+failed: []
+qc:
+  mapping_pct:
+    n: 12
+    median: 73.15
+    mean: 73.2
+    min: 71.8
+    max: 75.3
+    sd: 1.21
+  duplication_pct: null
+  conversion_pct:
+    n: 12
+    median: 99.57
+    mean: 99.57
+    min: 99.54
+    max: 99.58
+    sd: 0.01
+  cpgs_5x:
+    n: 12
+    median: 3237467.0
+    mean: 3206211.25
+    min: 2977612.0
+    max: 3315589.0
+    sd: 89942.99
+  mean_depth:
+    n: 12
+    median: 25.02
+    mean: 24.43
+    min: 19.48
+    max: 27.93
+    sd: 2.84
+cpg_methylation_pct:
+  n: 12
+  median: 79.54
+  mean: 79.47
+  min: 77.86
+  max: 80.66
+  sd: 0.69
+by_factor:
+- factor_id: timepoint
+  column: condition
+  reference_level: Control
+  levels:
+  - level: Control
+    n: 3
+    median: 79.34
+    mean: 79.4
+    min: 79.19
+    max: 79.66
+    sd: 0.24
+  - level: 1_dpi
+    n: 3
+    median: 79.28
+    mean: 79.01
+    min: 77.86
+    max: 79.91
+    sd: 1.05
+  - level: 5_dpi
+    n: 3
+    median: 79.93
+    mean: 80.01
+    min: 79.42
+    max: 80.66
+    sd: 0.62
+  - level: 15_dpi
+    n: 3
+    median: 79.7
+    mean: 79.46
+    min: 78.78
+    max: 79.89
+    sd: 0.59
+by_condition:
+- condition: 15_dpi
+  n: 3
+  median: 79.7
+  mean: 79.46
+  min: 78.78
+  max: 79.89
+  sd: 0.59
+- condition: 1_dpi
+  n: 3
+  median: 79.28
+  mean: 79.01
+  min: 77.86
+  max: 79.91
+  sd: 1.05
+- condition: 5_dpi
+  n: 3
+  median: 79.93
+  mean: 80.01
+  min: 79.42
+  max: 80.66
+  sd: 0.62
+- condition: Control
+  n: 3
+  median: 79.34
+  mean: 79.4
+  min: 79.19
+  max: 79.66
+  sd: 0.24
+genes:
+  universe: 63489
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 32547
+    meth_pct:
+      n: 32547
+      median: 84.62
+      mean: 73.54
+      min: 0.07
+      max: 98.12
+      sd: 25.87
+    methylated_ge_50pct: 27391
+  promoter:
+    covered_in_all: 12497
+    meth_pct:
+      n: 12497
+      median: 4.37
+      mean: 32.37
+      min: 0.0
+      max: 98.71
+      sd: 37.86
+    methylated_ge_50pct: 4507
+methylomes:
+  files: 60
+  bytes: 459423353
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/LEIVA2021_PSALMONIS_SPLEEN_RRBS/GCF_002021735.2/
