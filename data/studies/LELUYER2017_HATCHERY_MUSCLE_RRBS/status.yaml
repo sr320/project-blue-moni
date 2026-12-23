@@ -1,0 +1,49 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: LELUYER2017_HATCHERY_MUSCLE_RRBS
+accession: PRJNA389610
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-22'
+nextflow_run: wise_golick
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: registered
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: fastq_staged
+  date: '2026-12-22'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-22'
+  machine: klone
+  note: 39 libraries aligned; median mapping 66.0%
+- stage: called
+  date: '2026-12-22'
+  machine: klone
+  note: CpG calls for 39 libraries (run wise_golick)
+- stage: qc_passed
+  date: '2026-12-22'
+  machine: klone
+  note: 39 of 39 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-22'
+  machine: klone
+  note: summaries committed; 195 files on gannet
+assemblies:
+  GCF_002021735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-22'
+    machine: klone
+    nextflow_run: wise_golick
+    note: summaries committed; 195 files on gannet
