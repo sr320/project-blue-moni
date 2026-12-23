@@ -39,7 +39,14 @@ paired_rnaseq:
   notes: No RNA-seq in the deposit or described in the main text.
 themes:
 - rearing_environment
-factors: []
+factors:
+- factor_id: origin
+  factor_original: 'hatchery- or natural-origin smolts from the Capilano and Quinsam rivers (BioSample treatment)'
+  factor_standardized: rearing_environment
+  levels:
+  - 'wild'
+  - 'hatchery'
+  reference_level: 'wild'
 goals:
 - 1
 - 2
@@ -65,7 +72,8 @@ provenance:
     (birth_location, treatment, sex). Library protocol from the ENA experiment design: DNeasy extraction,
     MspI digest, EZ DNA Methylation-Gold bisulfite conversion; paper cites Gu et al. RRBS protocol and
     Bismark. Reference assembly and spike-in are in the SI (not read). Not the same animals as the adult
-    Quinsam/Conuma fish of PRJNA678281 (smolts were sacrificed in 2014).'
+    Quinsam/Conuma fish of PRJNA678281 (smolts were sacrificed in 2014).
+    Claimed 2026-12-22: BioSample birth_location spells Quinsam as ''Qunisam'' for some fish; kept as deposited (an attribute, not a factor).'
   source_links:
   - https://doi.org/10.1073/pnas.1711229114
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA389610
