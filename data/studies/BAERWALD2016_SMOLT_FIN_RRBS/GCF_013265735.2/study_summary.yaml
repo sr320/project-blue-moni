@@ -1,0 +1,115 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: BAERWALD2016_SMOLT_FIN_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: cranky_chandrasekhar
+commit: f5511d60fa40981a566f1f5d1b25498447599fe4
+genome_assembly: GCF_013265735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 18
+passed: 16
+failed:
+- sample_id: SRR1609951
+  reasons: 477281 CpGs at >=5x < 500000
+- sample_id: SRR1609953
+  reasons: 486903 CpGs at >=5x < 500000
+qc:
+  mapping_pct:
+    n: 18
+    median: 45.1
+    mean: 47.66
+    min: 33.5
+    max: 56.9
+    sd: 7.24
+  duplication_pct: null
+  conversion_pct:
+    n: 18
+    median: 99.79
+    mean: 99.78
+    min: 99.73
+    max: 99.83
+    sd: 0.04
+  cpgs_5x:
+    n: 18
+    median: 825652.5
+    mean: 930002.72
+    min: 477281.0
+    max: 1743111.0
+    sd: 392038.17
+  mean_depth:
+    n: 18
+    median: 13.89
+    mean: 14.95
+    min: 7.12
+    max: 36.78
+    sd: 7.79
+cpg_methylation_pct:
+  n: 16
+  median: 73.02
+  mean: 72.88
+  min: 68.81
+  max: 76.25
+  sd: 1.88
+by_factor:
+- factor_id: phenotype
+  column: condition
+  reference_level: Resident
+  levels:
+  - level: Resident
+    n: 9
+    median: 72.61
+    mean: 72.81
+    min: 68.81
+    max: 76.25
+    sd: 2.13
+  - level: Smolt
+    n: 7
+    median: 73.7
+    mean: 72.98
+    min: 69.99
+    max: 74.62
+    sd: 1.67
+by_condition:
+- condition: Resident
+  n: 9
+  median: 72.61
+  mean: 72.81
+  min: 68.81
+  max: 76.25
+  sd: 2.13
+- condition: Smolt
+  n: 7
+  median: 73.7
+  mean: 72.98
+  min: 69.99
+  max: 74.62
+  sd: 1.67
+genes:
+  universe: 72772
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 20723
+    meth_pct:
+      n: 20723
+      median: 80.31
+      mean: 69.64
+      min: 0.0
+      max: 97.91
+      sd: 26.24
+    methylated_ge_50pct: 16712
+  promoter:
+    covered_in_all: 3258
+    meth_pct:
+      n: 3258
+      median: 0.73
+      mean: 15.71
+      min: 0.0
+      max: 98.06
+      sd: 30.32
+    methylated_ge_50pct: 530
+methylomes:
+  files: 90
+  bytes: 299944130
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/BAERWALD2016_SMOLT_FIN_RRBS/GCF_013265735.2/
