@@ -1,0 +1,87 @@
+{
+  "study_id": "MOGHADAM2017_EARLY_STRESS_FRY_RRBS",
+  "bioproject": "PRJNA388534",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA388534&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "stress"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 24,
+    "RNA-Seq": 24
+  },
+  "n_runs": 24,
+  "n_libraries": 24,
+  "n_biosamples": 1,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2500"
+  ],
+  "group_sizes_runs": {
+    "Control": 6,
+    "E": 6,
+    "EPH": 6,
+    "PH": 6
+  },
+  "group_sizes_libraries": {
+    "Control": 6,
+    "E": 6,
+    "EPH": 6,
+    "PH": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 66312966805,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/MOGHADAM2017_EARLY_STRESS_FRY_RRBS/samplesheet.tsv": "6ac75f66d7492875faafa1a8e4391ec5f8eb08aa355f2b8c8d5c53eea5084157",
+    "data/studies/MOGHADAM2017_EARLY_STRESS_FRY_RRBS/fastq_manifest.tsv": "6382387f646fbc21ec1c38fb9d99f55846fd8302cddcb7333feab59262354376"
+  },
+  "biosamples_with_several_libraries": {
+    "SAMN07174817": 24
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<stress>Control|E|PH|EPH)_(?P<fish>[0-9]+)_RRBS$",
+    "labels": {
+      "SRR5630828": "Control_3_RRBS",
+      "SRR5630830": "Control_4_RRBS",
+      "SRR5630832": "Control_1_RRBS",
+      "SRR5630834": "Control_2_RRBS",
+      "SRR5630836": "Control_5_RRBS",
+      "SRR5630838": "EPH_20_RRBS",
+      "SRR5630840": "PH_18_RRBS",
+      "SRR5630842": "EPH_19_RRBS",
+      "SRR5630844": "PH_16_RRBS",
+      "SRR5630846": "PH_17_RRBS",
+      "SRR5630848": "E_9_RRBS",
+      "SRR5630850": "E_8_RRBS",
+      "SRR5630852": "E_7_RRBS",
+      "SRR5630854": "Control_6_RRBS",
+      "SRR5630856": "E_10_RRBS",
+      "SRR5630858": "EPH_22_RRBS",
+      "SRR5630861": "EPH_23_RRBS",
+      "SRR5630863": "EPH_24_RRBS",
+      "SRR5630865": "EPH_21_RRBS",
+      "SRR5630867": "PH_15_RRBS",
+      "SRR5630869": "PH_14_RRBS",
+      "SRR5630871": "PH_13_RRBS",
+      "SRR5630873": "E_12_RRBS",
+      "SRR5630875": "E_11_RRBS"
+    }
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 24
+  }
+}
