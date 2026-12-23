@@ -42,7 +42,15 @@ themes:
 - handling_or_confinement
 - temperature
 - rearing_environment
-factors: []
+factors:
+- factor_id: stress
+  factor_original: 'early-life stress: control, acute (cold shock and air exposure in late embryogenesis) or chronic (no tank enrichment or cover through the larval stage); gill at 1532 degree-days (BioSample stress treatment)'
+  factor_standardized: handling_or_confinement
+  levels:
+  - 'control'
+  - 'acute'
+  - 'chronic'
+  reference_level: 'control'
 goals:
 - 1
 - 2
