@@ -1,0 +1,49 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: LEIVA2021_PSALMONIS_SPLEEN_RRBS
+assembly: GCF_002021735.2
+date: '2026-12-22'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --clip_r1 3 --three_prime_clip_r1 2 --clip_r2 2
+swap_mates: []
+overrides_suggestion:
+- trim_args
+note: Unclipped pilot (2x150 bp) showed raised CHH at read-1 bases 1-2 (82% at base 1 against 0.4% mid-read), a
+  read-1 CpG dip at base 3 (40% against 80%) and at the last two bases (65-67%), and near-zero CpG methylation at
+  read-2 bases 1-2 (3% and 25% against 79%), the end-repair fill-in of RRBS read 2. Clipping set from those ends
+  without a clipped rerun.
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+pilot_run:
+  pilot_samples:
+  - SRR12094863
+  - SRR12094864
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: chaotic_sammet
+libraries:
+  SRR12094863:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 73.2%, non_directional 73.2%, pbat 0.3%'
+    - 0.0% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR12094864:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 74.4%, non_directional 74.4%, pbat 0.3%'
+    - 0.0% of non-directional alignments on complementary strands
+    biased_ends: []
