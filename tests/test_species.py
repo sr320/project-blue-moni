@@ -28,10 +28,13 @@ ALLOWED = {"PLAN.md", "VENDORED_FROM_RED_WHALE.md", "tests/test_species.py"}
 # The species, taxids and assemblies of Red Whale and White Whale, the projects this code was
 # copied from. Built from pieces so this file passes its own check.
 FOREIGN = re.compile("|".join([
-    r"\bgi" + r"gas\b", "Maga" + "llana", r"\b291" + r"59\b", "GCF_9638" + "53765", "xbMag" + "Giga",
-    "virg" + "inica", "Crasso" + "strea", r"\b65" + r"65\b", "GCF_0020" + "22765", "GCF_0534" + "77285",
+    r"\bgi" + r"gas\b", "Maga" + "llana", "GCF_9638" + "53765", "xbMag" + "Giga",
+    "virg" + "inica", "Crasso" + "strea", "GCF_0020" + "22765", "GCF_0534" + "77285",
     "oys" + "ter",
 ]), re.IGNORECASE)
+# Their taxids are bare numbers, so they are not looked for in the run outputs under data/studies/,
+# whose byte sizes, counts and positions match them by chance (a 6565-byte M-bias file did).
+FOREIGN_TAXID = re.compile(r"\b291" + r"59\b|\b65" + r"65\b")
 
 
 def _files():
@@ -52,8 +55,9 @@ def test_no_literal_of_the_source_species_is_left():
     hits = []
     for f in _files():
         text = _text(REPO / f)
+        run_output = f.startswith("data/studies/")
         for i, line in enumerate((text or "").splitlines(), 1):
-            if FOREIGN.search(line):
+            if FOREIGN.search(line) or (not run_output and FOREIGN_TAXID.search(line)):
                 hits.append(f"{f}:{i}: {line.strip()[:100]}")
     assert not hits, "\n".join(hits)
 
