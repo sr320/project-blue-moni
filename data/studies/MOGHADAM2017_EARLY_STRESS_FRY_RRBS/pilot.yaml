@@ -1,0 +1,45 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: MOGHADAM2017_EARLY_STRESS_FRY_RRBS
+assembly: GCF_905237065.1
+date: '2026-12-23'
+decided_by: STEVEN
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: ''
+swap_mates: []
+overrides_suggestion: []
+note: null
+suggestion:
+  library_type: non_directional
+  bismark_mode_args: --non_directional
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are non_directional
+pilot_run:
+  pilot_samples:
+  - SRR5630828
+  - SRR5630830
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: angry_rosalind
+libraries:
+  SRR5630828:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 16.2%, non_directional 50.2%, pbat 37.1%'
+    - 72.6% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR5630830:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 16.9%, non_directional 50.5%, pbat 37.0%'
+    - 71.8% of non-directional alignments on complementary strands
+    biased_ends: []
