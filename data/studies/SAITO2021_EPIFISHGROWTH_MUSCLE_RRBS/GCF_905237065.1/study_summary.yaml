@@ -1,0 +1,143 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS
+part: null
+generated_on: '2026-12-22'
+nextflow_run: distracted_gautier
+commit: 21ecff2188edb3903a059f92640604950c3258f2
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 36
+passed: 36
+failed: []
+qc:
+  mapping_pct:
+    n: 36
+    median: 41.1
+    mean: 41.12
+    min: 39.4
+    max: 42.3
+    sd: 0.63
+  duplication_pct: null
+  conversion_pct:
+    n: 36
+    median: 99.25
+    mean: 99.25
+    min: 99.19
+    max: 99.29
+    sd: 0.03
+  cpgs_5x:
+    n: 36
+    median: 1019000.0
+    mean: 977136.42
+    min: 659943.0
+    max: 1235319.0
+    sd: 150826.91
+  mean_depth:
+    n: 36
+    median: 26.44
+    mean: 27.64
+    min: 20.22
+    max: 42.29
+    sd: 5.11
+cpg_methylation_pct:
+  n: 36
+  median: 79.6
+  mean: 79.67
+  min: 78.23
+  max: 80.73
+  sd: 0.59
+by_factor:
+- factor_id: diet
+  column: diet
+  reference_level: Low
+  levels:
+  - level: Low
+    n: 18
+    median: 79.52
+    mean: 79.45
+    min: 78.23
+    max: 80.35
+    sd: 0.53
+  - level: Medium
+    n: 18
+    median: 79.95
+    mean: 79.88
+    min: 78.97
+    max: 80.73
+    sd: 0.57
+- factor_id: stage
+  column: stage
+  reference_level: Pre-smolt
+  levels:
+  - level: Pre-smolt
+    n: 18
+    median: 80.16
+    mean: 80.07
+    min: 79.18
+    max: 80.73
+    sd: 0.45
+  - level: Post-smolt
+    n: 18
+    median: 79.38
+    mean: 79.27
+    min: 78.23
+    max: 79.88
+    sd: 0.41
+by_condition:
+- condition: Low_Post_smolt
+  n: 9
+  median: 79.21
+  mean: 79.15
+  min: 78.23
+  max: 79.88
+  sd: 0.5
+- condition: Low_Pre_smolt
+  n: 9
+  median: 79.75
+  mean: 79.75
+  min: 79.18
+  max: 80.35
+  sd: 0.38
+- condition: Medium_Post_smolt
+  n: 9
+  median: 79.42
+  mean: 79.38
+  min: 78.97
+  max: 79.83
+  sd: 0.27
+- condition: Medium_Pre_smolt
+  n: 9
+  median: 80.42
+  mean: 80.39
+  min: 80.06
+  max: 80.73
+  sd: 0.24
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 14980
+    meth_pct:
+      n: 14980
+      median: 83.59
+      mean: 77.57
+      min: 0.25
+      max: 98.29
+      sd: 18.66
+    methylated_ge_50pct: 13713
+  promoter:
+    covered_in_all: 562
+    meth_pct:
+      n: 562
+      median: 2.15
+      mean: 27.31
+      min: 0.16
+      max: 97.86
+      sd: 37.2
+    methylated_ge_50pct: 152
+methylomes:
+  files: 180
+  bytes: 431798011
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/SAITO2021_EPIFISHGROWTH_MUSCLE_RRBS/GCF_905237065.1/
