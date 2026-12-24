@@ -3,15 +3,39 @@
 study_id: MOGHADAM2017_EARLY_STRESS_FRY_RRBS
 accession: PRJNA388534
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-23'
-nextflow_run: null
+nextflow_run: kickass_borg
 notes: null
 history:
 - stage: claimed
   date: '2026-12-23'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-23'
+  machine: klone
+  note: 24 libraries aligned; median mapping 50.35%
+- stage: called
+  date: '2026-12-23'
+  machine: klone
+  note: CpG calls for 24 libraries (run kickass_borg)
+- stage: qc_passed
+  date: '2026-12-23'
+  machine: klone
+  note: 24 of 24 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-23'
+  machine: klone
+  note: summaries committed; 120 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-23'
+    machine: klone
+    nextflow_run: kickass_borg
+    note: summaries committed; 120 files on gannet
