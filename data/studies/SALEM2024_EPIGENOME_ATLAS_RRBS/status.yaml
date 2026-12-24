@@ -3,15 +3,39 @@
 study_id: SALEM2024_EPIGENOME_ATLAS_RRBS
 accession: PRJNA1027371
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-23'
-nextflow_run: null
+nextflow_run: grave_nightingale
 notes: null
 history:
 - stage: claimed
   date: '2026-12-23'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-24'
+  machine: klone
+  note: 12 libraries aligned; median mapping 53.65%
+- stage: called
+  date: '2026-12-24'
+  machine: klone
+  note: CpG calls for 12 libraries (run grave_nightingale)
+- stage: qc_passed
+  date: '2026-12-24'
+  machine: klone
+  note: 12 of 12 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-24'
+  machine: klone
+  note: summaries committed; 72 files on gannet
+assemblies:
+  GCF_013265735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-24'
+    machine: klone
+    nextflow_run: grave_nightingale
+    note: summaries committed; 72 files on gannet
