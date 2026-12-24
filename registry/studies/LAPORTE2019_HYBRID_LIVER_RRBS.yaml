@@ -37,7 +37,16 @@ paired_rnaseq:
     annotation only.
 themes:
 - genotype_or_population
-factors: []
+factors:
+- factor_id: cross
+  factor_original: 'pure normal (NN, Aylmer Lake) and dwarf (DD, Temiscouata Lake) crosses and the reciprocal F1 hybrids, dwarf female x normal male (DN) and normal female x dwarf male (ND), reared five years in a common garden (BioSample ecotype)'
+  factor_standardized: genotype_or_population
+  levels:
+  - 'Normal'
+  - 'Dwarf'
+  - 'F1_DwarfFXNormalM'
+  - 'F1_NormalFXDwarfM'
+  reference_level: 'Normal'
 goals:
 - 1
 - 2
@@ -65,7 +74,8 @@ provenance:
     200-400 bp bead size selection, EZ Methylation-Gold conversion, HiSeq 2000 100 bp single-end. Authors aligned
     de novo with Bismark (no reference genome) and masked C/T SNPs from the RAD-seq of the same fish. Deposit: 24
     RRBS runs (DD03-21, NN42-57, DN23-38, ND60-80) and 24 RAD runs of the same fish with separate BioSamples; library
-    selection deposited as ''PolyA'' (wrong). Sex not recorded (''missing'').'
+    selection deposited as ''PolyA'' (wrong). Sex not recorded (''missing'').
+    Claimed 2026-12-23: BioSample ecotype F1_DwarfFXNormalM matches the DN sample names (dwarf female x normal male) and F1_NormalFXDwarfM the ND names; levels kept as deposited. The deposit holds six libraries in every group, including six ND hybrids, so the library the authors dropped for low coverage is kept here and left to the QC gate.'
   source_links:
   - https://doi.org/10.1126/sciadv.aaw1644
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA501856

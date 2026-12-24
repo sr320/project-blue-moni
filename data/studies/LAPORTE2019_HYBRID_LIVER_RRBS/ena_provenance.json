@@ -1,0 +1,54 @@
+{
+  "study_id": "LAPORTE2019_HYBRID_LIVER_RRBS",
+  "bioproject": "PRJNA501856",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA501856&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "ecotype"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 24,
+    "RAD-Seq": 24
+  },
+  "n_runs": 24,
+  "n_libraries": 24,
+  "n_biosamples": 24,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2000"
+  ],
+  "group_sizes_runs": {
+    "Dwarf": 6,
+    "F1_DwarfFXNormalM": 6,
+    "F1_NormalFXDwarfM": 6,
+    "Normal": 6
+  },
+  "group_sizes_libraries": {
+    "Dwarf": 6,
+    "F1_DwarfFXNormalM": 6,
+    "F1_NormalFXDwarfM": 6,
+    "Normal": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 41262330293,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/LAPORTE2019_HYBRID_LIVER_RRBS/samplesheet.tsv": "7e2f83aed84221ba39b2b96079035aad98446df3f50c37953623286e00750be9",
+    "data/studies/LAPORTE2019_HYBRID_LIVER_RRBS/fastq_manifest.tsv": "f2ee3330abe7e412bb94ae2df0c200d383f095d5f2e79f703c40ff8c0d17d82b"
+  },
+  "runs_not_kept": {
+    "RAD-Seq": 24
+  }
+}
