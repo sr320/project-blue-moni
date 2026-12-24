@@ -1,0 +1,139 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: LAPORTE2019_HYBRID_LIVER_RRBS
+part: null
+generated_on: '2026-12-24'
+nextflow_run: tiny_kay
+commit: ec52594606d0380ab63076e8d30214ab7d60928a
+genome_assembly: GCF_020615455.1
+chemistry: rrbs
+snp_mask: null
+libraries: 24
+passed: 24
+failed: []
+qc:
+  mapping_pct:
+    n: 24
+    median: 44.85
+    mean: 44.53
+    min: 30.2
+    max: 46.7
+    sd: 3.14
+  duplication_pct: null
+  conversion_pct:
+    n: 24
+    median: 99.3
+    mean: 99.31
+    min: 99.24
+    max: 99.38
+    sd: 0.03
+  cpgs_5x:
+    n: 24
+    median: 2411104.0
+    mean: 2412092.58
+    min: 1950285.0
+    max: 2691733.0
+    sd: 179377.74
+  mean_depth:
+    n: 24
+    median: 11.5
+    mean: 11.09
+    min: 8.4
+    max: 12.97
+    sd: 1.34
+cpg_methylation_pct:
+  n: 24
+  median: 81.64
+  mean: 81.84
+  min: 78.45
+  max: 86.22
+  sd: 1.59
+by_factor:
+- factor_id: cross
+  column: condition
+  reference_level: Normal
+  levels:
+  - level: Normal
+    n: 6
+    median: 81.31
+    mean: 81.28
+    min: 79.43
+    max: 82.97
+    sd: 1.27
+  - level: Dwarf
+    n: 6
+    median: 82.72
+    mean: 82.34
+    min: 80.38
+    max: 83.63
+    sd: 1.2
+  - level: F1_DwarfFXNormalM
+    n: 6
+    median: 80.84
+    mean: 80.95
+    min: 78.45
+    max: 83.21
+    sd: 1.57
+  - level: F1_NormalFXDwarfM
+    n: 6
+    median: 82.32
+    mean: 82.8
+    min: 81.25
+    max: 86.22
+    sd: 1.82
+by_condition:
+- condition: Dwarf
+  n: 6
+  median: 82.72
+  mean: 82.34
+  min: 80.38
+  max: 83.63
+  sd: 1.2
+- condition: F1_DwarfFXNormalM
+  n: 6
+  median: 80.84
+  mean: 80.95
+  min: 78.45
+  max: 83.21
+  sd: 1.57
+- condition: F1_NormalFXDwarfM
+  n: 6
+  median: 82.32
+  mean: 82.8
+  min: 81.25
+  max: 86.22
+  sd: 1.82
+- condition: Normal
+  n: 6
+  median: 81.31
+  mean: 81.28
+  min: 79.43
+  max: 82.97
+  sd: 1.27
+genes:
+  universe: 60366
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 28472
+    meth_pct:
+      n: 28472
+      median: 88.54
+      mean: 76.53
+      min: 0.18
+      max: 98.83
+      sd: 26.38
+    methylated_ge_50pct: 24166
+  promoter:
+    covered_in_all: 8368
+    meth_pct:
+      n: 8368
+      median: 2.88
+      mean: 28.83
+      min: 0.12
+      max: 98.4
+      sd: 38.3
+    methylated_ge_50pct: 2444
+methylomes:
+  files: 120
+  bytes: 853663227
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/LAPORTE2019_HYBRID_LIVER_RRBS/GCF_020615455.1/
