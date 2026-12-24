@@ -39,7 +39,19 @@ paired_rnaseq:
 themes:
 - life_history
 - development
-factors: []
+factors:
+- factor_id: group
+  factor_original: 'sampling week and photoperiod series: Week 1 (before the artificial winter), Week 10 (after 8 h light winter), Week 19 (smolt, before seawater), Week 25 (after seawater transfer); ''control'' = constant 24 h light tanks 3-4 (BioSample descriptions)'
+  factor_standardized: life_history
+  levels:
+  - 'Week_1'
+  - 'Week_10'
+  - 'Week_10_control'
+  - 'Week_19'
+  - 'Week_19_control'
+  - 'Week_25'
+  - 'Week_25_control'
+  reference_level: 'Week_1'
 goals:
 - 1
 - 2
@@ -70,7 +82,8 @@ provenance:
     (3 at week 25) of the main series only. Ovation RRBS Methyl-Seq (NuGEN; MspI), Epitect Fast bisulfite, HiSeq
     X 2 x 150 bp (Novogene); R2 reads start with diversity bases then CGG/TGG (checked on ERR10962117). Mapped with
     Bismark to ICSASG_v2. Sex is in the paper''s S1 table, not the deposit. Population/strain not stated in the
-    deposit.'
+    deposit.
+    Claimed 2026-12-23: group levels are the BioSample description prefixes (''Week N'' or ''Week N control''); Week 1 precedes the split into the winter and constant-light series.'
   source_links:
   - https://doi.org/10.1371/journal.pone.0302388
   - https://www.ebi.ac.uk/ena/browser/view/PRJEB60411

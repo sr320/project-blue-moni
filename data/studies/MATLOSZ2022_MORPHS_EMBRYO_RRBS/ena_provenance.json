@@ -1,0 +1,75 @@
+{
+  "study_id": "MATLOSZ2022_MORPHS_EMBRYO_RRBS",
+  "bioproject": "PRJEB45551",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB45551&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "ecotype",
+    "dev_stage"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 48
+  },
+  "n_runs": 48,
+  "n_libraries": 48,
+  "n_biosamples": 48,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina MiSeq"
+  ],
+  "group_sizes_runs": {
+    "LB_100_ts": 3,
+    "LB_150_ts": 3,
+    "LB_200_ts": 3,
+    "LB_50_ts": 3,
+    "PI_100_ts": 3,
+    "PI_150_ts": 3,
+    "PI_200_ts": 3,
+    "PI_50_ts": 3,
+    "PL_100_ts": 3,
+    "PL_150_ts": 3,
+    "PL_200_ts": 3,
+    "PL_50_ts": 3,
+    "SB_100_ts": 3,
+    "SB_150_ts": 3,
+    "SB_200_ts": 3,
+    "SB_50_ts": 3
+  },
+  "group_sizes_libraries": {
+    "LB_100_ts": 3,
+    "LB_150_ts": 3,
+    "LB_200_ts": 3,
+    "LB_50_ts": 3,
+    "PI_100_ts": 3,
+    "PI_150_ts": 3,
+    "PI_200_ts": 3,
+    "PI_50_ts": 3,
+    "PL_100_ts": 3,
+    "PL_150_ts": 3,
+    "PL_200_ts": 3,
+    "PL_50_ts": 3,
+    "SB_100_ts": 3,
+    "SB_150_ts": 3,
+    "SB_200_ts": 3,
+    "SB_50_ts": 3
+  },
+  "min_group_libraries": 3,
+  "total_fastq_bytes": 50833063992,
+  "fastq_sources": {
+    "fastq_ftp": 48,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/MATLOSZ2022_MORPHS_EMBRYO_RRBS/samplesheet.tsv": "d8df645b239e869bbd802ba78c4ccdc31b478b6d0ea2222f29dd3207e17c7b64",
+    "data/studies/MATLOSZ2022_MORPHS_EMBRYO_RRBS/fastq_manifest.tsv": "7fce20ea3f8d0f5752dd5a6ea129e983b52eb254f1703308555d7258920629da"
+  }
+}

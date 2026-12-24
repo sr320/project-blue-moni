@@ -1,0 +1,49 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: LAPORTE2019_HYBRID_LIVER_RRBS
+assembly: GCF_020615455.1
+date: '2026-12-24'
+decided_by: STEVEN
+library_type: directional
+bismark_mode_args: ''
+trim_args: --three_prime_clip_r1 4
+swap_mates: []
+overrides_suggestion: []
+note: 'Directional (100% original strands), 46-47% mapping. Read-1 3-prime end shows raised non-CpG methylation
+  (SRR8136688: 3.35% against 0.67% mid-read), so the suggested --three_prime_clip_r1 4 is used without a clipped
+  rerun. 100 bp single-end HiSeq 2000.'
+suggestion:
+  library_type: directional
+  bismark_mode_args: ''
+  trim_args: --three_prime_clip_r1 4
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are directional
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): SRR8136688 read 1 3'' end, 3.35% against 0.67%'
+pilot_run:
+  pilot_samples:
+  - SRR8136687
+  - SRR8136688
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: tender_mclean
+libraries:
+  SRR8136687:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 46.0%, non_directional 46.0%, pbat 2.4%'
+    - 0.3% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR8136688:
+    library_type: directional
+    evidence:
+    - 'mapping: directional 47.0%, non_directional 47.0%, pbat 2.4%'
+    - 0.2% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 3'' end: clip 4 (CHH 3.35% against 0.67%)'

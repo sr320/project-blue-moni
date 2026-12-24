@@ -41,7 +41,14 @@ paired_rnaseq:
 themes:
 - life_history
 - genotype_or_population
-factors: []
+factors:
+- factor_id: group
+  factor_original: 'gravid diploid females against sterile triploid females from one farm (BioSample sample_title); ploidy and maturation are confounded'
+  factor_standardized: genotype_or_population
+  levels:
+  - 'Gravid'
+  - 'Sterile'
+  reference_level: 'Gravid'
 goals:
 - 1
 - 2

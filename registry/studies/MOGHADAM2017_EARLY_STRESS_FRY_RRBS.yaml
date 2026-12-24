@@ -40,7 +40,16 @@ paired_rnaseq:
 themes:
 - handling_or_confinement
 - temperature
-factors: []
+factors:
+- factor_id: stress
+  factor_original: 'cold shock (to 0 C) plus 1 min air exposure during embryogenesis (E), the yolk-sac stage (PH), both (EPH) or never (Control); whole fry before first feeding (library names)'
+  factor_standardized: handling_or_confinement
+  levels:
+  - 'Control'
+  - 'E'
+  - 'PH'
+  - 'EPH'
+  reference_level: 'Control'
 goals:
 - 1
 - 2

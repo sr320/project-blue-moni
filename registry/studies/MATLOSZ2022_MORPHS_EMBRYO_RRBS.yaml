@@ -38,7 +38,25 @@ paired_rnaseq:
 themes:
 - development
 - genotype_or_population
-factors: []
+factors:
+- factor_id: ecotype
+  factor_original: 'the four sympatric Lake Thingvallavatn morphs: planktivorous (PL), large benthivorous (LB), piscivorous (PI) and small benthivorous (SB) charr (BioSample ecotype)'
+  factor_standardized: genotype_or_population
+  levels:
+  - 'PL'
+  - 'LB'
+  - 'PI'
+  - 'SB'
+  reference_level: 'PL'
+- factor_id: stage
+  factor_original: 'embryos at 50, 100, 150 or 200 tau-somite units (BioSample dev_stage)'
+  factor_standardized: development
+  levels:
+  - '50_ts'
+  - '100_ts'
+  - '150_ts'
+  - '200_ts'
+  reference_level: '50_ts'
 goals:
 - 1
 - 2
@@ -65,7 +83,8 @@ provenance:
     ecotype; ''sex: Male'' on samples is probably the sire (not interpreted). MiSeq paired, R1 up to 301 bp. MspI
     confirmed from read starts (2000 reads of ERR6018935: 85% CGG/TGG). Not confirmed: embryo pooling, the assembly
     used, spike-ins. The paper is not cited by accession in Europe PMC; the deposit''s title, centre and design
-    match the paper.'
+    match the paper.
+    Claimed 2026-12-23: stage levels are the deposited dev_stage values with the space made an underscore (50 ts -> 50_ts). BioSample sample_title is the family (year, morph, family number, e.g. 17PL30), and the same families recur across stages, so libraries of one family at different stages are siblings, not repeated measures of one embryo.'
   source_links:
   - https://doi.org/10.1111/mec.16620
   - https://www.ebi.ac.uk/ena/browser/view/PRJEB45551
