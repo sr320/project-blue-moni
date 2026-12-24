@@ -1,0 +1,89 @@
+{
+  "study_id": "HARVEY2024_SMOLT_LIVER_RRBS",
+  "bioproject": "PRJEB60411",
+  "date_generated": "2026-12-23",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB60411&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format%2Csample_description&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "group"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 27
+  },
+  "n_runs": 27,
+  "n_libraries": 27,
+  "n_biosamples": 27,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "HiSeq X Five"
+  ],
+  "group_sizes_runs": {
+    "Week_1": 4,
+    "Week_10": 4,
+    "Week_10_control": 4,
+    "Week_19": 4,
+    "Week_19_control": 4,
+    "Week_25": 3,
+    "Week_25_control": 4
+  },
+  "group_sizes_libraries": {
+    "Week_1": 4,
+    "Week_10": 4,
+    "Week_10_control": 4,
+    "Week_19": 4,
+    "Week_19_control": 4,
+    "Week_25": 3,
+    "Week_25_control": 4
+  },
+  "min_group_libraries": 3,
+  "total_fastq_bytes": 144621684784,
+  "fastq_sources": {
+    "fastq_ftp": 27,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/HARVEY2024_SMOLT_LIVER_RRBS/samplesheet.tsv": "945c040995954535ee3afe955c809d7c34c74479c941a115c6b3cf339650ce26",
+    "data/studies/HARVEY2024_SMOLT_LIVER_RRBS/fastq_manifest.tsv": "a5b59718e7734ac391a811e850c4e72c646612dba744123a7ec84a97a67a9ad5"
+  },
+  "run_labels": {
+    "field": "sample_description",
+    "pattern": "^(?P<group>Week [0-9]+(?: control)?), (?P<water>[A-Za-z]+), (?P<light>[0-9]+h) light, tank (?P<tank>[0-9]), fish (?P<fish>[0-9]+), ?fresh liver tissue$",
+    "labels": {
+      "ERR10962117": "Week 1, Freshwater, 24h light, tank 1, fish 2, fresh liver tissue",
+      "ERR10962118": "Week 1, Freshwater, 24h light, tank 1, fish 4,fresh liver tissue",
+      "ERR10962119": "Week 1, Freshwater, 24h light, tank 2, fish 2, fresh liver tissue",
+      "ERR10962120": "Week 1, Freshwater, 24h light, tank 2, fish 4,fresh liver tissue",
+      "ERR10962121": "Week 10, Freshwater, 8h light, tank 1, fish 2, fresh liver tissue",
+      "ERR10962122": "Week 10, Freshwater, 8h light, tank 1, fish 4,fresh liver tissue",
+      "ERR10962123": "Week 10, Freshwater, 8h light, tank 2, fish 2,fresh liver tissue",
+      "ERR10962124": "Week 10, Freshwater, 8h light, tank 2, fish 4,fresh liver tissue",
+      "ERR10962125": "Week 10 control, Freshwater, 24h light, tank 3, fish 2,fresh liver tissue",
+      "ERR10962126": "Week 10 control, Freshwater, 24h light, tank 3, fish 4,fresh liver tissue",
+      "ERR10962127": "Week 10 control, Freshwater, 24h light, tank 4, fish 2,fresh liver tissue",
+      "ERR10962128": "Week 10 control, Freshwater, 24h light, tank 4, fish 4,fresh liver tissue",
+      "ERR10962129": "Week 19, Freshwater, 24h light, tank 1, fish 2, fresh liver tissue",
+      "ERR10962130": "Week 19, Freshwater, 24h light, tank 1, fish 4,fresh liver tissue",
+      "ERR10962131": "Week 19, Freshwater, 24h light, tank 2, fish 2,fresh liver tissue",
+      "ERR10962132": "Week 19, Freshwater, 24h light, tank 2, fish 24,fresh liver tissue",
+      "ERR10962133": "Week 19 control, Freshwater, 24h light, tank 3, fish 2,fresh liver tissue",
+      "ERR10962134": "Week 19 control, Freshwater, 24h light, tank 3, fish 4,fresh liver tissue",
+      "ERR10962135": "Week 19 control, Freshwater, 24h light, tank 4, fish 2,fresh liver tissue",
+      "ERR10962136": "Week 19 control, Freshwater, 24h light, tank 4, fish 4,fresh liver tissue",
+      "ERR10962137": "Week 25, Saltwater, 24h light, tank 1, fish 2, fresh liver tissue",
+      "ERR10962138": "Week 25, Saltwater, 24h light, tank 2, fish 2, fresh liver tissue",
+      "ERR10962139": "Week 25, Saltwater, 24h light, tank 2, fish 4, fresh liver tissue",
+      "ERR10962140": "Week 25 control, Saltwater, 24h light, tank 3, fish 2, fresh liver tissue",
+      "ERR10962141": "Week 25 control, Saltwater, 24h light, tank 3, fish 4, fresh liver tissue",
+      "ERR10962142": "Week 25 control, Saltwater, 24h light, tank 4, fish 2, fresh liver tissue",
+      "ERR10962143": "Week 25 control, Saltwater, 24h light, tank 4, fish 4, fresh liver tissue"
+    }
+  }
+}

@@ -272,6 +272,9 @@ process BISMARK_FILTER_NON_CONVERSION {
 
     script:
     def stem = bam.name.replaceAll(/\.bam$/, '')
+    // RRBS skips deduplication, so the BAM is <sample>.bam and the report
+    // already has its final name: mv onto itself would fail the task.
+    def rename_report = stem == sample_id ? '' : "mv ${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt"
     """
     FLAG=\$(samtools view ${bam} 2>/dev/null | head -1 | cut -f2)
     MODE="--single"
@@ -280,7 +283,7 @@ process BISMARK_FILTER_NON_CONVERSION {
     perl \$(command -v filter_non_conversion) \$MODE ${filter_args} ${bam}
     mkdir -p filtered
     mv ${stem}.nonCG_filtered.bam filtered/${bam.name}
-    mv ${stem}.non-conversion_filtering.txt ${sample_id}.non-conversion_filtering.txt
+    ${rename_report}
     rm -f ${stem}.nonCG_removed_seqs.bam
     """
 

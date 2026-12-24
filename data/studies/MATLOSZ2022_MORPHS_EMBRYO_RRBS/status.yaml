@@ -1,0 +1,41 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: MATLOSZ2022_MORPHS_EMBRYO_RRBS
+accession: PRJEB45551
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-23'
+nextflow_run: nauseous_stallman
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-23'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-24'
+  machine: klone
+  note: 48 libraries aligned; median mapping 60.25%
+- stage: called
+  date: '2026-12-24'
+  machine: klone
+  note: CpG calls for 48 libraries (run nauseous_stallman)
+- stage: qc_passed
+  date: '2026-12-24'
+  machine: klone
+  note: '45 of 48 libraries pass the QC gate; failed: ERR6018960, ERR6018961, ERR6018963'
+- stage: summarized
+  date: '2026-12-24'
+  machine: klone
+  note: summaries committed; 240 files on gannet
+assemblies:
+  GCF_045679555.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-24'
+    machine: klone
+    nextflow_run: nauseous_stallman
+    note: summaries committed; 240 files on gannet

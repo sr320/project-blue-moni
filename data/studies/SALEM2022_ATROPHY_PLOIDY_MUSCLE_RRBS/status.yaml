@@ -1,0 +1,41 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS
+accession: PRJNA431930
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-23'
+nextflow_run: loving_hugle
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-23'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-23'
+  machine: klone
+  note: 8 libraries aligned; median mapping 58.85%
+- stage: called
+  date: '2026-12-23'
+  machine: klone
+  note: CpG calls for 8 libraries (run loving_hugle)
+- stage: qc_passed
+  date: '2026-12-23'
+  machine: klone
+  note: 8 of 8 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-23'
+  machine: klone
+  note: summaries committed; 40 files on gannet
+assemblies:
+  GCF_013265735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-23'
+    machine: klone
+    nextflow_run: loving_hugle
+    note: summaries committed; 40 files on gannet

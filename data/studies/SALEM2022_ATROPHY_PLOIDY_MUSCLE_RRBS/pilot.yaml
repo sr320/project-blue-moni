@@ -1,0 +1,45 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: SALEM2022_ATROPHY_PLOIDY_MUSCLE_RRBS
+assembly: GCF_013265735.2
+date: '2026-12-23'
+decided_by: STEVEN
+library_type: non_directional
+bismark_mode_args: --non_directional
+trim_args: ''
+swap_mates: []
+overrides_suggestion: []
+note: null
+suggestion:
+  library_type: non_directional
+  bismark_mode_args: --non_directional
+  trim_args: ''
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are non_directional
+pilot_run:
+  pilot_samples:
+  - SRR18670476
+  - SRR18670477
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: focused_maxwell
+libraries:
+  SRR18670476:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 26.6%, non_directional 59.2%, pbat 33.9%'
+    - 56.4% of non-directional alignments on complementary strands
+    biased_ends: []
+  SRR18670477:
+    library_type: non_directional
+    evidence:
+    - 'mapping: directional 22.2%, non_directional 58.6%, pbat 37.7%'
+    - 63.5% of non-directional alignments on complementary strands
+    biased_ends: []

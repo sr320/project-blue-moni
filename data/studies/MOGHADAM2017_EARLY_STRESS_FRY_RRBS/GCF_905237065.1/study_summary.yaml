@@ -1,0 +1,139 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: MOGHADAM2017_EARLY_STRESS_FRY_RRBS
+part: null
+generated_on: '2026-12-23'
+nextflow_run: kickass_borg
+commit: d79a31ae1db2bad860b7122f6d88c6813d942e52
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 24
+passed: 24
+failed: []
+qc:
+  mapping_pct:
+    n: 24
+    median: 50.35
+    mean: 50.35
+    min: 48.4
+    max: 52.2
+    sd: 1.06
+  duplication_pct: null
+  conversion_pct:
+    n: 24
+    median: 99.02
+    mean: 99.01
+    min: 98.81
+    max: 99.15
+    sd: 0.08
+  cpgs_5x:
+    n: 24
+    median: 3957758.0
+    mean: 3941477.08
+    min: 3420076.0
+    max: 4241723.0
+    sd: 188669.28
+  mean_depth:
+    n: 24
+    median: 8.4
+    mean: 8.42
+    min: 6.82
+    max: 10.21
+    sd: 0.78
+cpg_methylation_pct:
+  n: 24
+  median: 77.69
+  mean: 77.62
+  min: 76.25
+  max: 78.73
+  sd: 0.7
+by_factor:
+- factor_id: stress
+  column: stress
+  reference_level: Control
+  levels:
+  - level: Control
+    n: 6
+    median: 76.85
+    mean: 76.97
+    min: 76.25
+    max: 78.08
+    sd: 0.62
+  - level: E
+    n: 6
+    median: 77.96
+    mean: 78.02
+    min: 77.67
+    max: 78.62
+    sd: 0.35
+  - level: PH
+    n: 6
+    median: 77.09
+    mean: 77.18
+    min: 76.92
+    max: 77.67
+    sd: 0.28
+  - level: EPH
+    n: 6
+    median: 78.4
+    mean: 78.32
+    min: 77.7
+    max: 78.73
+    sd: 0.37
+by_condition:
+- condition: Control
+  n: 6
+  median: 76.85
+  mean: 76.97
+  min: 76.25
+  max: 78.08
+  sd: 0.62
+- condition: E
+  n: 6
+  median: 77.96
+  mean: 78.02
+  min: 77.67
+  max: 78.62
+  sd: 0.35
+- condition: EPH
+  n: 6
+  median: 78.4
+  mean: 78.32
+  min: 77.7
+  max: 78.73
+  sd: 0.37
+- condition: PH
+  n: 6
+  median: 77.09
+  mean: 77.18
+  min: 76.92
+  max: 77.67
+  sd: 0.28
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 38988
+    meth_pct:
+      n: 38988
+      median: 80.22
+      mean: 71.43
+      min: 0.75
+      max: 97.37
+      sd: 22.21
+    methylated_ge_50pct: 31916
+  promoter:
+    covered_in_all: 20923
+    meth_pct:
+      n: 20923
+      median: 23.49
+      mean: 36.92
+      min: 0.95
+      max: 98.27
+      sd: 28.15
+    methylated_ge_50pct: 5448
+methylomes:
+  files: 120
+  bytes: 1272406402
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/MOGHADAM2017_EARLY_STRESS_FRY_RRBS/GCF_905237065.1/

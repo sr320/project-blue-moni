@@ -1,0 +1,9 @@
+sample_id	run_accession	fastq_1	fastq_2	library_id	label	sample_accession	sample_alias	condition	group	fish	library_strategy	library_layout	instrument_model	read_count
+SRR18670476	SRR18670476	SRR18670476_1.fastq.gz	SRR18670476_2.fastq.gz	SRX14772202	Sterile fish muscel-2	SAMN08426501	I2	Sterile	Sterile	2	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	58468937
+SRR18670477	SRR18670477	SRR18670477_1.fastq.gz	SRR18670477_2.fastq.gz	SRX14772201	Sterile fish muscel-1	SAMN08426500	I1	Sterile	Sterile	1	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	44416569
+SRR18670478	SRR18670478	SRR18670478_1.fastq.gz	SRR18670478_2.fastq.gz	SRX14772200	Sterile fish muscel-4	SAMN08426503	I4	Sterile	Sterile	4	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	40455442
+SRR18670479	SRR18670479	SRR18670479_1.fastq.gz	SRR18670479_2.fastq.gz	SRX14772199	Sterile fish muscel-3	SAMN08426502	I3	Sterile	Sterile	3	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	38528471
+SRR18670480	SRR18670480	SRR18670480_1.fastq.gz	SRR18670480_2.fastq.gz	SRX14772198	Gravid fish muscel-2	SAMN08426497	G2	Gravid	Gravid	2	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	41808517
+SRR18670481	SRR18670481	SRR18670481_1.fastq.gz	SRR18670481_2.fastq.gz	SRX14772197	Gravid fish muscel-1	SAMN08426496	G1	Gravid	Gravid	1	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	46388535
+SRR18670482	SRR18670482	SRR18670482_1.fastq.gz	SRR18670482_2.fastq.gz	SRX14772196	Gravid fish muscel-4	SAMN08426499	G4	Gravid	Gravid	4	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	45736259
+SRR18670483	SRR18670483	SRR18670483_1.fastq.gz	SRR18670483_2.fastq.gz	SRX14772195	Gravid fish muscel-3	SAMN08426498	G3	Gravid	Gravid	3	Bisulfite-Seq	PAIRED	Illumina HiSeq 4000	47538195
