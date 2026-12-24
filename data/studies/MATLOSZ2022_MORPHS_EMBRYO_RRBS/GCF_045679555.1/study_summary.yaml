@@ -1,0 +1,229 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: MATLOSZ2022_MORPHS_EMBRYO_RRBS
+part: null
+generated_on: '2026-12-24'
+nextflow_run: nauseous_stallman
+commit: 5a04a41937c3f051e0ddcf8b74823caef2e36cd1
+genome_assembly: GCF_045679555.1
+chemistry: rrbs
+snp_mask: null
+libraries: 48
+passed: 45
+failed:
+- sample_id: ERR6018960
+  reasons: 371284 CpGs at >=5x < 500000
+- sample_id: ERR6018961
+  reasons: 313713 CpGs at >=5x < 500000
+- sample_id: ERR6018963
+  reasons: 471461 CpGs at >=5x < 500000
+qc:
+  mapping_pct:
+    n: 48
+    median: 60.25
+    mean: 59.63
+    min: 38.2
+    max: 64.9
+    sd: 4.2
+  duplication_pct: null
+  conversion_pct:
+    n: 48
+    median: 99.38
+    mean: 99.37
+    min: 99.06
+    max: 99.61
+    sd: 0.12
+  cpgs_5x:
+    n: 48
+    median: 1001790.0
+    mean: 966670.0
+    min: 313713.0
+    max: 1279922.0
+    sd: 219648.8
+  mean_depth:
+    n: 48
+    median: 4.33
+    mean: 3.98
+    min: 1.65
+    max: 5.57
+    sd: 1.05
+cpg_methylation_pct:
+  n: 45
+  median: 77.0
+  mean: 77.72
+  min: 73.26
+  max: 83.33
+  sd: 3.08
+by_factor:
+- factor_id: ecotype
+  column: ecotype
+  reference_level: PL
+  levels:
+  - level: PL
+    n: 10
+    median: 76.6
+    mean: 77.51
+    min: 73.72
+    max: 82.55
+    sd: 3.45
+  - level: LB
+    n: 12
+    median: 77.35
+    mean: 77.55
+    min: 73.26
+    max: 83.33
+    sd: 3.18
+  - level: PI
+    n: 11
+    median: 77.13
+    mean: 77.92
+    min: 73.68
+    max: 83.14
+    sd: 3.3
+  - level: SB
+    n: 12
+    median: 77.17
+    mean: 77.89
+    min: 74.59
+    max: 82.54
+    sd: 2.82
+by_condition:
+- condition: LB_100_ts
+  n: 3
+  median: 77.88
+  mean: 77.97
+  min: 77.71
+  max: 78.33
+  sd: 0.32
+- condition: LB_150_ts
+  n: 3
+  median: 76.18
+  mean: 76.41
+  min: 76.04
+  max: 77.0
+  sd: 0.52
+- condition: LB_200_ts
+  n: 3
+  median: 73.78
+  mean: 73.78
+  min: 73.26
+  max: 74.32
+  sd: 0.53
+- condition: LB_50_ts
+  n: 3
+  median: 81.57
+  mean: 82.04
+  min: 81.21
+  max: 83.33
+  sd: 1.13
+- condition: PI_100_ts
+  n: 2
+  median: 76.42
+  mean: 76.42
+  min: 76.26
+  max: 76.58
+  sd: 0.22
+- condition: PI_150_ts
+  n: 3
+  median: 77.25
+  mean: 77.43
+  min: 77.13
+  max: 77.9
+  sd: 0.41
+- condition: PI_200_ts
+  n: 3
+  median: 75.11
+  mean: 74.64
+  min: 73.68
+  max: 75.13
+  sd: 0.83
+- condition: PI_50_ts
+  n: 3
+  median: 83.1
+  mean: 82.7
+  min: 81.86
+  max: 83.14
+  sd: 0.73
+- condition: PL_100_ts
+  n: 1
+  median: 75.99
+  mean: 75.99
+  min: 75.99
+  max: 75.99
+  sd: null
+- condition: PL_150_ts
+  n: 3
+  median: 76.7
+  mean: 76.82
+  min: 76.5
+  max: 77.25
+  sd: 0.39
+- condition: PL_200_ts
+  n: 3
+  median: 74.1
+  mean: 74.02
+  min: 73.72
+  max: 74.24
+  sd: 0.27
+- condition: PL_50_ts
+  n: 3
+  median: 82.06
+  mean: 82.2
+  min: 81.99
+  max: 82.55
+  sd: 0.31
+- condition: SB_100_ts
+  n: 3
+  median: 78.0
+  mean: 78.31
+  min: 77.6
+  max: 79.33
+  sd: 0.9
+- condition: SB_150_ts
+  n: 3
+  median: 76.5
+  mean: 76.44
+  min: 76.08
+  max: 76.74
+  sd: 0.34
+- condition: SB_200_ts
+  n: 3
+  median: 74.65
+  mean: 74.84
+  min: 74.59
+  max: 75.3
+  sd: 0.39
+- condition: SB_50_ts
+  n: 3
+  median: 82.09
+  mean: 81.97
+  min: 81.28
+  max: 82.54
+  sd: 0.64
+genes:
+  universe: 54756
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 23301
+    meth_pct:
+      n: 23301
+      median: 80.02
+      mean: 72.83
+      min: 0.48
+      max: 94.45
+      sd: 19.78
+    methylated_ge_50pct: 20776
+  promoter:
+    covered_in_all: 3318
+    meth_pct:
+      n: 3318
+      median: 4.38
+      mean: 31.81
+      min: 0.21
+      max: 95.36
+      sd: 36.84
+    methylated_ge_50pct: 1199
+methylomes:
+  files: 240
+  bytes: 1412686261
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/MATLOSZ2022_MORPHS_EMBRYO_RRBS/GCF_045679555.1/
