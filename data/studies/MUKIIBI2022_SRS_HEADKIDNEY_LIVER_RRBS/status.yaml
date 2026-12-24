@@ -3,15 +3,42 @@
 study_id: MUKIIBI2022_SRS_HEADKIDNEY_LIVER_RRBS
 accession: PRJNA522369
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-23'
-nextflow_run: null
+nextflow_run: grave_watson
 notes: null
 history:
 - stage: claimed
   date: '2026-12-23'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-24'
+  machine: klone
+  note: 66 libraries aligned; median mapping 53.4%
+- stage: called
+  date: '2026-12-24'
+  machine: klone
+  note: CpG calls for 66 libraries (run grave_watson)
+- stage: qc_passed
+  date: '2026-12-24'
+  machine: klone
+  note: '48 of 66 libraries pass the QC gate; failed: SRR8573951, SRR8573958, SRR8573964,
+    SRR8573967, SRR8573968, SRR8573970, SRR8573971, SRR8573973, SRR8573980, SRR8573981,
+    SRR8573983, SRR8573989, SRR8573997, SRR8574001, SRR8574002, SRR8574005, SRR8574008,
+    SRR8574011'
+- stage: summarized
+  date: '2026-12-24'
+  machine: klone
+  note: summaries committed; 396 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-24'
+    machine: klone
+    nextflow_run: grave_watson
+    note: summaries committed; 396 files on gannet
