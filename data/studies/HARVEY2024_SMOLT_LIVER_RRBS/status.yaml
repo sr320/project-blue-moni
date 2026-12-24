@@ -1,0 +1,42 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: HARVEY2024_SMOLT_LIVER_RRBS
+accession: PRJEB60411
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-23'
+nextflow_run: astonishing_lagrange
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-23'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-23'
+  machine: klone
+  note: 27 libraries aligned; median mapping 24.8%
+- stage: called
+  date: '2026-12-23'
+  machine: klone
+  note: CpG calls for 27 libraries (run astonishing_lagrange)
+- stage: qc_passed
+  date: '2026-12-23'
+  machine: klone
+  note: '22 of 27 libraries pass the QC gate; failed: ERR10962124, ERR10962125, ERR10962128,
+    ERR10962129, ERR10962133'
+- stage: summarized
+  date: '2026-12-23'
+  machine: klone
+  note: summaries committed; 135 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-23'
+    machine: klone
+    nextflow_run: astonishing_lagrange
+    note: summaries committed; 135 files on gannet
