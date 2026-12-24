@@ -3,15 +3,39 @@
 study_id: GAVERY2019_HATCHERY_LIVER_SPERM_RRBS
 accession: PRJNA525072
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-23'
-nextflow_run: null
+nextflow_run: high_fermat
 notes: null
 history:
 - stage: claimed
   date: '2026-12-23'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-24'
+  machine: klone
+  note: 100 libraries aligned; median mapping 60.75%
+- stage: called
+  date: '2026-12-24'
+  machine: klone
+  note: CpG calls for 100 libraries (run high_fermat)
+- stage: qc_passed
+  date: '2026-12-24'
+  machine: klone
+  note: 100 of 100 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-24'
+  machine: klone
+  note: summaries committed; 500 files on gannet
+assemblies:
+  GCF_013265735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-24'
+    machine: klone
+    nextflow_run: high_fermat
+    note: summaries committed; 500 files on gannet

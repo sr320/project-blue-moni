@@ -1,0 +1,175 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: GAVERY2019_HATCHERY_LIVER_SPERM_RRBS
+part: null
+generated_on: '2026-12-24'
+nextflow_run: high_fermat
+commit: 2db2617ef41834269a1933b26d668624d2b7a028
+genome_assembly: GCF_013265735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 100
+passed: 100
+failed: []
+qc:
+  mapping_pct:
+    n: 100
+    median: 60.75
+    mean: 60.33
+    min: 48.2
+    max: 64.6
+    sd: 2.29
+  duplication_pct: null
+  conversion_pct:
+    n: 100
+    median: 99.7
+    mean: 99.69
+    min: 99.56
+    max: 99.73
+    sd: 0.03
+  cpgs_5x:
+    n: 100
+    median: 2260366.5
+    mean: 2231138.77
+    min: 758414.0
+    max: 2746293.0
+    sd: 250306.65
+  mean_depth:
+    n: 100
+    median: 26.04
+    mean: 26.85
+    min: 7.91
+    max: 61.01
+    sd: 7.15
+cpg_methylation_pct:
+  n: 100
+  median: 78.05
+  mean: 77.59
+  min: 72.48
+  max: 83.23
+  sd: 2.24
+by_factor:
+- factor_id: rearing
+  column: treatment
+  reference_level: stream
+  levels:
+  - level: stream
+    n: 50
+    median: 78.03
+    mean: 77.48
+    min: 72.48
+    max: 81.42
+    sd: 2.32
+  - level: hatchery
+    n: 50
+    median: 78.11
+    mean: 77.71
+    min: 73.46
+    max: 83.23
+    sd: 2.16
+- factor_id: tissue
+  column: tissue
+  reference_level: Liver
+  levels:
+  - level: Liver
+    n: 40
+    median: 75.76
+    mean: 75.82
+    min: 72.48
+    max: 79.47
+    sd: 2.09
+  - level: Sperm
+    n: 60
+    median: 78.62
+    mean: 78.78
+    min: 75.72
+    max: 83.23
+    sd: 1.39
+- factor_id: age
+  column: age
+  reference_level: age1
+  levels:
+  - level: age1
+    n: 20
+    median: 73.78
+    mean: 74.16
+    min: 72.48
+    max: 77.15
+    sd: 1.19
+  - level: age2
+    n: 80
+    median: 78.43
+    mean: 78.45
+    min: 74.38
+    max: 83.23
+    sd: 1.48
+by_condition:
+- condition: hatchery_Liver_age1
+  n: 10
+  median: 74.61
+  mean: 74.67
+  min: 73.46
+  max: 76.13
+  sd: 0.84
+- condition: hatchery_Liver_age2
+  n: 10
+  median: 77.61
+  mean: 77.44
+  min: 74.38
+  max: 79.47
+  sd: 1.62
+- condition: hatchery_Sperm_age2
+  n: 30
+  median: 78.57
+  mean: 78.81
+  min: 75.72
+  max: 83.23
+  sd: 1.56
+- condition: stream_Liver_age1
+  n: 10
+  median: 73.48
+  mean: 73.64
+  min: 72.48
+  max: 77.15
+  sd: 1.31
+- condition: stream_Liver_age2
+  n: 10
+  median: 77.46
+  mean: 77.51
+  min: 75.7
+  max: 79.11
+  sd: 1.05
+- condition: stream_Sperm_age2
+  n: 30
+  median: 78.65
+  mean: 78.75
+  min: 76.56
+  max: 81.42
+  sd: 1.23
+genes:
+  universe: 72772
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 23564
+    meth_pct:
+      n: 23564
+      median: 88.5
+      mean: 74.17
+      min: 0.07
+      max: 97.92
+      sd: 28.52
+    methylated_ge_50pct: 19224
+  promoter:
+    covered_in_all: 4821
+    meth_pct:
+      n: 4821
+      median: 0.47
+      mean: 17.34
+      min: 0.06
+      max: 97.7
+      sd: 33.23
+    methylated_ge_50pct: 863
+methylomes:
+  files: 500
+  bytes: 3181847648
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/GAVERY2019_HATCHERY_LIVER_SPERM_RRBS/GCF_013265735.2/
