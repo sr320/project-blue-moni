@@ -1,0 +1,74 @@
+{
+  "study_id": "NARUD2023_MILT_STORAGE_RRBS",
+  "bioproject": "PRJEB61229",
+  "date_generated": "2026-12-24",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB61229&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "storage"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 16
+  },
+  "n_runs": 14,
+  "n_libraries": 14,
+  "n_biosamples": 14,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 4000"
+  ],
+  "group_sizes_runs": {
+    "2C": 4,
+    "8C": 4,
+    "Cryo": 3,
+    "Fresh": 3
+  },
+  "group_sizes_libraries": {
+    "2C": 4,
+    "8C": 4,
+    "Cryo": 3,
+    "Fresh": 3
+  },
+  "min_group_libraries": 3,
+  "total_fastq_bytes": 45002376851,
+  "fastq_sources": {
+    "fastq_ftp": 14,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/NARUD2023_MILT_STORAGE_RRBS/samplesheet.tsv": "6cb9444bc9e32b6bc866981fdd2bd743564c23888958afbeb9d1848a617cb455",
+    "data/studies/NARUD2023_MILT_STORAGE_RRBS/fastq_manifest.tsv": "e4c30d98d0d2d0b599ed1174e46be30a1adccac92f898aab46ec92afb33a6701"
+  },
+  "other_species_runs_dropped": {
+    "Salmo sp. (taxid 8031)": 1,
+    "Salmo trutta (taxid 8032)": 1
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^Laks (?P<male>[0-9]+) - Day (?P<day>[0-9]+) - (?P<storage>[A-Za-z0-9]+)$",
+    "labels": {
+      "ERR11779385": "Laks 3 - Day 1 - Fresh",
+      "ERR11779386": "Laks 5 - Day 1 - Fresh",
+      "ERR11779387": "Laks 7 - Day 1 - Fresh",
+      "ERR11779388": "Laks 1 - Day 4 - 2C",
+      "ERR11779389": "Laks 3 - Day 4 - 2C",
+      "ERR11779390": "Laks 5 - Day 4 - 2C",
+      "ERR11779391": "Laks 7 - Day 4 - 2C",
+      "ERR11779392": "Laks 1 - Day 4 - 8C",
+      "ERR11779393": "Laks 3 - Day 4 - 8C",
+      "ERR11779394": "Laks 5 - Day 4 - 8C",
+      "ERR11779395": "Laks 7 - Day 4 - 8C",
+      "ERR11779396": "Laks 1 - Day 1 - Cryo",
+      "ERR11779397": "Laks 3 - Day 1 - Cryo",
+      "ERR11779398": "Laks 5 - Day 1 - Cryo"
+    }
+  }
+}
