@@ -7,9 +7,14 @@ decided_by: STEVEN
 library_type: directional
 bismark_mode_args: ''
 trim_args: ''
-swap_mates: []
-overrides_suggestion: []
-note: null
+swap_mates:
+- ERR11779392
+- ERR11779394
+overrides_suggestion:
+- swap_mates
+note: 'Full run: ERR11779392 and ERR11779394 (8C) mapped 0.9-1.0% directional with 7% apparent conversion; their
+  read 2 starts CGG/CGA (MspI/TaqI site) and read 1 does not, the reverse of the other 12 libraries. The pilot libraries
+  were not affected.'
 suggestion:
   library_type: directional
   bismark_mode_args: ''
