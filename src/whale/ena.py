@@ -347,6 +347,7 @@ def build_samplesheet(
 
     rows, manifest_rows = [], []
     missing, no_fastq, wrong_count, no_key = [], [], [], []
+    key_raw: dict[str, set] = {}   # library name -> the raw --library-key values that gave it
     sources: dict[str, str] = {}
     unpaired_dropped: dict[str, list[str]] = {}
     for r in sorted(runs, key=lambda x: x["run_accession"]):
@@ -356,11 +357,13 @@ def build_samplesheet(
         if any(v is None for v in values):
             missing.append(f"{r['run_accession']} ({r['sample_accession']})")
         condition = "_".join(_slug(v) for v in values)
-        key_values = [a.get(c) for c in library_key]
-        if any(v is None for v in key_values):
-            no_key.append(f"{r['run_accession']} ({r['sample_accession']})")
+        key_values = tuple(a.get(c) for c in library_key)
+        if any(v is None or not _slug(v) or not str(v).strip() for v in key_values):
+            no_key.append(f"{r['run_accession']} ({r['sample_accession']}: {dict(zip(library_key, key_values, strict=True))})")
         library_id = ("_".join(_slug(v) for v in key_values) if library_key
                       else r.get("experiment_accession") or r["run_accession"])
+        if library_key:
+            key_raw.setdefault(library_id, set()).add(key_values)
 
         source, files, dropped = run_fastq_files(r)
         if source is None:
@@ -392,7 +395,12 @@ def build_samplesheet(
         })
 
     if no_key:
-        raise ENAError(f"{len(no_key)} run(s) lack one of the --library-key attributes {library_key}: {no_key[:5]}")
+        raise ENAError(f"{len(no_key)} run(s) lack a value for one of the --library-key attributes "
+                       f"{library_key}: {no_key[:5]}")
+    collided = {k: sorted(map(str, v)) for k, v in key_raw.items() if len(v) > 1}
+    if collided:
+        raise ENAError(f"different --library-key values give the same library name, which would join "
+                       f"distinct libraries: {dict(list(collided.items())[:5])}")
     if missing:
         raise ENAError(
             f"{len(missing)} run(s) lack one of the condition attributes {condition_attributes}: "
@@ -519,7 +527,9 @@ def merge_library_runs(rows: list[dict]) -> list[dict]:
         out.append(merged)
     if clashes:
         raise ENAError(f"runs grouped into one library by --library-key disagree: {clashes[:5]}. "
-                       "Add the differing attribute to the key, or check the design.")
+                       "If a design attribute differs, the key is missing it (add it to the key); if a "
+                       "deposit column differs (sample_accession, instrument_model, library_layout), these "
+                       "runs may not be one library: check the deposit.")
     return sorted(out, key=lambda x: x["sample_id"])
 
 

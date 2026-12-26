@@ -196,7 +196,7 @@ def backlog_cmd(no_fetch, remote):
 @click.option("--library-key", "library_key", multiple=True,
               help="Attribute identifying a library whose runs were deposited as separate experiments "
                    "(repeatable, e.g. a --label-pattern group for the animal and one for the tissue). "
-                   "Runs with the same values become one sheet row; the workflows join their FASTQ.")
+                   "Runs with the same values become one sheet row; the methylation workflow joins their FASTQ.")
 @click.option("--out", "out_dir", default=None, type=click.Path(),
               help="Output directory (default: data/studies/<study_id>/).")
 def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attributes, extra_attributes,
@@ -259,7 +259,7 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
     if report.get("library_key"):
         n_multi = sum(len(v) > 1 for v in report["library_key"]["runs_per_library"].values())
         click.echo(f"  merged     : {n_multi} libraries from several runs (--library-key "
-                   f"{', '.join(report['library_key']['attributes'])}); the workflows join their FASTQ")
+                   f"{', '.join(report['library_key']['attributes'])}); the methylation workflow joins their FASTQ")
     elif report.get("libraries_with_several_runs"):
         click.echo(click.style(f"\n{len(report['libraries_with_several_runs'])} libraries were sequenced in "
                                "several runs. The workflow processes each run separately; if they are one "

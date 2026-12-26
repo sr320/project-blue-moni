@@ -271,6 +271,24 @@ def test_library_key_attribute_must_exist(monkeypatch, tmp_path):
         _split_sheet(tmp_path, library_key=["animal"])
 
 
+def test_library_key_values_that_slug_alike_are_an_error(monkeypatch, tmp_path):
+    runs = [_run("SRR1", "B1", layout="SINGLE", library_name="L-1"),
+            _run("SRR2", "B1", layout="SINGLE", library_name="L 1")]
+    _project(monkeypatch, runs, {"B1": {"g": "x"}})
+    with pytest.raises(ENAError, match="same library name"):
+        build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["g"],
+                          label_field="library_name", label_pattern=r"^(?P<lib>.+)$", library_key=["lib"])
+
+
+def test_library_key_empty_value_is_an_error(monkeypatch, tmp_path):
+    runs = [_run("SRR1", "B1", layout="SINGLE", library_name="x_1"),
+            _run("SRR2", "B1", layout="SINGLE", library_name="x_")]
+    _project(monkeypatch, runs, {"B1": {"g": "x"}})
+    with pytest.raises(ENAError, match="lack a value"):
+        build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["g"],
+                          label_field="library_name", label_pattern=r"^x_(?P<fish>\d*)$", library_key=["fish"])
+
+
 def test_attribute_clashing_with_sheet_column(monkeypatch, tmp_path):
     _project(monkeypatch, [_run("SRR1", "S1")], {"S1": {"condition": "a"}})
     with pytest.raises(ENAError, match="collide"):
