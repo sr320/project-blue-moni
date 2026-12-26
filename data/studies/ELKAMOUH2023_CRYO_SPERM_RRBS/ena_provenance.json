@@ -1,0 +1,56 @@
+{
+  "study_id": "ELKAMOUH2023_CRYO_SPERM_RRBS",
+  "bioproject": "PRJEB60577",
+  "date_generated": "2026-12-24",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB60577&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "cryoprotectant"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 48
+  },
+  "n_runs": 48,
+  "n_libraries": 48,
+  "n_biosamples": 48,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina NovaSeq 6000"
+  ],
+  "group_sizes_runs": {
+    "DMSO": 12,
+    "MeOH": 12,
+    "fresh": 12,
+    "glycerol": 12
+  },
+  "group_sizes_libraries": {
+    "DMSO": 12,
+    "MeOH": 12,
+    "fresh": 12,
+    "glycerol": 12
+  },
+  "min_group_libraries": 12,
+  "total_fastq_bytes": 304299788635,
+  "fastq_sources": {
+    "fastq_ftp": 48,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/ELKAMOUH2023_CRYO_SPERM_RRBS/samplesheet.tsv": "a9877198c50cdac2e0ea8c16fb48d9916be30d0ea7b2093a18cf88f573b4556b",
+    "data/studies/ELKAMOUH2023_CRYO_SPERM_RRBS/fastq_manifest.tsv": "dcf95fca85b3ab72d27559c664ef1e9cceff406d64843403b9dc9e7c532d50ce"
+  },
+  "design_table": {
+    "path": "data/studies/ELKAMOUH2023_CRYO_SPERM_RRBS/design_from_sample_titles.tsv",
+    "sha256": "e34d68a0f43ec901612b47318d9ff5ea04f302c447e92af4315033cca3b9ff0b",
+    "join_attribute": "sample_title",
+    "source": "parsed from the deposited BioSample sample_title (maleN_treatment); agrees with every run sample_alias"
+  }
+}

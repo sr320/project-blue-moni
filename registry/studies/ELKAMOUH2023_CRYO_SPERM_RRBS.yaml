@@ -36,7 +36,16 @@ paired_rnaseq:
   notes: No RNA-seq in the paper or the deposit.
 themes:
 - cryopreservation
-factors: []
+factors:
+- factor_id: cryoprotectant
+  factor_original: 'sperm of each of 12 mature males split four ways: fresh, or cryopreserved with DMSO, methanol or glycerol (BioSample sample_title maleN_treatment)'
+  factor_standardized: cryopreservation
+  levels:
+  - 'fresh'
+  - 'DMSO'
+  - 'MeOH'
+  - 'glycerol'
+  reference_level: 'fresh'
 goals:
 - 1
 - 2
@@ -59,7 +68,8 @@ provenance:
     four ways: fresh, and cryopreserved with DMSO, methanol or glycerol (12 x 4 = 48 libraries; BioSample titles maleN_fresh
     / _DMSO / _MeOH / _glycerol), so the contrast is within male. Library: MspI digestion, Diagenode Premium RRBS kit
     (Integragen), 2 x 100 bp NovaSeq 6000; mapped to Omyk_1.0. The same fresh-sperm libraries are reused by El Kamouh
-    et al. 2024 (Fish Physiol Biochem, PMID 38427283) to assess RRBS coverage; that is not a separate deposit.'
+    et al. 2024 (Fish Physiol Biochem, PMID 38427283) to assess RRBS coverage; that is not a separate deposit.
+    Claimed 2026-12-24: cryoprotectant and male come from design_from_sample_titles.tsv, parsed from the deposited sample_title (maleN_fresh/_DMSO/_MeOH/_glycerol) and checked against every run sample_alias (N-frais/-DMSO/-MeOH/-gly). Every male gives all four libraries, so the contrast is within male: male is carried in the sample sheet as the blocking attribute.'
   source_links:
   - https://doi.org/10.1038/s41598-023-44803-2
   - https://doi.org/10.1007/s10695-024-01326-5
