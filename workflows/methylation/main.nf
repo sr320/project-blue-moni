@@ -22,7 +22,10 @@
  *
  * The sample sheet (data/studies/<STUDY_ID>/samplesheet.tsv) has columns
  * sample_id, run_accession, fastq_1, fastq_2 (empty for single-end). FASTQ
- * paths are relative to ${params.raw_dir}/<STUDY_ID>/ unless absolute.
+ * paths are relative to ${params.raw_dir}/<STUDY_ID>/ unless absolute. A
+ * library deposited as several runs (`whale fetch-samplesheet --library-key`)
+ * lists its files in fastq_1 and fastq_2 separated by `;`; CONCAT_RUNS joins
+ * them per mate before FASTQC.
  * Libraries in params.swap_mates were deposited with read 1 and read 2
  * exchanged; their fastq_2 is used as read 1 (the samplesheet stays as ENA
  * has it).
@@ -48,6 +51,7 @@ include { CPG_SUMMARY }                   from '../../modules/methylation/qc.nf'
 include { QC_GATE }                       from '../../modules/methylation/qc.nf'
 include { FEATURE_SUMMARY }               from '../../modules/methylation/features.nf'
 include { MANIFEST }                      from '../../modules/methylation/manifest.nf'
+include { CONCAT_RUNS; sheetReads }     from '../../modules/common/concat_runs.nf'
 include { runAssemblies; assemblyOutdir } from '../../modules/common/species.nf'
 include { flag } from '../../modules/common/flags.nf'
 
@@ -257,18 +261,30 @@ workflow {
     def unknown = params.swap_mates.findAll { !(it in sample_ids) }
     if (unknown) error "swap_mates lists samples not in the sample sheet: ${unknown}"
 
-    reads_ch = Channel
+    rows_ch = Channel
         .fromPath(samplesheet)
         .splitCsv(header: true, sep: '\t')
         .map { row ->
-            def reads = [resolveFastq(row.fastq_1), resolveFastq(row.fastq_2)].findAll { it != null }
-            if (!reads) error "no FASTQ for sample ${row.sample_id}"
-            if (row.sample_id in params.swap_mates) {
-                if (reads.size() != 2) error "swap_mates lists ${row.sample_id}, which is not paired-end"
-                reads = swapMates(row.sample_id, reads)
-            }
-            tuple(row.sample_id, reads)
+            def rr = sheetReads(row, { p -> resolveFastq(p) })
+            def swap = row.sample_id in params.swap_mates
+            if (swap && !rr.r2) error "swap_mates lists ${row.sample_id}, which is not paired-end"
+            tuple(row.sample_id, rr.r1, rr.r2, swap)
         }
+        .branch { sample_id, r1, r2, swap ->
+            several: r1.size() > 1
+            single: true
+        }
+    // A library in several runs: joined per mate (read 2's files first if swapped).
+    CONCAT_RUNS(rows_ch.several.map { sample_id, r1, r2, swap ->
+        def files = swap ? r2 + r1 : r1 + r2
+        tuple(sample_id, r2 ? 2 : 1, files*.name.join(',') + (swap ? ' (swap_mates)' : ''), files)
+    })
+    reads_ch = rows_ch.single
+        .map { sample_id, r1, r2, swap ->
+            def reads = r1 + r2
+            tuple(sample_id, swap ? swapMates(sample_id, reads) : reads)
+        }
+        .mix(CONCAT_RUNS.out.reads.map { sample_id, reads -> tuple(sample_id, [reads].flatten()) })
 
     // Shared by every assembly.
     FASTQC(reads_ch)

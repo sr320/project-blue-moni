@@ -12,7 +12,9 @@ In the reads:
 * every CpG is methylated with probability CPG_METHYLATION, on both strands;
 * every other C is unmethylated, so bisulfite converts it to T;
 * S1 is paired-end, S2 single-end, matching tests/fixtures/samplesheet.tsv
-  (S3 there is S1 listed read 2 first, to test params.swap_mates).
+  (S3 there is S1 listed read 2 first, to test params.swap_mates);
+* S4a and S4b are S1's pairs split in two runs (first SPLIT_AT pairs, then the
+  rest): S4 in the sample sheet lists both, to test joining a library's runs.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ READ_LEN = 100
 FRAGMENT = (180, 400)
 ERROR_RATE = 0.002
 N_READS = {"S1": 1500, "S2": 1500}   # pairs for S1, reads for S2
+SPLIT_AT = 700                       # S1's pairs in S4a; the rest in S4b
 
 COMP = str.maketrans("ACGT", "TGCA")
 
@@ -118,6 +121,9 @@ def main() -> None:
         r2.append(fastq(f"S1.{k}/2", with_errors(revcomp(f)[:READ_LEN], rng)))
     write_gz(reads / "S1_1.fastq.gz", "".join(r1))
     write_gz(reads / "S1_2.fastq.gz", "".join(r2))
+    for part, sl in (("S4a", slice(None, SPLIT_AT)), ("S4b", slice(SPLIT_AT, None))):
+        write_gz(reads / f"{part}_1.fastq.gz", "".join(r1[sl]))
+        write_gz(reads / f"{part}_2.fastq.gz", "".join(r2[sl]))
     se = [fastq(f"S2.{k}", with_errors(fragment(seqs, meth, rng)[:READ_LEN], rng)) for k in range(N_READS["S2"])]
     write_gz(reads / "S2_1.fastq.gz", "".join(se))
 

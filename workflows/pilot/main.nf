@@ -33,6 +33,7 @@ include { BISMARK_GENOME_PREPARATION } from '../../modules/methylation/bismark.n
 include { PILOT_SUBSAMPLE }            from '../../modules/methylation/pilot.nf'
 include { PILOT_ALIGN }                from '../../modules/methylation/pilot.nf'
 include { PILOT_REPORT }               from '../../modules/methylation/pilot.nf'
+include { sheetReads }                 from '../../modules/common/concat_runs.nf'
 include { runAssemblies }              from '../../modules/common/species.nf'
 include { flag } from '../../modules/common/flags.nf'
 
@@ -72,10 +73,13 @@ workflow {
     log.info "Pilot of ${params.study_id} on ${asm}: ${wanted.join(', ')} " +
              "(${params.pilot_reads as int} reads each, after skipping ${params.pilot_skip as int})"
 
+    // A library deposited as several runs (fastq_1/fastq_2 list them with `;`):
+    // one run is enough to read orientation and M-bias from, the largest.
     reads_ch = Channel.fromList(rows.findAll { it.sample_id in wanted }.collect { row ->
-        def reads = [resolveFastq(row.fastq_1), resolveFastq(row.fastq_2)].findAll { it != null }
-        if (!reads) error "no FASTQ for sample ${row.sample_id}"
-        tuple(row.sample_id, reads)
+        def rr = sheetReads(row, { p -> resolveFastq(p) })
+        def i = (0..<rr.r1.size()).max { rr.r1[it].size() }
+        if (rr.r1.size() > 1) log.info "${row.sample_id}: ${rr.r1.size()} runs; the pilot reads the largest, ${rr.r1[i].name}"
+        tuple(row.sample_id, [rr.r1[i], rr.r2 ? rr.r2[i] : null].findAll { it != null })
     })
 
     def trim_args = [trimPreset(params.chemistry), params.trim_args].findAll { it }.join(' ')

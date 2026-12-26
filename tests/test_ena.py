@@ -203,6 +203,92 @@ def test_lanes_of_one_library_share_library_id(monkeypatch, tmp_path):
     assert rep["n_libraries"] == 1 and rep["libraries_with_several_runs"] == {"SRX1": 2}
 
 
+# One library deposited as several runs, each its own experiment, the library only in
+# library_name (fish, tissue, origin, then lane and file part), as in PRJNA325786.
+_SPLIT_PATTERN = r"^(?P<fish>\d+)_(?P<tissue>[A-Za-z]+)_(?P<origin>[A-Za-z]+)_(?P<lane>\d+)_(?P<part>\d+)$"
+
+
+def _split_project(monkeypatch):
+    runs = [_run("SRR3", "B1", layout="SINGLE", library_name="7_Sp_Hat_2158_002", read_count="40"),
+            _run("SRR1", "B1", layout="SINGLE", library_name="7_Sp_Hat_104_001", read_count="100"),
+            _run("SRR2", "B2", layout="SINGLE", library_name="9_RBC_Nat_104_001", read_count="250"),
+            _run("SRR4", "B1", layout="SINGLE", library_name="8_Sp_Hat_104_001", read_count="60")]
+    _project(monkeypatch, runs, {"B1": {"g": "sperm_hatchery"}, "B2": {"g": "rbc_natural"}})
+
+
+def _split_sheet(tmp_path, **kw):
+    return build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path,
+                             condition_attributes=["tissue", "origin"], label_field="library_name",
+                             label_pattern=_SPLIT_PATTERN, **kw)
+
+
+def test_library_key_joins_the_runs_of_one_library(monkeypatch, tmp_path):
+    _split_project(monkeypatch)
+    rep = _split_sheet(tmp_path, library_key=["fish", "tissue", "origin"])
+    sheet = {r["sample_id"]: r for r in _read_tsv(tmp_path / "samplesheet.tsv")}
+    assert list(sheet) == ["7_Sp_Hat", "8_Sp_Hat", "9_RBC_Nat"]     # every library named by its key
+    seven = sheet["7_Sp_Hat"]
+    assert seven["run_accession"] == "SRR1;SRR3"                       # run order, not deposit order
+    assert seven["fastq_1"] == "SRR1.fastq.gz;SRR3.fastq.gz" and seven["fastq_2"] == ""
+    assert seven["label"] == "7_Sp_Hat_104_001;7_Sp_Hat_2158_002"
+    assert seven["read_count"] == "140" and seven["library_id"] == "7_Sp_Hat" and seven["condition"] == "Sp_Hat"
+    assert sheet["9_RBC_Nat"]["run_accession"] == "SRR2" and sheet["9_RBC_Nat"]["fastq_1"] == "SRR2.fastq.gz"
+    assert (rep["n_runs"], rep["n_libraries"]) == (4, 3)
+    assert rep["group_sizes_libraries"] == {"RBC_Nat": 1, "Sp_Hat": 2}
+    assert rep["libraries_with_several_runs"] == {"7_Sp_Hat": 2}
+    assert rep["library_key"] == {"attributes": ["fish", "tissue", "origin"],
+                                  "runs_per_library": {"7_Sp_Hat": ["SRR1", "SRR3"], "8_Sp_Hat": ["SRR4"],
+                                                       "9_RBC_Nat": ["SRR2"]}}
+    manifest = _read_tsv(tmp_path / "fastq_manifest.tsv")               # still one row per file
+    assert [m["run_accession"] for m in manifest] == ["SRR1", "SRR2", "SRR3", "SRR4"]
+
+
+def test_library_key_paired_end_keeps_mates_in_step(monkeypatch, tmp_path):
+    runs = [_run("SRR2", "B1", library_name="7_Sp_Hat_104_002"), _run("SRR1", "B1", library_name="7_Sp_Hat_104_001")]
+    _project(monkeypatch, runs, {"B1": {"g": "x"}})
+    _split_sheet(tmp_path, library_key=["fish", "tissue", "origin"])
+    row = _read_tsv(tmp_path / "samplesheet.tsv")[0]
+    assert row["fastq_1"] == "SRR1_1.fastq.gz;SRR2_1.fastq.gz"
+    assert row["fastq_2"] == "SRR1_2.fastq.gz;SRR2_2.fastq.gz"
+
+
+def test_without_library_key_each_run_is_a_sample(monkeypatch, tmp_path):
+    _split_project(monkeypatch)
+    rep = _split_sheet(tmp_path)
+    assert [r["sample_id"] for r in _read_tsv(tmp_path / "samplesheet.tsv")] == ["SRR1", "SRR2", "SRR3", "SRR4"]
+    assert "library_key" not in rep and rep["n_libraries"] == 4
+
+
+def test_library_key_runs_that_disagree_are_an_error(monkeypatch, tmp_path):
+    _split_project(monkeypatch)
+    with pytest.raises(ENAError, match="disagree"):     # fish 7 and 8 would be one library: their fish column differs
+        _split_sheet(tmp_path, library_key=["tissue", "origin"], extra_attributes=["fish"])
+
+
+def test_library_key_attribute_must_exist(monkeypatch, tmp_path):
+    _split_project(monkeypatch)
+    with pytest.raises(ENAError, match="library-key"):
+        _split_sheet(tmp_path, library_key=["animal"])
+
+
+def test_library_key_values_that_slug_alike_are_an_error(monkeypatch, tmp_path):
+    runs = [_run("SRR1", "B1", layout="SINGLE", library_name="L-1"),
+            _run("SRR2", "B1", layout="SINGLE", library_name="L 1")]
+    _project(monkeypatch, runs, {"B1": {"g": "x"}})
+    with pytest.raises(ENAError, match="same library name"):
+        build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["g"],
+                          label_field="library_name", label_pattern=r"^(?P<lib>.+)$", library_key=["lib"])
+
+
+def test_library_key_empty_value_is_an_error(monkeypatch, tmp_path):
+    runs = [_run("SRR1", "B1", layout="SINGLE", library_name="x_1"),
+            _run("SRR2", "B1", layout="SINGLE", library_name="x_")]
+    _project(monkeypatch, runs, {"B1": {"g": "x"}})
+    with pytest.raises(ENAError, match="lack a value"):
+        build_samplesheet("PRJNA1", study_id="X2020_Y", out_dir=tmp_path, condition_attributes=["g"],
+                          label_field="library_name", label_pattern=r"^x_(?P<fish>\d*)$", library_key=["fish"])
+
+
 def test_attribute_clashing_with_sheet_column(monkeypatch, tmp_path):
     _project(monkeypatch, [_run("SRR1", "S1")], {"S1": {"condition": "a"}})
     with pytest.raises(ENAError, match="collide"):

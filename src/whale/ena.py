@@ -25,6 +25,10 @@ Differences from AREE (VENDORED_FROM_AREE.md):
   data_availability.taxon_exception.
 * sample_id is the run accession, which is unique; runs that share an ENA
   experiment (one library sequenced on several lanes) share a library_id.
+  With library_key, runs filed as separate experiments but from one library
+  (the key's attributes, e.g. animal and tissue, are the same) become one
+  row: sample_id is the key, and run_accession, fastq_1 and fastq_2 list the
+  runs in order, separated by `;`. The workflows join them per mate.
 * No methylKit sheet: differential analysis is downstream (PLAN.md §6.3).
 
 Adapted from AREE's src/intake/ena_samplesheet.py (github.com/sr320/AREE).
@@ -258,6 +262,7 @@ def build_samplesheet(
     design_join: str | None = None,
     design_source: str | None = None,
     filter_species: bool = False,
+    library_key: list[str] | None = None,
     repo: Path | None = None,
 ) -> dict:
     """Write samplesheet + FASTQ manifest + provenance for one BioProject.
@@ -272,6 +277,12 @@ def build_samplesheet(
     kept. Every strategy in the project, kept or not, is reported with its run
     count, so paired RNA-seq deposited in the same project is visible.
 
+    `library_key` names attributes (deposited, label-pattern groups or design
+    columns) that identify a library when its runs were deposited as separate
+    experiments. Runs with the same values become one sheet row (see the
+    module docstring); runs of one library must agree on every other sheet
+    column, or it is an error.
+
     Returns the provenance record plus report-only keys for the CLI.
     """
     out_dir = Path(out_dir)
@@ -282,6 +293,7 @@ def build_samplesheet(
         raise ENAError("--design-table and --design-join must be given together.")
     keep = list(library_strategies or METHYLATION_STRATEGIES)
     explicit = bool(library_strategies)
+    library_key = list(library_key or [])
 
     all_runs = fetch_run_report(bioproject, [label_field] if label_field else None)
     strategies_present: dict[str, int] = {}
@@ -334,7 +346,8 @@ def build_samplesheet(
     header = SHEET_FIXED + attr_cols + SHEET_TAIL
 
     rows, manifest_rows = [], []
-    missing, no_fastq, wrong_count = [], [], []
+    missing, no_fastq, wrong_count, no_key = [], [], [], []
+    key_raw: dict[str, set] = {}   # library name -> the raw --library-key values that gave it
     sources: dict[str, str] = {}
     unpaired_dropped: dict[str, list[str]] = {}
     for r in sorted(runs, key=lambda x: x["run_accession"]):
@@ -344,6 +357,13 @@ def build_samplesheet(
         if any(v is None for v in values):
             missing.append(f"{r['run_accession']} ({r['sample_accession']})")
         condition = "_".join(_slug(v) for v in values)
+        key_values = tuple(a.get(c) for c in library_key)
+        if any(v is None or not _slug(v) or not str(v).strip() for v in key_values):
+            no_key.append(f"{r['run_accession']} ({r['sample_accession']}: {dict(zip(library_key, key_values, strict=True))})")
+        library_id = ("_".join(_slug(v) for v in key_values) if library_key
+                      else r.get("experiment_accession") or r["run_accession"])
+        if library_key:
+            key_raw.setdefault(library_id, set()).add(key_values)
 
         source, files, dropped = run_fastq_files(r)
         if source is None:
@@ -365,7 +385,7 @@ def build_samplesheet(
         rows.append({
             "sample_id": r["run_accession"], "run_accession": r["run_accession"],
             "fastq_1": names[0], "fastq_2": names[1] if len(names) > 1 else "",
-            "library_id": r.get("experiment_accession") or r["run_accession"],
+            "library_id": library_id,
             "label": a.get("_label") or r.get("library_name") or r.get("sample_alias") or "",
             "sample_accession": r["sample_accession"], "sample_alias": r.get("sample_alias") or "",
             "condition": condition,
@@ -374,6 +394,13 @@ def build_samplesheet(
             "instrument_model": r.get("instrument_model") or "", "read_count": r.get("read_count") or "",
         })
 
+    if no_key:
+        raise ENAError(f"{len(no_key)} run(s) lack a value for one of the --library-key attributes "
+                       f"{library_key}: {no_key[:5]}")
+    collided = {k: sorted(map(str, v)) for k, v in key_raw.items() if len(v) > 1}
+    if collided:
+        raise ENAError(f"different --library-key values give the same library name, which would join "
+                       f"distinct libraries: {dict(list(collided.items())[:5])}")
     if missing:
         raise ENAError(
             f"{len(missing)} run(s) lack one of the condition attributes {condition_attributes}: "
@@ -384,12 +411,14 @@ def build_samplesheet(
     if wrong_count:
         raise ENAError(f"{len(wrong_count)} run(s) do not have one FASTQ per mate: {wrong_count}")
 
+    sheet_rows = merge_library_runs(rows) if library_key else rows
+
     out_dir.mkdir(parents=True, exist_ok=True)
     sheet_path = out_dir / "samplesheet.tsv"
     with sheet_path.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=header, delimiter="\t", lineterminator="\n")
         w.writeheader()
-        w.writerows(rows)
+        w.writerows(sheet_rows)
     manifest_path = out_dir / "fastq_manifest.tsv"
     with manifest_path.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["run_accession", "mate", "file", "url", "md5", "bytes", "source"],
@@ -441,6 +470,10 @@ def build_samplesheet(
         provenance["other_species_runs_dropped"] = dict(sorted(dropped_other_species.items()))
     if multi_run:
         provenance["libraries_with_several_runs"] = multi_run
+    if library_key:
+        provenance["library_key"] = {
+            "attributes": library_key,
+            "runs_per_library": {r["sample_id"]: _split(r["run_accession"]) for r in sheet_rows}}
     if shared_biosamples:
         provenance["biosamples_with_several_libraries"] = shared_biosamples
     if label_field:
@@ -459,6 +492,45 @@ def build_samplesheet(
     prov_path = out_dir / "ena_provenance.json"
     prov_path.write_text(json.dumps(provenance, indent=2) + "\n")
     return {**provenance, "provenance_file": str(prov_path)}
+
+
+# Sheet columns that may differ between the runs of one library; every other
+# column must agree. read_count is summed, the rest listed in run order.
+MERGE_LISTED = ("run_accession", "fastq_1", "fastq_2", "label", "sample_alias")
+
+
+def merge_library_runs(rows: list[dict]) -> list[dict]:
+    """One sheet row per library_id, its runs' files joined with `;` in run order.
+
+    sample_id becomes the library_id (the --library-key values) for every
+    library, sequenced in one run or several, so the names are uniform.
+    """
+    by_lib: dict[str, list[dict]] = {}
+    for r in rows:
+        by_lib.setdefault(r["library_id"], []).append(r)
+    out, clashes = [], []
+    for lib, runs in by_lib.items():
+        if len(runs) == 1:
+            out.append({**runs[0], "sample_id": lib})
+            continue
+        runs = sorted(runs, key=lambda x: x["run_accession"])
+        merged = dict(runs[0])
+        for col in runs[0]:
+            values = [r[col] for r in runs]
+            if col in MERGE_LISTED:
+                merged[col] = ";".join(values) if any(values) else ""
+            elif col == "read_count":
+                merged[col] = str(sum(int(v) for v in values)) if all(v for v in values) else ""
+            elif col not in ("sample_id", "library_id") and len(set(values)) > 1:
+                clashes.append(f"{lib}: {col} = {sorted(set(values))}")
+        merged["sample_id"] = lib
+        out.append(merged)
+    if clashes:
+        raise ENAError(f"runs grouped into one library by --library-key disagree: {clashes[:5]}. "
+                       "If a design attribute differs, the key is missing it (add it to the key); if a "
+                       "deposit column differs (sample_accession, instrument_model, library_layout), these "
+                       "runs may not be one library: check the deposit.")
+    return sorted(out, key=lambda x: x["sample_id"])
 
 
 def sample_attribute_summary(bioproject: str, library_strategies: list[str] | None = None) -> dict:

@@ -17,7 +17,8 @@ import re
 import sys
 from pathlib import Path
 
-SAMPLES = {"S1": "PE", "S2": "SE", "S3": "PE"}   # S3: S1 deposited with mates swapped (swap_mates)
+# S3: S1 deposited with mates swapped (swap_mates). S4: S1's pairs deposited as two runs (CONCAT_RUNS).
+SAMPLES = {"S1": "PE", "S2": "SE", "S3": "PE", "S4": "PE"}
 MIN_MAPPING = 95.0          # % of reads with a unique best hit
 CPG_RANGE = (75.0, 90.0)    # % methylated at CpGs; the truth is 83.4%
 MAX_NON_CPG = 1.0           # % methylated in CHG and CHH contexts
@@ -105,6 +106,13 @@ def check(run: Path) -> list[str]:
             # Each gene holds 20-180 CpGs, so allow more spread than the whole-genome range.
             if not r["meth_pct"] or not GENE_RANGE[0] <= float(r["meth_pct"]) <= GENE_RANGE[1]:
                 problems.append(f"{sample}: gene {r['gene_id']} body methylation {r['meth_pct'] or 'missing'}%")
+
+    # S4 is S1's reads split over two runs: joined, they must give S1's methylome exactly.
+    s1, s4 = (run / "cpg" / f"{s}.CpG_report.merged_CpG_evidence.cov.gz" for s in ("S1", "S4"))
+    if s1.exists() and s4.exists():
+        with gzip.open(s1, "rt") as a, gzip.open(s4, "rt") as b:
+            if a.read() != b.read():
+                problems.append("S4 (S1's reads in two runs) does not give S1's CpG calls: runs not joined in step?")
 
     manifest = run / "run_manifest.json"
     if not manifest.exists():
