@@ -3,15 +3,39 @@
 study_id: NARUD2023_MILT_STORAGE_RRBS
 accession: PRJEB61229
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-24'
-nextflow_run: null
+nextflow_run: curious_legentil
 notes: null
 history:
 - stage: claimed
   date: '2026-12-24'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-25'
+  machine: klone
+  note: 14 libraries aligned; median mapping 66.75%
+- stage: called
+  date: '2026-12-25'
+  machine: klone
+  note: CpG calls for 14 libraries (run curious_legentil)
+- stage: qc_passed
+  date: '2026-12-25'
+  machine: klone
+  note: 14 of 14 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-25'
+  machine: klone
+  note: summaries committed; 70 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-25'
+    machine: klone
+    nextflow_run: curious_legentil
+    note: summaries committed; 70 files on gannet

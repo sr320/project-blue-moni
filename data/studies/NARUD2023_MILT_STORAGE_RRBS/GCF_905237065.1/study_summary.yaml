@@ -1,0 +1,139 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: NARUD2023_MILT_STORAGE_RRBS
+part: null
+generated_on: '2026-12-25'
+nextflow_run: curious_legentil
+commit: 9b9cf849bb027ddd30d0110ae81c4b02a34d6841
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 14
+passed: 14
+failed: []
+qc:
+  mapping_pct:
+    n: 14
+    median: 66.75
+    mean: 66.96
+    min: 65.0
+    max: 68.8
+    sd: 1.21
+  duplication_pct: null
+  conversion_pct:
+    n: 14
+    median: 99.23
+    mean: 99.23
+    min: 99.0
+    max: 99.41
+    sd: 0.14
+  cpgs_5x:
+    n: 14
+    median: 5980179.0
+    mean: 6292681.07
+    min: 5024732.0
+    max: 8278044.0
+    sd: 1068617.91
+  mean_depth:
+    n: 14
+    median: 6.6
+    mean: 6.63
+    min: 5.0
+    max: 8.36
+    sd: 1.14
+cpg_methylation_pct:
+  n: 14
+  median: 87.71
+  mean: 87.68
+  min: 87.2
+  max: 88.04
+  sd: 0.25
+by_factor:
+- factor_id: storage
+  column: storage
+  reference_level: Fresh
+  levels:
+  - level: Fresh
+    n: 3
+    median: 87.54
+    mean: 87.59
+    min: 87.31
+    max: 87.92
+    sd: 0.31
+  - level: Cryo
+    n: 3
+    median: 87.79
+    mean: 87.63
+    min: 87.2
+    max: 87.89
+    sd: 0.37
+  - level: 2C
+    n: 4
+    median: 87.77
+    mean: 87.78
+    min: 87.55
+    max: 88.04
+    sd: 0.22
+  - level: 8C
+    n: 4
+    median: 87.71
+    mean: 87.69
+    min: 87.43
+    max: 87.9
+    sd: 0.19
+by_condition:
+- condition: 2C
+  n: 4
+  median: 87.77
+  mean: 87.78
+  min: 87.55
+  max: 88.04
+  sd: 0.22
+- condition: 8C
+  n: 4
+  median: 87.71
+  mean: 87.69
+  min: 87.43
+  max: 87.9
+  sd: 0.19
+- condition: Cryo
+  n: 3
+  median: 87.79
+  mean: 87.63
+  min: 87.2
+  max: 87.89
+  sd: 0.37
+- condition: Fresh
+  n: 3
+  median: 87.54
+  mean: 87.59
+  min: 87.31
+  max: 87.92
+  sd: 0.31
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 41933
+    meth_pct:
+      n: 41933
+      median: 89.88
+      mean: 76.28
+      min: 0.0
+      max: 99.77
+      sd: 28.49
+    methylated_ge_50pct: 34725
+  promoter:
+    covered_in_all: 27204
+    meth_pct:
+      n: 27204
+      median: 1.94
+      mean: 32.14
+      min: 0.0
+      max: 100.0
+      sd: 41.59
+    methylated_ge_50pct: 8505
+methylomes:
+  files: 70
+  bytes: 1223613486
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/NARUD2023_MILT_STORAGE_RRBS/GCF_905237065.1/
