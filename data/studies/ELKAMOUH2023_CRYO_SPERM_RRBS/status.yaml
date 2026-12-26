@@ -3,15 +3,39 @@
 study_id: ELKAMOUH2023_CRYO_SPERM_RRBS
 accession: PRJEB60577
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-24'
-nextflow_run: null
+nextflow_run: big_brattain
 notes: null
 history:
 - stage: claimed
   date: '2026-12-24'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-25'
+  machine: klone
+  note: 48 libraries aligned; median mapping 61.1%
+- stage: called
+  date: '2026-12-25'
+  machine: klone
+  note: CpG calls for 48 libraries (run big_brattain)
+- stage: qc_passed
+  date: '2026-12-25'
+  machine: klone
+  note: 48 of 48 libraries pass the QC gate
+- stage: summarized
+  date: '2026-12-25'
+  machine: klone
+  note: summaries committed; 240 files on gannet
+assemblies:
+  GCF_013265735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-25'
+    machine: klone
+    nextflow_run: big_brattain
+    note: summaries committed; 240 files on gannet
