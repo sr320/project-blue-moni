@@ -36,7 +36,16 @@ paired_rnaseq:
   notes: No RNA-seq in the paper or the deposit.
 themes:
 - cryopreservation
-factors: []
+factors:
+- factor_id: storage
+  factor_original: 'milt of each male stored four ways: day 1 at 2 C (Fresh), day 1 at 2 C then cryopreserved (Cryo), day 4 at 2 C (2C) or day 4 at 8 C (8C) (run sample_alias ''Laks <male> - Day <d> - <condition>'')'
+  factor_standardized: cryopreservation
+  levels:
+  - 'Fresh'
+  - 'Cryo'
+  - '2C'
+  - '8C'
+  reference_level: 'Fresh'
 goals:
 - 1
 - 2
@@ -69,7 +78,8 @@ provenance:
     taxon ''Salmo sp.'', 2021) are salmon libraries of this design misfiled under other taxa; with them the design
     is a complete 4 x 4. The study schema allows one taxon_exception taxid, so they are not added here: the coordinator
     should decide whether to admit both (tooling change) or run 14. n_runs counts the 14 Salmo salar runs. Whether
-    spike-ins were used was not checked. The paper''s DMC tables are in its supplement (not checked).'
+    spike-ins were used was not checked. The paper''s DMC tables are in its supplement (not checked).
+    Claimed 2026-12-24: storage, male and day come from the run sample_alias by --label-pattern. The sample sheet keeps the 14 Salmo salar runs (--filter-species): ERR11779400 (Laks 1, Fresh) and ERR11779399 (Laks 7, Cryo) stay out until admitting misfiled taxa is decided, so Fresh lacks male 1 and Cryo lacks male 7 (3 each; 2C and 8C have all 4). Male is carried in the sample sheet as the blocking attribute.'
   source_links:
   - https://doi.org/10.3389/fgene.2023.1199681
   - https://www.ebi.ac.uk/ena/browser/view/PRJEB61229
