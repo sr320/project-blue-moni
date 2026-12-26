@@ -1,0 +1,406 @@
+{
+  "study_id": "GAVERY2018_HATCHERY_SPERM_RBC_RRBS",
+  "bioproject": "PRJNA325786",
+  "date_generated": "2026-12-26",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA325786&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "tissue",
+    "origin"
+  ],
+  "library_strategies_kept": [
+    "Bisulfite-Seq"
+  ],
+  "runs_by_strategy_in_project": {
+    "Bisulfite-Seq": 109,
+    "WGS": 6
+  },
+  "n_runs": 109,
+  "n_libraries": 40,
+  "n_biosamples": 4,
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "instrument_models": [
+    "Illumina HiSeq 2500"
+  ],
+  "group_sizes_runs": {
+    "RBC_Hat": 19,
+    "RBC_Nat": 22,
+    "Sp_Hat": 31,
+    "Sp_Nat": 37
+  },
+  "group_sizes_libraries": {
+    "RBC_Hat": 10,
+    "RBC_Nat": 10,
+    "Sp_Hat": 10,
+    "Sp_Nat": 10
+  },
+  "min_group_libraries": 10,
+  "total_fastq_bytes": 117228810651,
+  "fastq_sources": {
+    "fastq_ftp": 109,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/GAVERY2018_HATCHERY_SPERM_RBC_RRBS/samplesheet.tsv": "8d293577bdb43cf4e8b8c2a3683960ba0d5daff121a295d0e4af20a1fb79d01b",
+    "data/studies/GAVERY2018_HATCHERY_SPERM_RBC_RRBS/fastq_manifest.tsv": "056acc77e11e1bcb481844405ce010d7f973fa8dc2b5c27d10662c5c9d22d0e3"
+  },
+  "libraries_with_several_runs": {
+    "100_RBC_Nat": 6,
+    "100_Sp_Nat": 4,
+    "105_Sp_Nat": 3,
+    "11_RBC_Nat": 2,
+    "11_Sp_Nat": 6,
+    "22_Sp_Nat": 2,
+    "23_RBC_Nat": 3,
+    "23_Sp_Nat": 2,
+    "31_RBC_Hat": 2,
+    "31_Sp_Hat": 2,
+    "33_Sp_Hat": 5,
+    "39_Sp_Nat": 4,
+    "3_RBC_Nat": 2,
+    "3_Sp_Nat": 4,
+    "43_Sp_Nat": 4,
+    "73_RBC_Hat": 3,
+    "73_Sp_Hat": 2,
+    "78_RBC_Hat": 2,
+    "78_Sp_Hat": 2,
+    "81_Sp_Hat": 2,
+    "83_Sp_Hat": 4,
+    "84_Sp_Hat": 2,
+    "88_Sp_Hat": 4,
+    "89_RBC_Hat": 3,
+    "89_Sp_Hat": 4,
+    "92_RBC_Hat": 4,
+    "92_Sp_Hat": 4,
+    "93_RBC_Nat": 4,
+    "93_Sp_Nat": 4,
+    "95_Sp_Nat": 4
+  },
+  "library_key": {
+    "attributes": [
+      "fish",
+      "tissue",
+      "origin"
+    ],
+    "runs_per_library": {
+      "100_RBC_Nat": [
+        "SRR3680641",
+        "SRR3680642",
+        "SRR3680668",
+        "SRR3680679",
+        "SRR3680690",
+        "SRR3680701"
+      ],
+      "100_Sp_Nat": [
+        "SRR3680732",
+        "SRR3680793",
+        "SRR3680840",
+        "SRR3680851"
+      ],
+      "105_RBC_Nat": [
+        "SRR3680643"
+      ],
+      "105_Sp_Nat": [
+        "SRR3680654",
+        "SRR3680660",
+        "SRR3680661"
+      ],
+      "11_RBC_Nat": [
+        "SRR3680662",
+        "SRR3680663"
+      ],
+      "11_Sp_Nat": [
+        "SRR3680664",
+        "SRR3680665",
+        "SRR3680666",
+        "SRR3680667",
+        "SRR3680669",
+        "SRR3680670"
+      ],
+      "22_RBC_Nat": [
+        "SRR3680671"
+      ],
+      "22_Sp_Nat": [
+        "SRR3680672",
+        "SRR3680673"
+      ],
+      "23_RBC_Nat": [
+        "SRR3680674",
+        "SRR3680675",
+        "SRR3680676"
+      ],
+      "23_Sp_Nat": [
+        "SRR3680677",
+        "SRR3680678"
+      ],
+      "31_RBC_Hat": [
+        "SRR3680686",
+        "SRR3680687"
+      ],
+      "31_Sp_Hat": [
+        "SRR3680688",
+        "SRR3680689"
+      ],
+      "33_RBC_Hat": [
+        "SRR3680691"
+      ],
+      "33_Sp_Hat": [
+        "SRR3680692",
+        "SRR3680693",
+        "SRR3680694",
+        "SRR3680695",
+        "SRR3680696"
+      ],
+      "39_RBC_Nat": [
+        "SRR3680697"
+      ],
+      "39_Sp_Nat": [
+        "SRR3680698",
+        "SRR3680699",
+        "SRR3680700",
+        "SRR3680702"
+      ],
+      "3_RBC_Nat": [
+        "SRR3680680",
+        "SRR3680681"
+      ],
+      "3_Sp_Nat": [
+        "SRR3680682",
+        "SRR3680683",
+        "SRR3680684",
+        "SRR3680685"
+      ],
+      "43_RBC_Nat": [
+        "SRR3680703"
+      ],
+      "43_Sp_Nat": [
+        "SRR3680704",
+        "SRR3680705",
+        "SRR3680706",
+        "SRR3680707"
+      ],
+      "73_RBC_Hat": [
+        "SRR3680716",
+        "SRR3680729",
+        "SRR3680730"
+      ],
+      "73_Sp_Hat": [
+        "SRR3680731",
+        "SRR3680733"
+      ],
+      "78_RBC_Hat": [
+        "SRR3680734",
+        "SRR3680735"
+      ],
+      "78_Sp_Hat": [
+        "SRR3680736",
+        "SRR3680737"
+      ],
+      "81_RBC_Hat": [
+        "SRR3680738"
+      ],
+      "81_Sp_Hat": [
+        "SRR3680739",
+        "SRR3680740"
+      ],
+      "83_RBC_Hat": [
+        "SRR3680750"
+      ],
+      "83_Sp_Hat": [
+        "SRR3680782",
+        "SRR3680794",
+        "SRR3680795",
+        "SRR3680796"
+      ],
+      "84_RBC_Hat": [
+        "SRR3680797"
+      ],
+      "84_Sp_Hat": [
+        "SRR3680798",
+        "SRR3680799"
+      ],
+      "88_RBC_Hat": [
+        "SRR3680836"
+      ],
+      "88_Sp_Hat": [
+        "SRR3680837",
+        "SRR3680838",
+        "SRR3680839",
+        "SRR3680841"
+      ],
+      "89_RBC_Hat": [
+        "SRR3680842",
+        "SRR3680843",
+        "SRR3680844"
+      ],
+      "89_Sp_Hat": [
+        "SRR3680845",
+        "SRR3680846",
+        "SRR3680847",
+        "SRR3680848"
+      ],
+      "92_RBC_Hat": [
+        "SRR3680849",
+        "SRR3680850",
+        "SRR3680852",
+        "SRR3680853"
+      ],
+      "92_Sp_Hat": [
+        "SRR3680854",
+        "SRR3680855",
+        "SRR3680856",
+        "SRR3680857"
+      ],
+      "93_RBC_Nat": [
+        "SRR3680858",
+        "SRR3680859",
+        "SRR3680860",
+        "SRR3680861"
+      ],
+      "93_Sp_Nat": [
+        "SRR3680644",
+        "SRR3680645",
+        "SRR3680646",
+        "SRR3680647"
+      ],
+      "95_RBC_Nat": [
+        "SRR3680648"
+      ],
+      "95_Sp_Nat": [
+        "SRR3680649",
+        "SRR3680650",
+        "SRR3680651",
+        "SRR3680652"
+      ]
+    }
+  },
+  "biosamples_with_several_libraries": {
+    "SAMN05157232": 10,
+    "SAMN05157244": 10,
+    "SAMN05157246": 10,
+    "SAMN05157436": 10
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<fish>[0-9]+)_(?P<tissue>RBC|Sp)_(?P<origin>Nat|Hat)_(?P<lane>[0-9]+)_(?P<part>[0-9]+)$",
+    "labels": {
+      "SRR3680641": "100_RBC_Nat_104_001",
+      "SRR3680642": "100_RBC_Nat_104_002",
+      "SRR3680643": "105_RBC_Nat_2329_001",
+      "SRR3680644": "93_Sp_Nat_102_001",
+      "SRR3680645": "93_Sp_Nat_102_002",
+      "SRR3680646": "93_Sp_Nat_107_001",
+      "SRR3680647": "93_Sp_Nat_107_002",
+      "SRR3680648": "95_RBC_Nat_2329_001",
+      "SRR3680649": "95_Sp_Nat_2158_001",
+      "SRR3680650": "95_Sp_Nat_2158_002",
+      "SRR3680651": "95_Sp_Nat_2219_001",
+      "SRR3680652": "95_Sp_Nat_2219_002",
+      "SRR3680654": "105_Sp_Nat_2158_001",
+      "SRR3680660": "105_Sp_Nat_2158_002",
+      "SRR3680661": "105_Sp_Nat_2219_001",
+      "SRR3680662": "11_RBC_Nat_103_001",
+      "SRR3680663": "11_RBC_Nat_2330_001",
+      "SRR3680664": "11_Sp_Nat_105_001",
+      "SRR3680665": "11_Sp_Nat_105_002",
+      "SRR3680666": "11_Sp_Nat_105_003",
+      "SRR3680667": "11_Sp_Nat_2345_001",
+      "SRR3680668": "100_RBC_Nat_104_003",
+      "SRR3680669": "11_Sp_Nat_2390_001",
+      "SRR3680670": "11_Sp_Nat_2390_002",
+      "SRR3680671": "22_RBC_Nat_2331_001",
+      "SRR3680672": "22_Sp_Nat_2344_001",
+      "SRR3680673": "22_Sp_Nat_2344_002",
+      "SRR3680674": "23_RBC_Nat_104_001",
+      "SRR3680675": "23_RBC_Nat_104_002",
+      "SRR3680676": "23_RBC_Nat_2331_001",
+      "SRR3680677": "23_Sp_Nat_2344_001",
+      "SRR3680678": "23_Sp_Nat_2344_002",
+      "SRR3680679": "100_RBC_Nat_104_004",
+      "SRR3680680": "3_RBC_Nat_103_001",
+      "SRR3680681": "3_RBC_Nat_2330_001",
+      "SRR3680682": "3_Sp_Nat_105_001",
+      "SRR3680683": "3_Sp_Nat_105_002",
+      "SRR3680684": "3_Sp_Nat_2345_001",
+      "SRR3680685": "3_Sp_Nat_2390_001",
+      "SRR3680686": "31_RBC_Hat_103_001",
+      "SRR3680687": "31_RBC_Hat_2330_001",
+      "SRR3680688": "31_Sp_Hat_2344_001",
+      "SRR3680689": "31_Sp_Hat_2344_002",
+      "SRR3680690": "100_RBC_Nat_104_005",
+      "SRR3680691": "33_RBC_Hat_2330_001",
+      "SRR3680692": "33_Sp_Hat_105_001",
+      "SRR3680693": "33_Sp_Hat_105_002",
+      "SRR3680694": "33_Sp_Hat_2345_001",
+      "SRR3680695": "33_Sp_Hat_2390_001",
+      "SRR3680696": "33_Sp_Hat_2390_002",
+      "SRR3680697": "39_RBC_Nat_2329_001",
+      "SRR3680698": "39_Sp_Nat_102_001",
+      "SRR3680699": "39_Sp_Nat_102_002",
+      "SRR3680700": "39_Sp_Nat_107_001",
+      "SRR3680701": "100_RBC_Nat_2331_001",
+      "SRR3680702": "39_Sp_Nat_107_002",
+      "SRR3680703": "43_RBC_Nat_2328_001",
+      "SRR3680704": "43_Sp_Nat_102_001",
+      "SRR3680705": "43_Sp_Nat_102_002",
+      "SRR3680706": "43_Sp_Nat_107_001",
+      "SRR3680707": "43_Sp_Nat_107_002",
+      "SRR3680716": "73_RBC_Hat_104_001",
+      "SRR3680729": "73_RBC_Hat_104_002",
+      "SRR3680730": "73_RBC_Hat_2331_001",
+      "SRR3680731": "73_Sp_Hat_2344_001",
+      "SRR3680732": "100_Sp_Nat_105_001",
+      "SRR3680733": "73_Sp_Hat_2344_002",
+      "SRR3680734": "78_RBC_Hat_103_001",
+      "SRR3680735": "78_RBC_Hat_2330_001",
+      "SRR3680736": "78_Sp_Hat_2344_001",
+      "SRR3680737": "78_Sp_Hat_2344_002",
+      "SRR3680738": "81_RBC_Hat_2328_001",
+      "SRR3680739": "81_Sp_Hat_2158_001",
+      "SRR3680740": "81_Sp_Hat_2219_001",
+      "SRR3680750": "83_RBC_Hat_2328_001",
+      "SRR3680782": "83_Sp_Hat_2158_001",
+      "SRR3680793": "100_Sp_Nat_105_002",
+      "SRR3680794": "83_Sp_Hat_2158_002",
+      "SRR3680795": "83_Sp_Hat_2219_001",
+      "SRR3680796": "83_Sp_Hat_2219_002",
+      "SRR3680797": "84_RBC_Hat_2329_001",
+      "SRR3680798": "84_Sp_Hat_2158_001",
+      "SRR3680799": "84_Sp_Hat_2219_001",
+      "SRR3680836": "88_RBC_Hat_2328_001",
+      "SRR3680837": "88_Sp_Hat_2158_001",
+      "SRR3680838": "88_Sp_Hat_2158_002",
+      "SRR3680839": "88_Sp_Hat_2219_001",
+      "SRR3680840": "100_Sp_Nat_2345_001",
+      "SRR3680841": "88_Sp_Hat_2219_002",
+      "SRR3680842": "89_RBC_Hat_104_001",
+      "SRR3680843": "89_RBC_Hat_104_002",
+      "SRR3680844": "89_RBC_Hat_2331_001",
+      "SRR3680845": "89_Sp_Hat_105_001",
+      "SRR3680846": "89_Sp_Hat_105_002",
+      "SRR3680847": "89_Sp_Hat_2345_001",
+      "SRR3680848": "89_Sp_Hat_2390_001",
+      "SRR3680849": "92_RBC_Hat_102_001",
+      "SRR3680850": "92_RBC_Hat_102_002",
+      "SRR3680851": "100_Sp_Nat_2390_001",
+      "SRR3680852": "92_RBC_Hat_107_001",
+      "SRR3680853": "92_RBC_Hat_107_002",
+      "SRR3680854": "92_Sp_Hat_102_001",
+      "SRR3680855": "92_Sp_Hat_102_002",
+      "SRR3680856": "92_Sp_Hat_107_001",
+      "SRR3680857": "92_Sp_Hat_107_002",
+      "SRR3680858": "93_RBC_Nat_102_001",
+      "SRR3680859": "93_RBC_Nat_102_002",
+      "SRR3680860": "93_RBC_Nat_107_001",
+      "SRR3680861": "93_RBC_Nat_107_002"
+    }
+  },
+  "runs_not_kept": {
+    "WGS": 6
+  }
+}

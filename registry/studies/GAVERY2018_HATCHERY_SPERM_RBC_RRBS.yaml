@@ -38,7 +38,21 @@ paired_rnaseq:
 themes:
 - rearing_environment
 - tissue
-factors: []
+factors:
+- factor_id: tissue
+  factor_original: 'red blood cells and sperm from each adult male (run library_name <fish>_<RBC|Sp>_<Nat|Hat>_<lane>_<part>)'
+  factor_standardized: tissue
+  levels:
+  - 'RBC'
+  - 'Sp'
+  reference_level: 'RBC'
+- factor_id: origin
+  factor_original: 'natural-origin (age 4-5) or hatchery-origin (age 3-4) Methow River summer steelhead males, Wells and Winthrop hatcheries (run library_name)'
+  factor_standardized: rearing_environment
+  levels:
+  - 'Nat'
+  - 'Hat'
+  reference_level: 'Nat'
 goals:
 - 1
 - 2
@@ -66,7 +80,8 @@ provenance:
     build the sample sheet from library_name. Library: MspI digest, 100-300 bp gel selection, two bisulfite rounds (MethylAmp),
     then EpiNext Post-Bisulfite library prep; 100 bp single-end. Chemistry recorded as rrbs (MspI reduced representation);
     the pipeline must treat it as PBAT-oriented (check directionality in the pilot). Mapped to the 2014 Genoscope scaffolds
-    (Berthelot et al. 2014).'
+    (Berthelot et al. 2014).
+    Claimed 2026-12-26: tissue, origin and fish come from the run library_name by --label-pattern. The 40 libraries were deposited as 109 runs, each its own experiment (1-6 per library), so the sample sheet joins them with --library-key fish,tissue,origin: one row per library, its runs listed with `;` and joined per file by the methylation workflow. 20 fish each give RBC and sperm (10 per tissue x origin), so tissue is within fish: fish is carried in the sample sheet as the blocking attribute. Origin is between fish and partly confounded with age.'
   source_links:
   - https://doi.org/10.1534/g3.118.200458
   - https://www.ncbi.nlm.nih.gov/bioproject/PRJNA325786
