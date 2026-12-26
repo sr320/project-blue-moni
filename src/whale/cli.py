@@ -193,11 +193,15 @@ def backlog_cmd(no_fetch, remote):
 @click.option("--design-source", default=None, help="Where the design table came from; recorded in provenance.")
 @click.option("--filter-species", is_flag=True,
               help="Keep only runs of the study's species (for multi-species BioProjects split per species).")
+@click.option("--library-key", "library_key", multiple=True,
+              help="Attribute identifying a library whose runs were deposited as separate experiments "
+                   "(repeatable, e.g. a --label-pattern group for the animal and one for the tissue). "
+                   "Runs with the same values become one sheet row; the workflows join their FASTQ.")
 @click.option("--out", "out_dir", default=None, type=click.Path(),
               help="Output directory (default: data/studies/<study_id>/).")
 def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attributes, extra_attributes,
                           label_field, label_pattern, library_strategies, design_table, design_join,
-                          design_source, filter_species, out_dir):
+                          design_source, filter_species, library_key, out_dir):
     """Build a study's sample sheet and FASTQ manifest from its deposited ENA metadata.
 
     Downloads no sequence data. Writes samplesheet.tsv, fastq_manifest.tsv (ENA's
@@ -234,7 +238,7 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
             library_strategies=list(library_strategies) or None,
             design_table=Path(design_table) if design_table else None,
             design_join=design_join, design_source=design_source,
-            filter_species=filter_species, repo=repo)
+            filter_species=filter_species, library_key=list(library_key) or None, repo=repo)
     except ENAError as exc:
         raise click.ClickException(str(exc)) from None
     except (OSError, HTTPException) as exc:
@@ -252,9 +256,14 @@ def fetch_samplesheet_cmd(bioproject, study_id, show_attributes, condition_attri
     if report.get("runs_not_kept"):
         click.echo(click.style(f"\nNot kept: {report['runs_not_kept']}. If these are RNA-seq of the same "
                                "animals, record them under paired_rnaseq in the study YAML.", fg="yellow"))
-    if report.get("libraries_with_several_runs"):
+    if report.get("library_key"):
+        n_multi = sum(len(v) > 1 for v in report["library_key"]["runs_per_library"].values())
+        click.echo(f"  merged     : {n_multi} libraries from several runs (--library-key "
+                   f"{', '.join(report['library_key']['attributes'])}); the workflows join their FASTQ")
+    elif report.get("libraries_with_several_runs"):
         click.echo(click.style(f"\n{len(report['libraries_with_several_runs'])} libraries were sequenced in "
-                               "several runs. The workflow processes each run separately for now.", fg="yellow"))
+                               "several runs. The workflow processes each run separately; if they are one "
+                               "library, rebuild with --library-key.", fg="yellow"))
     if report.get("biosamples_with_several_libraries"):
         click.echo(click.style(f"\n{len(report['biosamples_with_several_libraries'])} BioSample(s) carry more "
                                "than one library: check whether the design is in a run-level field "

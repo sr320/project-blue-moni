@@ -70,6 +70,18 @@
      and add `--design-table <tsv> --design-join <attribute> --design-source <url>`;
      add the `design_from_paper` quality flag.
 
+   When one library was deposited as several runs, each filed as its own
+   experiment (a library split over lanes or files, recognisable only from a
+   label such as `100_RBC_Nat_104_002`), add `--library-key` with the
+   attributes that name the library, e.g. `--library-key fish --library-key
+   tissue --library-key origin` from `--label-pattern` groups. Each library
+   becomes one sheet row named by its key; its `run_accession`, `fastq_1` and
+   `fastq_2` list the runs in order, separated by `;`, and the methylation
+   workflow joins them per mate before trimming (the pilot reads the largest
+   run). Without a key, runs of one ENA experiment are reported in
+   `libraries_with_several_runs` but stay one row (one sample) per run; give a
+   key to join those too.
+
    When the deposit files this species' reads under another taxon (gut tissue
    under a metagenome, say), `fetch-samplesheet` refuses the runs. Check from
    the deposit or paper that the animals are the right species, then name the
