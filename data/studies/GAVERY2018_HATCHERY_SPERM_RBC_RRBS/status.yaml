@@ -1,0 +1,42 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: GAVERY2018_HATCHERY_SPERM_RBC_RRBS
+accession: PRJNA325786
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-26'
+nextflow_run: loquacious_brown
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-26'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-26'
+  machine: klone
+  note: 40 libraries aligned; median mapping 41.6%
+- stage: called
+  date: '2026-12-26'
+  machine: klone
+  note: CpG calls for 40 libraries (run loquacious_brown)
+- stage: qc_passed
+  date: '2026-12-26'
+  machine: klone
+  note: '35 of 40 libraries pass the QC gate; failed: 22_Sp_Nat, 23_Sp_Nat, 31_Sp_Hat,
+    73_Sp_Hat, 78_Sp_Hat'
+- stage: summarized
+  date: '2026-12-26'
+  machine: klone
+  note: summaries committed; 200 files on gannet
+assemblies:
+  GCF_013265735.2:
+    role: lead
+    stage: summarized
+    date: '2026-12-26'
+    machine: klone
+    nextflow_run: loquacious_brown
+    note: summaries committed; 200 files on gannet

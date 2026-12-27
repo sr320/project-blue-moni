@@ -1,0 +1,50 @@
+# Written by `whale record-pilot` (PLAN.md §6). The methylation workflow checks the study
+# config against bismark_mode_args, trim_args and swap_mates below.
+study_id: GAVERY2018_HATCHERY_SPERM_RBC_RRBS
+assembly: GCF_013265735.2
+date: '2026-12-26'
+decided_by: STEVEN
+library_type: complementary
+bismark_mode_args: --pbat
+trim_args: --clip_r1 20
+swap_mates: []
+overrides_suggestion: []
+note: null
+suggestion:
+  library_type: complementary
+  bismark_mode_args: --pbat
+  trim_args: --clip_r1 20
+  swap_mates: []
+  reasons:
+  - all 2 pilot libraries are complementary
+  - 'single-end reads from the complementary strands: align with --pbat'
+  - 'non-CpG methylation is raised at read ends (pilot_mbias.tsv): 100_RBC_Nat read 1 5'' end, 14.81% against 0.66%;
+    100_Sp_Nat read 1 5'' end, 32.87% against 2.12%'
+pilot_run:
+  pilot_samples:
+  - 100_RBC_Nat
+  - 100_Sp_Nat
+  pilot_reads: 1000000
+  pilot_skip: 250000
+  bismark_align_args: --score_min L,0,-0.6
+  trim_preset: --rrbs
+  trim_args: ''
+  non_conversion_filter: null
+  chemistry: rrbs
+  nextflow_version: 26.04.6
+  run_name: adoring_ampere
+libraries:
+  100_RBC_Nat:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 0.9%, non_directional 30.2%, pbat 29.9%'
+    - 98.6% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 20 (CHH 14.81% against 0.66%)'
+  100_Sp_Nat:
+    library_type: complementary
+    evidence:
+    - 'mapping: directional 3.0%, non_directional 42.3%, pbat 41.9%'
+    - 98.4% of non-directional alignments on complementary strands
+    biased_ends:
+    - 'read 1 5'' end: clip 7 (CHH 32.87% against 2.12%)'

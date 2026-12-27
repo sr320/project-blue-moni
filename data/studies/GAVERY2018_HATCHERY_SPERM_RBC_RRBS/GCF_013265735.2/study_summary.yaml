@@ -1,0 +1,153 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: GAVERY2018_HATCHERY_SPERM_RBC_RRBS
+part: null
+generated_on: '2026-12-26'
+nextflow_run: loquacious_brown
+commit: 75194495d0a594cbe8fb1a60dbf6ea3b0faa1d24
+genome_assembly: GCF_013265735.2
+chemistry: rrbs
+snp_mask: null
+libraries: 40
+passed: 35
+failed:
+- sample_id: 22_Sp_Nat
+  reasons: conversion 96.505% < 98.0%
+- sample_id: 23_Sp_Nat
+  reasons: conversion 97.094% < 98.0%
+- sample_id: 31_Sp_Hat
+  reasons: conversion 96.75% < 98.0%
+- sample_id: 73_Sp_Hat
+  reasons: conversion 97.618% < 98.0%
+- sample_id: 78_Sp_Hat
+  reasons: conversion 96.179% < 98.0%
+qc:
+  mapping_pct:
+    n: 40
+    median: 41.6
+    mean: 40.5
+    min: 29.1
+    max: 46.3
+    sd: 4.36
+  duplication_pct: null
+  conversion_pct:
+    n: 40
+    median: 98.91
+    mean: 98.64
+    min: 96.18
+    max: 99.22
+    sd: 0.77
+  cpgs_5x:
+    n: 40
+    median: 1133469.5
+    mean: 1204773.2
+    min: 578367.0
+    max: 2067221.0
+    sd: 274024.83
+  mean_depth:
+    n: 40
+    median: 8.5
+    mean: 9.06
+    min: 5.01
+    max: 19.69
+    sd: 3.29
+cpg_methylation_pct:
+  n: 35
+  median: 80.91
+  mean: 83.96
+  min: 74.51
+  max: 93.52
+  sd: 6.56
+by_factor:
+- factor_id: tissue
+  column: tissue
+  reference_level: RBC
+  levels:
+  - level: RBC
+    n: 20
+    median: 78.25
+    mean: 78.64
+    min: 74.51
+    max: 84.89
+    sd: 2.52
+  - level: Sp
+    n: 15
+    median: 91.3
+    mean: 91.06
+    min: 89.29
+    max: 93.52
+    sd: 1.19
+- factor_id: origin
+  column: origin
+  reference_level: Nat
+  levels:
+  - level: Nat
+    n: 18
+    median: 82.9
+    mean: 84.42
+    min: 74.51
+    max: 93.52
+    sd: 6.66
+  - level: Hat
+    n: 17
+    median: 79.74
+    mean: 83.48
+    min: 76.6
+    max: 92.43
+    sd: 6.63
+by_condition:
+- condition: RBC_Hat
+  n: 10
+  median: 77.46
+  mean: 78.36
+  min: 76.6
+  max: 84.84
+  sd: 2.52
+- condition: RBC_Nat
+  n: 10
+  median: 78.58
+  mean: 78.91
+  min: 74.51
+  max: 84.89
+  sd: 2.64
+- condition: Sp_Hat
+  n: 7
+  median: 90.42
+  mean: 90.8
+  min: 89.29
+  max: 92.43
+  sd: 1.23
+- condition: Sp_Nat
+  n: 8
+  median: 91.33
+  mean: 91.3
+  min: 89.59
+  max: 93.52
+  sd: 1.19
+genes:
+  universe: 72772
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 27042
+    meth_pct:
+      n: 27042
+      median: 85.88
+      mean: 80.95
+      min: 0.24
+      max: 96.78
+      sd: 16.54
+    methylated_ge_50pct: 25525
+  promoter:
+    covered_in_all: 2391
+    meth_pct:
+      n: 2391
+      median: 67.55
+      mean: 47.96
+      min: 0.11
+      max: 96.83
+      sd: 39.58
+    methylated_ge_50pct: 1287
+methylomes:
+  files: 200
+  bytes: 1464082810
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/GAVERY2018_HATCHERY_SPERM_RBC_RRBS/GCF_013265735.2/
