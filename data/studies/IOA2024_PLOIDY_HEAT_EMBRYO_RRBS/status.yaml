@@ -3,15 +3,39 @@
 study_id: IOA2024_PLOIDY_HEAT_EMBRYO_RRBS
 accession: PRJEB55249
 part: null
-stage: claimed
+stage: summarized
 profile: klone
 machine: klone
 claimed_by: STEVEN
 claimed_on: '2026-12-26'
-nextflow_run: null
+nextflow_run: small_snyder
 notes: null
 history:
 - stage: claimed
   date: '2026-12-26'
   machine: klone
   note: null
+- stage: aligned
+  date: '2026-12-27'
+  machine: klone
+  note: 36 libraries aligned; median mapping 51.3%
+- stage: called
+  date: '2026-12-27'
+  machine: klone
+  note: CpG calls for 36 libraries (run small_snyder)
+- stage: qc_passed
+  date: '2026-12-27'
+  machine: klone
+  note: '35 of 36 libraries pass the QC gate; failed: ERR10036868'
+- stage: summarized
+  date: '2026-12-27'
+  machine: klone
+  note: summaries committed; 180 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-27'
+    machine: klone
+    nextflow_run: small_snyder
+    note: summaries committed; 180 files on gannet
