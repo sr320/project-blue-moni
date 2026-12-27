@@ -1,0 +1,17 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: IOA2024_PLOIDY_HEAT_EMBRYO_RRBS
+accession: PRJEB55249
+part: null
+stage: claimed
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-26'
+nextflow_run: null
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-26'
+  machine: klone
+  note: null
