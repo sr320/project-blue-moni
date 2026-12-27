@@ -513,6 +513,27 @@ def test_ncbi_per_mate_count_needs_the_bases_to_agree(repo, ncbi, ena, tmp_path,
     assert _run(repo, tmp_path / "again", source="ncbi")["sources"] == {"ncbi_sra": 0, "ena": 4}
 
 
+@pytest.mark.parametrize("count", ["0", ""])
+def test_ncbi_used_when_ena_has_not_counted_the_run(repo, ncbi, ena, tmp_path, monkeypatch, count):
+    """ENA reports 0 (or nothing) for runs it has not counted: the .sra MD5 and equal mates stand."""
+    _report_with(monkeypatch, ena, read_count=count, base_count=count)
+    res = _run(repo, tmp_path, source="ncbi")
+    assert res["failed"] == [] and res["sources"] == {"ncbi_sra": 4, "ena": 0}
+    assert LocalStore(tmp_path / "host").read_ledger(ACC)["SRR1_1.fastq.gz"]["read_count"] == "500"
+
+
+def test_ncbi_uncounted_reads_still_checks_the_bases(repo, ncbi, ena, tmp_path, monkeypatch):
+    _report_with(monkeypatch, ena, read_count="0", base_count="4004")
+    assert _run(repo, tmp_path, source="ncbi")["sources"] == {"ncbi_sra": 0, "ena": 4}
+
+
+def test_ncbi_uncounted_run_still_needs_equal_mates(repo, ncbi, ena, tmp_path, monkeypatch):
+    _report_with(monkeypatch, ena, read_count="0", base_count="0")
+    short = _fq("SRR1", 2)[: -len(b"@SRR1.2\nACGT\n+\nIIII\n")]
+    ncbi.sra["SRR1"] = json.dumps({"_1": _fq("SRR1", 1).decode(), "_2": short.decode()}).encode()
+    assert _run(repo, tmp_path, source="ncbi")["sources"] == {"ncbi_sra": 2, "ena": 2}
+
+
 def test_ncbi_unpaired_leftover_counts_then_is_dropped(repo, ncbi, ena, tmp_path, monkeypatch):
     lone = "@SRR1.x\nACGT\n+\nIIII\n"
     ncbi.sra["SRR1"] = json.dumps({"_1": _fq("SRR1", 1).decode(), "_2": _fq("SRR1", 2).decode(),

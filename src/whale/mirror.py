@@ -561,17 +561,21 @@ def convert_sra(sra: Path, outdir: Path, files: list[dict], *, tools: dict, thre
 
     spots = counts[0][0] + extra[0]
     bases = sum(b for _, b in counts) + extra[1]
-    want_reads, want_bases = files[0].get("read_count"), files[0].get("base_count")
+    # ENA leaves read_count / base_count empty, or reports 0, for runs it has not counted (some ERR
+    # runs with files of their own naming): those checks are skipped, and the .sra MD5 and equal
+    # mates stand. A run with files never truly has 0 reads.
+    want_reads, want_bases = (int(v) if (v := files[0].get(k)) and int(v) > 0 else None
+                              for k in ("read_count", "base_count"))
     if paired and counts[0][0] != counts[1][0]:
         raise NcbiUnavailable(f"mates differ: {counts[0][0]} vs {counts[1][0]} reads")
     # ENA counts each mate as a read for some paired runs (those submitted to ENA: ERR runs), so its
     # read_count is every read, about twice the spots; base_count counts every base either way.
     # Accept that count only when the bases agree exactly.
     reads = sum(c for c, _ in counts) + extra[0]
-    per_mate = paired and want_reads and int(want_reads) == reads and want_bases and bases == int(want_bases)
-    if want_reads and spots != int(want_reads) and not per_mate:
+    per_mate = paired and want_reads == reads and want_bases == bases
+    if want_reads and spots != want_reads and not per_mate:
         raise NcbiUnavailable(f"{spots} spots, ENA reports {want_reads}")
-    if want_bases and bases != int(want_bases):
+    if want_bases and bases != want_bases:
         raise NcbiUnavailable(f"{bases} bases, ENA reports {want_bases}")
     return [{"file": f["file"], "path": outdir / f["file"], "reads": c[0]}
             for f, c in zip(files, counts, strict=True)]
