@@ -1,0 +1,205 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: STIRLING2024_GXE_BRAIN_RRBS
+part: null
+generated_on: '2026-12-27'
+nextflow_run: determined_woese
+commit: 43fb8a7672b746fd0bfa64623c46b1a811defd1c
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 42
+passed: 40
+failed:
+- sample_id: ERR10039009
+  reasons: conversion 97.165% < 98.0%
+- sample_id: ERR10039233
+  reasons: mapping 17.8% < 20.0%; conversion 96.842% < 98.0%; 3791 CpGs at >=5x <
+    500000
+qc:
+  mapping_pct:
+    n: 42
+    median: 48.7
+    mean: 47.33
+    min: 17.8
+    max: 57.1
+    sd: 7.27
+  duplication_pct: null
+  conversion_pct:
+    n: 42
+    median: 99.31
+    mean: 99.22
+    min: 96.84
+    max: 99.42
+    sd: 0.51
+  cpgs_5x:
+    n: 42
+    median: 3714204.0
+    mean: 3593361.57
+    min: 3791.0
+    max: 5043821.0
+    sd: 844327.51
+  mean_depth:
+    n: 42
+    median: 12.07
+    mean: 12.08
+    min: 1.58
+    max: 19.37
+    sd: 3.16
+cpg_methylation_pct:
+  n: 40
+  median: 73.94
+  mean: 73.83
+  min: 70.26
+  max: 76.39
+  sd: 1.44
+by_factor:
+- factor_id: timepoint
+  column: timepoint
+  reference_level: Baseline
+  levels:
+  - level: Baseline
+    n: 6
+    median: 74.24
+    mean: 74.4
+    min: 73.5
+    max: 75.57
+    sd: 0.84
+  - level: 800dd
+    n: 34
+    median: 73.73
+    mean: 73.74
+    min: 70.26
+    max: 76.39
+    sd: 1.5
+- factor_id: temperature
+  column: temperature
+  reference_level: LT
+  levels:
+  - level: LT
+    n: 23
+    median: 74.13
+    mean: 74.03
+    min: 70.66
+    max: 75.9
+    sd: 1.16
+  - level: HT
+    n: 17
+    median: 73.7
+    mean: 73.58
+    min: 70.26
+    max: 76.39
+    sd: 1.74
+- factor_id: photoperiode
+  column: photoperiode
+  reference_level: LL
+  levels:
+  - level: LL
+    n: 28
+    median: 73.73
+    mean: 73.72
+    min: 70.26
+    max: 76.39
+    sd: 1.6
+  - level: LD
+    n: 12
+    median: 74.15
+    mean: 74.11
+    min: 72.85
+    max: 75.9
+    sd: 0.96
+- factor_id: feeding_regime
+  column: feeding_regime
+  reference_level: CF
+  levels:
+  - level: CF
+    n: 16
+    median: 74.23
+    mean: 74.28
+    min: 70.97
+    max: 76.39
+    sd: 1.25
+  - level: DF
+    n: 24
+    median: 73.61
+    mean: 73.54
+    min: 70.26
+    max: 75.9
+    sd: 1.5
+by_condition:
+- condition: 800dd_HT_LD_DF
+  n: 6
+  median: 74.26
+  mean: 74.17
+  min: 72.85
+  max: 75.41
+  sd: 0.96
+- condition: 800dd_HT_LL_CF
+  n: 5
+  median: 74.26
+  mean: 74.0
+  min: 70.97
+  max: 76.39
+  sd: 2.0
+- condition: 800dd_HT_LL_DF
+  n: 6
+  median: 72.42
+  mean: 72.63
+  min: 70.26
+  max: 75.81
+  sd: 1.98
+- condition: 800dd_LT_LD_DF
+  n: 6
+  median: 73.94
+  mean: 74.04
+  min: 72.85
+  max: 75.9
+  sd: 1.05
+- condition: 800dd_LT_LL_CF
+  n: 5
+  median: 74.13
+  mean: 74.43
+  min: 73.7
+  max: 75.89
+  sd: 0.91
+- condition: 800dd_LT_LL_DF
+  n: 6
+  median: 73.46
+  mean: 73.3
+  min: 70.66
+  max: 75.22
+  sd: 1.59
+- condition: Baseline_LT_LL_CF
+  n: 6
+  median: 74.24
+  mean: 74.4
+  min: 73.5
+  max: 75.57
+  sd: 0.84
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 28476
+    meth_pct:
+      n: 28476
+      median: 72.15
+      mean: 64.04
+      min: 0.17
+      max: 97.92
+      sd: 23.59
+    methylated_ge_50pct: 22358
+  promoter:
+    covered_in_all: 7390
+    meth_pct:
+      n: 7390
+      median: 2.55
+      mean: 25.44
+      min: 0.13
+      max: 97.88
+      sd: 34.59
+    methylated_ge_50pct: 1999
+methylomes:
+  files: 210
+  bytes: 2088134812
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/STIRLING2024_GXE_BRAIN_RRBS/GCF_905237065.1/
