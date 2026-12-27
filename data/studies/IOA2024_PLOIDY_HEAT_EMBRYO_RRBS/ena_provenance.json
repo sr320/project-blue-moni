@@ -1,0 +1,59 @@
+{
+  "study_id": "IOA2024_PLOIDY_HEAT_EMBRYO_RRBS",
+  "bioproject": "PRJEB55249",
+  "date_generated": "2026-12-26",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB55249&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "ploidy",
+    "treatment"
+  ],
+  "library_strategies_kept": [
+    "OTHER"
+  ],
+  "runs_by_strategy_in_project": {
+    "OTHER": 36,
+    "RNA-Seq": 36
+  },
+  "n_runs": 36,
+  "n_libraries": 36,
+  "n_biosamples": 36,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina NovaSeq 6000"
+  ],
+  "group_sizes_runs": {
+    "diploid_1h": 6,
+    "diploid_6h": 6,
+    "diploid_control": 6,
+    "triploid_1h": 6,
+    "triploid_6h": 6,
+    "triploid_control": 6
+  },
+  "group_sizes_libraries": {
+    "diploid_1h": 6,
+    "diploid_6h": 6,
+    "diploid_control": 6,
+    "triploid_1h": 6,
+    "triploid_6h": 6,
+    "triploid_control": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 77467565984,
+  "fastq_sources": {
+    "fastq_ftp": 36,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/IOA2024_PLOIDY_HEAT_EMBRYO_RRBS/samplesheet.tsv": "ed3e3f15a688420d4ea8797d778c38930bd510d7ce51c49a1a039359dc0ae2e6",
+    "data/studies/IOA2024_PLOIDY_HEAT_EMBRYO_RRBS/fastq_manifest.tsv": "d20a8343945f54b2273a535dd8d24a68ec997e661c9ebeb01d0fe5e6790e8d97"
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 36
+  }
+}

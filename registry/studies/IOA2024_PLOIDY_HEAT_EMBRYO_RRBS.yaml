@@ -12,7 +12,7 @@ accessions:
   doi: null
   pmid: null
   other: null
-citation: null
+citation: 'Institute of Aquaculture, University of Stirling (2022) ENA project PRJEB55249, Transcriptomic response of diploid and triploid Atlantic salmon eyed embryos after thermal shock (deposit only; no paper found, 2026-12-20)'
 species: Salmo salar
 population: Farmed stock, diploid and triploid (Institute of Aquaculture, University of Stirling)
 original_assembly: null
@@ -40,7 +40,22 @@ paired_rnaseq:
 themes:
 - temperature
 - genotype_or_population
-factors: []
+factors:
+- factor_id: ploidy
+  factor_original: 'diploid or triploid Atlantic salmon eyed embryos (BioSample ploidy)'
+  factor_standardized: genotype_or_population
+  levels:
+  - 'diploid'
+  - 'triploid'
+  reference_level: 'diploid'
+- factor_id: treatment
+  factor_original: 'thermal shock group: control, 1h or 6h (BioSample treatment; ENA project title: eyed embryos after thermal shock). Whether 1h and 6h are shock durations or sampling times after the shock, and the shock temperature, are not stated'
+  factor_standardized: temperature
+  levels:
+  - 'control'
+  - '1h'
+  - '6h'
+  reference_level: 'control'
 goals:
 - 1
 - 3
@@ -67,6 +82,7 @@ provenance:
     rrbs (MspI assumed from the name; not confirmed). Design from BioSamples (dev_stage Egg; eyed embryos per the
     title): ploidy diploid/triploid x treatment control / 1h / 6h (thermal shock durations, presumably) x 6 samples,
     2 per tank, 3 tanks per cell (triploid tanks 1-11, diploid 14-24). Backlog value of 36 runs / 77.5 GB counts
-    the RRBS runs only (the BioProject has 72 runs).'
+    the RRBS runs only (the BioProject has 72 runs).
+    Claimed 2026-12-26: the RRBS runs are library_strategy OTHER, so the sample sheet was built with --library-strategy OTHER (the 36 RNA-Seq runs of the same samples are left out). Factors ploidy and treatment come from the BioSample attributes: a balanced 2 x 3 design with 6 samples per cell, 2 from each of 3 tanks. Tanks are nested in ploidy x treatment (triploid tanks 1-11, diploid 14-24), so tank is carried in the sample sheet as the blocking attribute.'
   source_links:
   - https://www.ebi.ac.uk/ena/browser/view/PRJEB55249
