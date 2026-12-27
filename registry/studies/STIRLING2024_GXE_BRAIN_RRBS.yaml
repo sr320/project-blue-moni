@@ -12,7 +12,7 @@ accessions:
   doi: null
   pmid: null
   other: null
-citation: null
+citation: 'Institute of Aquaculture, University of Stirling (2024) ENA project PRJEB53340, Genotype Environment interaction in Salmon (deposit only; no paper found, 2026-12-20)'
 species: Salmo salar
 population: null
 original_assembly: null
@@ -40,7 +40,35 @@ themes:
 - temperature
 - nutrition
 - multi_stressor
-factors: []
+factors:
+- factor_id: timepoint
+  factor_original: 'fry sampled at the start of the trial (Baseline) or after 800 degree-days (800dd) (BioSample timepoint)'
+  factor_standardized: development
+  levels:
+  - 'Baseline'
+  - '800dd'
+  reference_level: 'Baseline'
+- factor_id: temperature
+  factor_original: 'rearing temperature, high (HT) or low (LT) (BioSample temperature); values not given. HT fish are all in system A and LT fish in system B, sampled on different dates, so temperature cannot be separated from system or date'
+  factor_standardized: temperature
+  levels:
+  - 'LT'
+  - 'HT'
+  reference_level: 'LT'
+- factor_id: photoperiode
+  factor_original: 'photoperiod LL or LD, presumably constant light or a light-dark cycle (BioSample photoperiode; not defined in the deposit)'
+  factor_standardized: other
+  levels:
+  - 'LL'
+  - 'LD'
+  reference_level: 'LL'
+- factor_id: feeding_regime
+  factor_original: 'feeding regime CF or DF (BioSample feeding_regime; the codes are not defined in the deposit)'
+  factor_standardized: nutrition
+  levels:
+  - 'CF'
+  - 'DF'
+  reference_level: 'CF'
 goals:
 - 1
 - 2
@@ -71,6 +99,7 @@ provenance:
     is confounded with system (A = HT, B = LT). ''Genotype'' in the title is not resolved by any attribute (no family
     or line). Reads were trimmed before deposit (91-122 bp mean per pair). Searches (Europe PMC on the accession
     and on salmon brain fry methylation photoperiod/feeding/temperature; Crossref) found no paper, 2026-12-20. No
-    PI or submitter name is public, so the study_id uses the institution.'
+    PI or submitter name is public, so the study_id uses the institution.
+    Claimed 2026-12-26: the RRBS runs are library_strategy OTHER, so the sample sheet was built with --library-strategy OTHER (the 42 RNA-Seq runs of the same fish are left out). Condition combines timepoint, temperature, photoperiode and feeding_regime: seven groups of 6 fish (2 from each of 3 tanks). At 800dd, system A (HT) holds LL CF, LL DF and LD DF, and system B (LT) holds LL DF, LL CF and LD DF; the 6 Baseline fish (LL CF) come from system A tanks 4-6 before the trial and are recorded as LT. The design is not full factorial: feeding is compared under LL (LL CF against LL DF) and photoperiod under DF (LL DF against LD DF), within each system. Tank numbers repeat across systems, so system and tank together identify a tank. Run ERR10039233 (800.A2.1) has 3.4 M read pairs and may fail QC.'
   source_links:
   - https://www.ebi.ac.uk/ena/browser/view/PRJEB53340

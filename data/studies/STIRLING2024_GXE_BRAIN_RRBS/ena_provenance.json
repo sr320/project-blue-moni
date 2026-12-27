@@ -1,0 +1,63 @@
+{
+  "study_id": "STIRLING2024_GXE_BRAIN_RRBS",
+  "bioproject": "PRJEB53340",
+  "date_generated": "2026-12-26",
+  "generated_by": "whale fetch-samplesheet (src/whale/ena.py)",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB53340&result=read_run&fields=run_accession%2Csample_accession%2Csample_alias%2Cexperiment_accession%2Cexperiment_title%2Clibrary_name%2Clibrary_strategy%2Clibrary_layout%2Clibrary_selection%2Cinstrument_model%2Cscientific_name%2Ctax_id%2Cread_count%2Cbase_count%2Cfastq_ftp%2Cfastq_md5%2Cfastq_bytes%2Csubmitted_ftp%2Csubmitted_md5%2Csubmitted_bytes%2Csubmitted_format&format=tsv",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "timepoint",
+    "temperature",
+    "photoperiode",
+    "feeding_regime"
+  ],
+  "library_strategies_kept": [
+    "OTHER"
+  ],
+  "runs_by_strategy_in_project": {
+    "OTHER": 42,
+    "RNA-Seq": 42
+  },
+  "n_runs": 42,
+  "n_libraries": 42,
+  "n_biosamples": 42,
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "instrument_models": [
+    "Illumina NovaSeq 6000"
+  ],
+  "group_sizes_runs": {
+    "800dd_HT_LD_DF": 6,
+    "800dd_HT_LL_CF": 6,
+    "800dd_HT_LL_DF": 6,
+    "800dd_LT_LD_DF": 6,
+    "800dd_LT_LL_CF": 6,
+    "800dd_LT_LL_DF": 6,
+    "Baseline_LT_LL_CF": 6
+  },
+  "group_sizes_libraries": {
+    "800dd_HT_LD_DF": 6,
+    "800dd_HT_LL_CF": 6,
+    "800dd_HT_LL_DF": 6,
+    "800dd_LT_LD_DF": 6,
+    "800dd_LT_LL_CF": 6,
+    "800dd_LT_LL_DF": 6,
+    "Baseline_LT_LL_CF": 6
+  },
+  "min_group_libraries": 6,
+  "total_fastq_bytes": 116032677481,
+  "fastq_sources": {
+    "fastq_ftp": 42,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/STIRLING2024_GXE_BRAIN_RRBS/samplesheet.tsv": "5b23773db3351ba338b7590cf32d1b818b3004e0adbd36e20c88d685961f8672",
+    "data/studies/STIRLING2024_GXE_BRAIN_RRBS/fastq_manifest.tsv": "962c00279363ec3dc1f3875b91263a31ddadd9c1135ef44bf015555642b81f3a"
+  },
+  "runs_not_kept": {
+    "RNA-Seq": 42
+  }
+}
