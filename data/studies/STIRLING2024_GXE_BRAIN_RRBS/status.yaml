@@ -1,0 +1,41 @@
+# Processing status of this study on its claim branch. Update with
+# `whale set-status --stage <stage>`; read by `whale claims`.
+study_id: STIRLING2024_GXE_BRAIN_RRBS
+accession: PRJEB53340
+part: null
+stage: summarized
+profile: klone
+machine: klone
+claimed_by: STEVEN
+claimed_on: '2026-12-26'
+nextflow_run: determined_woese
+notes: null
+history:
+- stage: claimed
+  date: '2026-12-26'
+  machine: klone
+  note: null
+- stage: aligned
+  date: '2026-12-27'
+  machine: klone
+  note: 42 libraries aligned; median mapping 48.7%
+- stage: called
+  date: '2026-12-27'
+  machine: klone
+  note: CpG calls for 42 libraries (run determined_woese)
+- stage: qc_passed
+  date: '2026-12-27'
+  machine: klone
+  note: '40 of 42 libraries pass the QC gate; failed: ERR10039009, ERR10039233'
+- stage: summarized
+  date: '2026-12-27'
+  machine: klone
+  note: summaries committed; 210 files on gannet
+assemblies:
+  GCF_905237065.1:
+    role: lead
+    stage: summarized
+    date: '2026-12-27'
+    machine: klone
+    nextflow_run: determined_woese
+    note: summaries committed; 210 files on gannet
