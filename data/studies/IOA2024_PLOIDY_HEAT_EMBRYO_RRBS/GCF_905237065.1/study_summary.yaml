@@ -1,0 +1,166 @@
+# Written by `whale record-run` from this study's qc_summary.tsv; read by the dashboard.
+study_id: IOA2024_PLOIDY_HEAT_EMBRYO_RRBS
+part: null
+generated_on: '2026-12-27'
+nextflow_run: small_snyder
+commit: 28dd8758a34167df90ce5fa91e7d81a67ea847f3
+genome_assembly: GCF_905237065.1
+chemistry: rrbs
+snp_mask: null
+libraries: 36
+passed: 35
+failed:
+- sample_id: ERR10036868
+  reasons: conversion 97.725% < 98.0%
+qc:
+  mapping_pct:
+    n: 36
+    median: 51.3
+    mean: 50.23
+    min: 21.7
+    max: 54.5
+    sd: 5.31
+  duplication_pct: null
+  conversion_pct:
+    n: 36
+    median: 99.39
+    mean: 99.3
+    min: 97.72
+    max: 99.42
+    sd: 0.29
+  cpgs_5x:
+    n: 36
+    median: 3105428.5
+    mean: 3000530.0
+    min: 1298704.0
+    max: 4305807.0
+    sd: 821389.68
+  mean_depth:
+    n: 36
+    median: 7.07
+    mean: 7.04
+    min: 3.72
+    max: 10.45
+    sd: 1.72
+cpg_methylation_pct:
+  n: 35
+  median: 75.79
+  mean: 75.85
+  min: 73.81
+  max: 77.55
+  sd: 0.86
+by_factor:
+- factor_id: ploidy
+  column: ploidy
+  reference_level: diploid
+  levels:
+  - level: diploid
+    n: 18
+    median: 75.36
+    mean: 75.63
+    min: 73.81
+    max: 77.48
+    sd: 0.92
+  - level: triploid
+    n: 17
+    median: 76.16
+    mean: 76.08
+    min: 74.71
+    max: 77.55
+    sd: 0.74
+- factor_id: treatment
+  column: treatment
+  reference_level: control
+  levels:
+  - level: control
+    n: 12
+    median: 75.95
+    mean: 76.02
+    min: 75.11
+    max: 77.55
+    sd: 0.77
+  - level: 1h
+    n: 12
+    median: 75.9
+    mean: 75.93
+    min: 74.75
+    max: 77.48
+    sd: 0.87
+  - level: 6h
+    n: 11
+    median: 75.35
+    mean: 75.58
+    min: 73.81
+    max: 76.76
+    sd: 0.94
+by_condition:
+- condition: diploid_1h
+  n: 6
+  median: 75.37
+  mean: 75.62
+  min: 74.75
+  max: 77.48
+  sd: 0.99
+- condition: diploid_6h
+  n: 6
+  median: 75.26
+  mean: 75.33
+  min: 73.81
+  max: 76.58
+  sd: 1.02
+- condition: diploid_control
+  n: 6
+  median: 75.87
+  mean: 75.94
+  min: 75.11
+  max: 76.81
+  sd: 0.8
+- condition: triploid_1h
+  n: 6
+  median: 76.3
+  mean: 76.24
+  min: 75.19
+  max: 77.28
+  sd: 0.67
+- condition: triploid_6h
+  n: 5
+  median: 76.16
+  mean: 75.88
+  min: 74.71
+  max: 76.76
+  sd: 0.85
+- condition: triploid_control
+  n: 6
+  median: 75.95
+  mean: 76.09
+  min: 75.17
+  max: 77.55
+  sd: 0.81
+genes:
+  universe: 65341
+  min_cpgs: 5
+  gene_body:
+    covered_in_all: 28982
+    meth_pct:
+      n: 28982
+      median: 76.03
+      mean: 68.02
+      min: 0.26
+      max: 97.16
+      sd: 21.99
+    methylated_ge_50pct: 24345
+  promoter:
+    covered_in_all: 6538
+    meth_pct:
+      n: 6538
+      median: 2.38
+      mean: 28.32
+      min: 0.13
+      max: 97.12
+      sd: 36.1
+    methylated_ge_50pct: 2031
+methylomes:
+  files: 180
+  bytes: 2031271060
+  on_data_host: true
+  url: https://gannet.fish.washington.edu/v1_web/project-blue-moni/methylomes/IOA2024_PLOIDY_HEAT_EMBRYO_RRBS/GCF_905237065.1/
